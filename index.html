@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>مراجعة شاملة – Reproductive Techniques</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:#07090f;color:#dde6f0;font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden;}
+:root{
+  --bg:#07090f;--surface:#0f1623;--card:#161f30;--border:#1e2d45;
+  --salah:#38bdf8;--nazih:#a78bfa;--nazih2:#f59e0b;--khawla:#34d399;
+  --danger:#f87171;--success:#34d399;--text:#dde6f0;--muted:#4a6080;
+  --audio-h:44px;
+}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse 90% 50% at 50% -5%,rgba(56,189,248,.06),transparent);}
+
+/* HEADER */
+header{text-align:center;padding:22px 16px 14px;border-bottom:1px solid var(--border);position:relative;z-index:1;}
+header h1{font-family:'Syne',sans-serif;font-size:clamp(1.1rem,3.5vw,1.9rem);font-weight:800;background:linear-gradient(135deg,var(--salah),var(--nazih));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:4px;}
+header p{color:var(--muted);font-size:.8rem;}
+.exam-badge{display:inline-block;margin-top:7px;padding:3px 13px;border-radius:20px;background:rgba(248,113,113,.15);border:1px solid rgba(248,113,113,.3);color:#f87171;font-size:.73rem;font-weight:600;}
+
+/* STICKY AUDIO BAR */
+#audio-bar{position:sticky;top:0;z-index:200;background:rgba(10,14,24,.97);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:7px 14px;}
+.audio-inner{display:flex;align-items:center;gap:7px;flex-wrap:wrap;max-width:860px;margin:0 auto;}
+.audio-inner label{font-size:.71rem;color:var(--muted);white-space:nowrap;}
+.audio-inner select{background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:6px;padding:3px 5px;font-size:.71rem;max-width:130px;}
+.audio-inner input[type=range]{width:68px;accent-color:var(--salah);cursor:pointer;vertical-align:middle;}
+#rate-val{font-size:.71rem;color:var(--salah);min-width:28px;}
+#stop-btn{padding:3px 10px;border-radius:14px;border:1px solid rgba(248,113,113,.4);background:rgba(248,113,113,.1);color:var(--danger);font-size:.71rem;cursor:pointer;white-space:nowrap;transition:background .2s;}
+#stop-btn:hover{background:rgba(248,113,113,.22);}
+#pause-btn{padding:3px 10px;border-radius:14px;border:1px solid rgba(245,158,11,.4);background:rgba(245,158,11,.1);color:var(--nazih2);font-size:.71rem;cursor:pointer;white-space:nowrap;transition:background .2s;}
+#pause-btn:hover{background:rgba(245,158,11,.22);}
+#click-toggle{padding:3px 10px;border-radius:14px;border:1px solid var(--border);background:var(--card);color:var(--muted);font-size:.71rem;cursor:pointer;white-space:nowrap;transition:all .2s;}
+#click-toggle.toggle-on{border-color:rgba(52,211,153,.4);background:rgba(52,211,153,.1);color:var(--success);}
+#click-toggle:hover{opacity:.85;}
+.word{cursor:pointer;border-radius:3px;padding:0 1px;transition:background .15s;}
+.click-mode .word:hover{background:rgba(56,189,248,.18);}
+.word.speaking{background:rgba(245,158,11,.35);color:#fff;animation:wpulse .6s ease;}
+@keyframes wpulse{0%{transform:scale(1);}50%{transform:scale(1.08);}100%{transform:scale(1);}}
+.sent-active{background:rgba(56,189,248,.10);border-left:3px solid var(--salah);padding-left:8px;border-radius:3px;}
+#tts-status{font-size:.68rem;padding:2px 9px;border-radius:11px;background:rgba(56,189,248,.1);color:var(--salah);border:1px solid rgba(56,189,248,.2);white-space:nowrap;margin-left:auto;}
+
+/* STICKY TAB NAV — top equals real audio-bar height set by JS */
+#tab-nav{position:sticky;top:var(--audio-h);z-index:190;background:rgba(7,9,15,.97);backdrop-filter:blur(10px);border-bottom:2px solid var(--border);overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+#tab-nav::-webkit-scrollbar{display:none;}
+.tab-row{display:flex;gap:0;padding:9px 12px 0;min-width:max-content;max-width:860px;margin:0 auto;}
+.tab-btn{padding:7px 12px;border:1px solid var(--border);border-bottom:none;background:var(--surface);color:var(--muted);font-family:'Syne',sans-serif;font-size:.73rem;font-weight:700;cursor:pointer;border-radius:7px 7px 0 0;transition:all .2s;white-space:nowrap;flex-shrink:0;margin-right:2px;-webkit-tap-highlight-color:transparent;}
+.tab-btn:hover:not(.active){background:var(--card);color:var(--text);}
+.tab-btn.active[data-color=salah]{background:rgba(56,189,248,.14);color:var(--salah);border-color:var(--salah);}
+.tab-btn.active[data-color=nazih]{background:rgba(167,139,250,.14);color:var(--nazih);border-color:var(--nazih);}
+.tab-btn.active[data-color=nazih2]{background:rgba(245,158,11,.14);color:var(--nazih2);border-color:var(--nazih2);}
+.tab-btn.active[data-color=khawla]{background:rgba(52,211,153,.14);color:var(--khawla);border-color:var(--khawla);}
+
+/* MAIN */
+main{max-width:860px;margin:0 auto;padding:14px 13px 60px;position:relative;z-index:1;}
+.panel{display:none;animation:fadeUp .25s ease;}
+.panel.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+/* SUMMARY */
+.sum-card{background:var(--surface);border:1px solid var(--border);border-radius:0 12px 12px 12px;padding:15px;margin-bottom:16px;}
+.sum-header{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap;}
+.sum-title{font-family:'Syne',sans-serif;font-size:.88rem;font-weight:700;line-height:1.4;}
+.speak-btn{display:inline-flex;align-items:center;gap:4px;padding:4px 12px;border-radius:14px;font-size:.72rem;cursor:pointer;transition:all .2s;border:1px solid;white-space:nowrap;flex-shrink:0;}
+.speak-btn.s{border-color:rgba(56,189,248,.35);background:rgba(56,189,248,.08);color:var(--salah);}
+.speak-btn.n{border-color:rgba(167,139,250,.35);background:rgba(167,139,250,.08);color:var(--nazih);}
+.speak-btn.n2{border-color:rgba(245,158,11,.35);background:rgba(245,158,11,.08);color:var(--nazih2);}
+.speak-btn.k{border-color:rgba(52,211,153,.35);background:rgba(52,211,153,.08);color:var(--khawla);}
+.speak-btn:hover{opacity:.8;}
+.sum-body{background:var(--card);border-radius:8px;padding:13px 15px;font-size:.83rem;line-height:1.82;color:#b8cce0;}
+.sum-body b{color:var(--text);}
+.sum-body ul,.sum-body ol{padding-left:16px;margin:4px 0;}
+.sum-body li{margin-bottom:3px;}
+
+/* SCORE ROW */
+.score-row{display:flex;align-items:center;gap:9px;padding:8px 13px;background:var(--surface);border:1px solid var(--border);border-radius:9px;margin:0 0 13px;flex-wrap:wrap;}
+.score-row span{font-size:.8rem;color:var(--muted);}
+.score-row strong{color:var(--text);}
+.pct-badge{font-size:.72rem;padding:2px 8px;border-radius:9px;background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.2);color:var(--success);}
+.prog-wrap{flex:1;min-width:50px;height:4px;background:var(--border);border-radius:2px;}
+.prog-fill{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--salah),var(--nazih));transition:width .35s ease;width:0%;}
+.reset-btn{padding:3px 11px;border-radius:13px;border:1px solid var(--border);background:var(--card);color:var(--muted);font-size:.72rem;cursor:pointer;transition:all .2s;margin-left:auto;}
+.reset-btn:hover{border-color:var(--danger);color:var(--danger);}
+
+/* SECTION HEADER */
+.sec-hdr{font-family:'Syne',sans-serif;font-size:.86rem;font-weight:700;margin:16px 0 10px;display:flex;align-items:center;gap:7px;}
+.badge{font-size:.65rem;padding:2px 8px;border-radius:9px;font-weight:600;}
+.badge.tf{background:rgba(251,146,60,.15);color:#fb923c;}
+.badge.s{background:rgba(56,189,248,.15);color:var(--salah);}
+.badge.n{background:rgba(167,139,250,.15);color:var(--nazih);}
+.badge.n2{background:rgba(245,158,11,.15);color:var(--nazih2);}
+.badge.k{background:rgba(52,211,153,.15);color:var(--khawla);}
+
+/* QUESTION CARD */
+.qcard{background:var(--card);border:1px solid var(--border);border-radius:9px;padding:13px 15px;margin-bottom:9px;transition:border-color .2s;}
+.qnum{color:var(--muted);font-size:.76rem;margin-right:4px;}
+.qtext{font-size:.84rem;margin-bottom:10px;line-height:1.6;}
+
+/* OPTIONS */
+.opts{display:flex;flex-direction:column;gap:6px;}
+.opt{text-align:left;padding:8px 11px;border-radius:6px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:.82rem;cursor:pointer;transition:all .15s;line-height:1.4;-webkit-tap-highlight-color:transparent;}
+.opt:not(:disabled):hover,.opt:not(:disabled):active{border-color:var(--salah);background:rgba(56,189,248,.07);}
+.opt.hn:not(:disabled):hover{border-color:var(--nazih);background:rgba(167,139,250,.07);}
+.opt.hn2:not(:disabled):hover{border-color:var(--nazih2);background:rgba(245,158,11,.07);}
+.opt.hk:not(:disabled):hover{border-color:var(--khawla);background:rgba(52,211,153,.07);}
+.opt.correct{background:rgba(52,211,153,.13)!important;border-color:var(--success)!important;color:var(--success)!important;}
+.opt.wrong{background:rgba(248,113,113,.11)!important;border-color:var(--danger)!important;color:var(--danger)!important;}
+.opt:disabled{cursor:default;}
+
+/* TF */
+.tf-row{display:flex;gap:7px;flex-wrap:wrap;}
+.tf-btn{padding:7px 18px;border-radius:6px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:.83rem;cursor:pointer;font-weight:500;transition:all .15s;-webkit-tap-highlight-color:transparent;}
+.tf-btn:not(:disabled):hover{border-color:#fb923c;background:rgba(251,146,60,.08);}
+.tf-btn.correct{background:rgba(52,211,153,.13)!important;border-color:var(--success)!important;color:var(--success)!important;}
+.tf-btn.wrong{background:rgba(248,113,113,.11)!important;border-color:var(--danger)!important;color:var(--danger)!important;}
+.tf-btn:disabled{cursor:default;}
+
+/* FEEDBACK */
+.fb{margin-top:7px;font-size:.78rem;padding:7px 10px;border-radius:5px;display:none;line-height:1.5;}
+.fb.correct{background:rgba(52,211,153,.1);color:var(--success);border:1px solid rgba(52,211,153,.22);display:block;}
+.fb.wrong{background:rgba(248,113,113,.09);color:var(--danger);border:1px solid rgba(248,113,113,.22);display:block;}
+
+@media(max-width:480px){
+  .audio-inner select{max-width:95px;}
+  .audio-inner input[type=range]{width:52px;}
+  .tab-btn{font-size:.68rem;padding:6px 9px;}
+  .sum-body{font-size:.79rem;}
+  .opt,.tf-btn{font-size:.79rem;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🧬 مراجعة شاملة – Reproductive Techniques</h1>
+  <p>Dr. Salah · Dr. Nazih · Dr. Khawla &nbsp;|&nbsp; All 5 Files Covered</p>
+  <div class="exam-badge">⚠️ COMPLETE EXAM REVIEW – 153 Questions</div>
+</header>
+
+<!-- STICKY AUDIO BAR -->
+<div id="audio-bar">
+  <div class="audio-inner">
+    <span>🔊</span>
+    <label>Voice:</label>
+    <select id="voice-select"><option value="">Default</option></select>
+    <label>Speed:</label>
+    <input type="range" id="rate-range" min="0.5" max="1.8" step="0.1" value="1">
+    <span id="rate-val">1.0×</span>
+    <label>Pitch:</label>
+    <input type="range" id="pitch-range" min="0.5" max="2.0" step="0.1" value="1">
+    <label>Vol:</label>
+    <input type="range" id="vol-range" min="0" max="1" step="0.1" value="1">
+    <button id="pause-btn" title="Pause / Resume">⏸</button>
+    <button id="stop-btn">⏹ Stop</button>
+    <button id="click-toggle" class="toggle-on" title="Click any word to hear it spoken">🖱 Word-Click: ON</button>
+    <span id="tts-status">Ready</span>
+  </div>
+</div>
+
+<!-- STICKY TAB NAV -->
+<div id="tab-nav">
+  <div class="tab-row">
+    <button class="tab-btn active" data-color="salah" data-tab="salah">📌 IUI – Salah</button>
+    <button class="tab-btn" data-color="salah" data-tab="ivf">🧪 IVF – Salah</button>
+    <button class="tab-btn" data-color="nazih" data-tab="nazih">💊 Estrus – Nazih</button>
+    <button class="tab-btn" data-color="nazih2" data-tab="superov">🔬 Superov – Nazih</button>
+    <button class="tab-btn" data-color="khawla" data-tab="khawla">📡 Ultrasound – Khawla</button>
+  </div>
+</div>
+
+<main>
+
+<!-- IUI -->
+<div id="panel-salah" class="panel active">
+  <div class="sum-card">
+    <div class="sum-header">
+      <div class="sum-title" style="color:var(--salah)">📋 IUI – Intra-Uterine Insemination (Dr. Salah)</div>
+      <button class="speak-btn s" data-speak="sum-salah">▶ Read Aloud</button>
+    </div>
+    <div class="sum-body" id="sum-salah">
+      <b>AI Techniques by Species:</b><ul>
+        <li>Cattle/Buffalo → Recto-vaginal (hand in rectum)</li>
+        <li>Mares → Vaginal (hand in vagina, NOT rectum)</li>
+        <li>Sheep, Sows, Bitches → Trans-cervical (no hand inside)</li>
+        <li>Mares/Bitches → Endoscopic trans-cervical</li>
+        <li>Sheep/Goats → Laparoscopic trans-abdominal</li>
+      </ul>
+      <b>Laparoscopy:</b> Greek – Laparo (abdomen/flank) + skopein (to examine). Advantages over open surgery: smaller sites, faster recovery, lower morbidity/infection, less pain.<br><br>
+      <b>Laparoscopic AI (LAI):</b> Pregnancy rates 60–80% with frozen semen. 1 ejaculate → 50–100 ewes. Injection site: 4 cm cranial to cornual bifurcation. Main disadvantage: high equipment cost + steep surgical expertise.<br>
+      <b>LAI Instruments:</b> Hopkins Telescope (30°, 10mm, 33cm) · 10mm Trocar &amp; Cannula (optical port) · 5mm Trocar &amp; Cannula (instrument ports) · Grasper Forceps (uterine stabilization) · Insemination Needle.<br><br>
+      <b>LAI Complications:</b> Puncture of urinary bladder/intestines/rumen · Subcutaneous emphysema (trocars too lateral) · Abscess/peritonitis/sepsis · Hematoma (proximity to mammary vessels) · Intra-abdominal adhesions (prior LAI/ET) · AI gun failure (O-ring/semen straw defects) · Uterine bleeding (expected during estrus).<br><br>
+      <b>Sheep &amp; Goat AI – Challenge:</b> Ewe cervix is very tortuous → low conception with intracervical AI.<br>
+      <b>Methods (simple → advanced):</b> Intra-vaginal → Intra-cervical → Trans-cervical (Guelph / curved catheters / PGE2 cream) → Laparoscopic.<br>
+      <b>Sperm doses:</b> Vaginal: 50–100M · Cervical: 25–50M · Laparoscopic: 15–20M.<br>
+      <b>Goats easier than sheep</b> for TCAI: fewer and less deep cervical folds → acceptable conception rates.
+    </div>
+  </div>
+  <div class="score-row">
+    <span>Score: <strong id="sc-salah">0</strong>/<strong id="st-salah">0</strong></span>
+    <span class="pct-badge" id="sp-salah">0%</span>
+    <div class="prog-wrap"><div class="prog-fill" id="pb-salah"></div></div>
+    <button class="reset-btn" data-reset="salah">↺ Reset</button>
+  </div>
+  <div class="sec-hdr">True / False <span class="badge tf">15 Questions</span></div>
+  <div id="tf-salah"></div>
+  <div class="sec-hdr">Multiple Choice <span class="badge s">18 Questions</span></div>
+  <div id="mcq-salah"></div>
+</div>
+
+<!-- IVF -->
+<div id="panel-ivf" class="panel">
+  <div class="sum-card">
+    <div class="sum-header">
+      <div class="sum-title" style="color:var(--salah)">📋 IVF – In Vitro Fertilization (Dr. Salah)</div>
+      <button class="speak-btn s" data-speak="sum-ivf">▶ Read Aloud</button>
+    </div>
+    <div class="sum-body" id="sum-ivf">
+      <b>3 Steps:</b> Oocyte Recovery → In Vitro Maturation (IVM) → In Vitro Fertilization (IVF)<br><br>
+      <b>Slaughterhouse Oocyte Methods:</b><ul>
+        <li>Puncture: 18-gauge needle, whole ovarian surface, 5ml medium</li>
+        <li>Slicing: scalpel blade along ovarian surface</li>
+        <li>Aspiration: 20-gauge needle + 1ml medium, visible follicles only</li>
+      </ul>
+      <b>Oocyte Grades:</b> A (≥5 cumulus layers, homogenous) · B (2–4 layers, homogenous) · C (partial denudation, irregular) · D (complete denudation, irregular – worst).<br>
+      <b>IVM Conditions:</b> 39°C · 95% humidity · 5% CO₂ · 24h. Assessment: first polar body in perivitelline space + cumulus expansion. Oocyte diameter must be &gt;120 µm. FCS &gt; BSA for maturation medium.<br>
+      <b>Culture Media:</b> Triple distilled water (99%) + Ions/Glucose/Amino acids/Vitamins/Antioxidants/Proteins/Growth factors/Buffer. Supplements: Antibiotics + FSH/LH/Estradiol/Progesterone + BSA/FCS/follicular fluid.<br><br>
+      <b>IVF Methods:</b><ul>
+        <li>Conventional: 4-well plates, 25–50 oocytes/well, 10⁶ sperm, 39°C, 5% CO₂, penetration 4–6h</li>
+        <li>ICSI: 1 sperm injected directly into oocyte. Tail separated from head. No acrosome reaction needed.</li>
+      </ul>
+      <b>Sperm Capacitation:</b> BSA 5–10% + Heparin 10µg/ml + Caffeine 5mM + Antibiotics. Fresh semen: 4h incubation. Frozen-thawed: 15 min. Conditions: 38.5–39°C, 90–95% humidity, 5% CO₂.<br>
+      <b>Fertilization confirmed by:</b> sperm head in cytoplasm + 2nd polar body.<br>
+      <b>Embryo Storage:</b> Room temp 8–12h → 5°C 24–48h → –196°C liquid nitrogen. Ice crystals cause 30–50% damage.<br>
+      <b>IVEP Applications:</b> Stem cells · Transgenic animals · Cloning · Cryopreservation · Embryo sexing · Drug testing · Gene studies · Genome reprogramming.
+    </div>
+  </div>
+  <div class="score-row">
+    <span>Score: <strong id="sc-ivf">0</strong>/<strong id="st-ivf">0</strong></span>
+    <span class="pct-badge" id="sp-ivf">0%</span>
+    <div class="prog-wrap"><div class="prog-fill" id="pb-ivf"></div></div>
+    <button class="reset-btn" data-reset="ivf">↺ Reset</button>
+  </div>
+  <div class="sec-hdr">True / False <span class="badge tf">12 Questions</span></div>
+  <div id="tf-ivf"></div>
+  <div class="sec-hdr">Multiple Choice <span class="badge s">18 Questions</span></div>
+  <div id="mcq-ivf"></div>
+</div>
+
+<!-- ESTRUS SYNC -->
+<div id="panel-nazih" class="panel">
+  <div class="sum-card">
+    <div class="sum-header">
+      <div class="sum-title" style="color:var(--nazih)">📋 Estrus Synchronization – Dr. Nazih</div>
+      <button class="speak-btn n" data-speak="sum-nazih">▶ Read Aloud</button>
+    </div>
+    <div class="sum-body" id="sum-nazih">
+      <b>Non-Hormonal Methods:</b><ul>
+        <li><b>Light:</b> Short-day breeders (decreasing photoperiod triggers activity). Controlled lighting shifts breeding season. Tungsten slightly better than fluorescent.</li>
+        <li><b>Nutrition (Flushing):</b> Increase energy 4–6 days before estrus → more follicles ovulate → more lambs (related to β-carotene). Does NOT advance breeding season onset.</li>
+        <li><b>Male Effect:</b> Vasectomised ram → stimulates estrous cycles + partial synchronization.</li>
+      </ul>
+      <b>Hormonal Methods:</b><ul>
+        <li><b>GnRH:</b> Stimulates endogenous gonadotrophins. Used with eCG to induce premature puberty in gilts.</li>
+        <li><b>eCG:</b> Serum of pregnant mares. Mainly FSH-like (some LH-like).</li>
+        <li><b>hCG:</b> Urine of pregnant women. Mainly LH-like (some FSH-like).</li>
+        <li><b>hMG:</b> Urine of menopausal women. High FSH-like action.</li>
+        <li><b>Estrogens:</b> Affect behavior + genital tract. Do NOT cause ovulation. Large doses → pituitary inhibition.</li>
+        <li><b>Progestogens (FGA/MAP sponges):</b> Mimic CL → suppress cyclicity → synchronized return. Outside breeding season: combine with eCG. Goats: estrus 36–48h after removal. First estrus may have reduced fertility.</li>
+        <li><b>PGF2α:</b> CL luteolysis. CL refractory days 1–5. Ewe: responsive 9 days; goat: 13 days. Two injections 8–9 days apart. Estrus 36–46h post-injection. ABORTIFACIENT – never in pregnant animals.</li>
+        <li><b>Melatonin (18mg, base of ear):</b> Advances breeding season 2–3 months. Rams separated ≥7 days before implant, 30–40 days total. Peak mating 25–35 days after reintroduction. NOT for ewe lambs.</li>
+        <li><b>Immunization (androstenedione conjugate):</b> Inject 8 &amp; 4 weeks before tupping. +25% lambing. NOT for mountain/hill breeds.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="score-row">
+    <span>Score: <strong id="sc-nazih">0</strong>/<strong id="st-nazih">0</strong></span>
+    <span class="pct-badge" id="sp-nazih">0%</span>
+    <div class="prog-wrap"><div class="prog-fill" id="pb-nazih"></div></div>
+    <button class="reset-btn" data-reset="nazih">↺ Reset</button>
+  </div>
+  <div class="sec-hdr">Multiple Choice <span class="badge n">20 Questions</span></div>
+  <div id="mcq-nazih"></div>
+</div>
+
+<!-- SUPEROVULATION -->
+<div id="panel-superov" class="panel">
+  <div class="sum-card">
+    <div class="sum-header">
+      <div class="sum-title" style="color:var(--nazih2)">📋 Superovulation – Dr. Nazih</div>
+      <button class="speak-btn n2" data-speak="sum-superov">▶ Read Aloud</button>
+    </div>
+    <div class="sum-body" id="sum-superov">
+      <b>Definition:</b> Release of multiple eggs at a single estrus. Cow: up to 10+ ova, up to 5 normal transferable embryos. Normal: 1 follicle in cows/mares; 2 in ewes.<br>
+      <b>Purposes:</b> Embryo transfer · Estrus synchronization · Shorten generation interval (≥1 year) · Increase animal population · Economic reasons.<br>
+      <b>Prerequisites:</b> Cow examined first · Best time: days 9–14 of estrous cycle · Ultrasound monitors follicular growth.<br><br>
+      <b>FSH Protocol:</b> Twice daily × 4 days. Half-life ~5h. PGF2α on day 3 → heat 48–72h → double AI → flush day 6. Types: Follitropin, Pulsatile. Pros: good quality embryos. Cons: impure, short half-life, laborious, may cause antibodies.<br><br>
+      <b>PMSG Protocol:</b> FSH+LH activity. Half-life ~40h (persists 10 days). Single injection. Day 9: 2500–3000 IU. PGF2α 48h later → heat 48–72h after → AI. Flush day 6. 2nd PGF2α 12–24h after first → improves yield. Pros: easy, single injection, large numbers. Cons: very high progesterone, large ovary sequel, non-ovulatory follicles produce excess estrogen → disturbs fertilization.<br><br>
+      <b>eCG:</b> FSH+LH activity. Dose 2500 IU IM (range 1500–3000). IV anti-eCG antibodies at 1st AI (12–18h after estrus) overcome long half-life problem. NOT for cows (abnormal LH/progesterone profiles). Widely used in ewes.<br>
+      <b>CIDR:</b> Contains progesterone. Used in superovulation/embryo transfer.<br>
+      <b>Without PGF2α:</b> Day 15–16 (cow)/16–17 (heifer). NOT recommended – reduced ova, variable estrus.<br>
+      <b>Repeat interval:</b> Minimum 45 days.<br>
+      <b>Goats/Sheep:</b> FSH every 12h × last 3–4 days of progesterone treatment; OR PMSG single injection 24–48h before CIDR removal (~500 IU in goats).<br><br>
+      <b>10 Factors affecting response:</b> Physiological status · Age · Breed · Nutrition · Body condition · Hormonal preparation · Dominant follicle status · Climate · Additional hormones · Seasonal/treatment duration.<br>
+      <b>Complications:</b> Premature ovulation · CL formation → high progesterone → estrus/LH surge failure · Unovulated follicles (eCG) grow → excess estrogen → disturbs fertilization mechanism.
+    </div>
+  </div>
+  <div class="score-row">
+    <span>Score: <strong id="sc-superov">0</strong>/<strong id="st-superov">0</strong></span>
+    <span class="pct-badge" id="sp-superov">0%</span>
+    <div class="prog-wrap"><div class="prog-fill" id="pb-superov"></div></div>
+    <button class="reset-btn" data-reset="superov">↺ Reset</button>
+  </div>
+  <div class="sec-hdr">True / False <span class="badge tf">20 Questions</span></div>
+  <div id="tf-superov"></div>
+  <div class="sec-hdr">Multiple Choice <span class="badge n2">30 Questions</span></div>
+  <div id="mcq-superov"></div>
+</div>
+
+<!-- ULTRASONOGRAPHY -->
+<div id="panel-khawla" class="panel">
+  <div class="sum-card">
+    <div class="sum-header">
+      <div class="sum-title" style="color:var(--khawla)">📋 Ultrasonography – Dr. Khawla</div>
+      <button class="speak-btn k" data-speak="sum-khawla">▶ Read Aloud</button>
+    </div>
+    <div class="sum-body" id="sum-khawla">
+      <b>3 Types of Ultrasound:</b><ul>
+        <li><b>A-mode (Amplitude-depth):</b> Single crystal. Echoes → oscilloscope peaks OR audible signal. Quick and simple. CANNOT determine fetal number or viability.</li>
+        <li><b>B-mode (Real-time):</b> PREFERRED for small and large ruminants. Accurate, rapid, safe.</li>
+        <li><b>Doppler:</b> Detects uteroplacental/fetoplacental perfusion. Fetal heartbeats, blood flow, movements. Fetal pulse FASTER than maternal. Fetal blood flow = most diagnostic feature.</li>
+      </ul>
+      <b>Transducers:</b><ul>
+        <li><b>5 MHz linear array:</b> Rectangular image · 0–10 cm · Good resolution → pregnancy diagnosis, fetal sex</li>
+        <li><b>7.5 MHz linear (prostate):</b> 0–7 cm · Highest resolution → follicle/CL, early pregnancy, fetal sex</li>
+        <li><b>3.5 MHz sector/linear:</b> 0–20 cm · Lower resolution → advanced gestation · Fan-shaped image (rotating crystals, narrow at surface)</li>
+      </ul>
+      <b>Landmark in sheep/goats:</b> Urinary bladder (anechoic, on pelvic floor) = reference for both trans-rectal AND trans-abdominal uterine exam. After superovulation → uterus shows fluid accumulation, homogenous non-smooth wall.<br><br>
+      <b>8 Uses of B-mode:</b> Pregnancy (early + advanced) · Fetal number · Sex determination · Early embryonic death · Estrus detection · Cystic ovaries · Physiological state · Fetal age estimation.<br>
+      <b>Fetal Age Parameters:</b> Crown-Rump Length · Placentome length/width · Embryonic vesicle length · Transthoracic length · Transabdominal length · Head length/width.<br><br>
+      <b>Post-Exam Procedure (in order):</b><ol>
+        <li>Power off the tools</li>
+        <li>Pull out the PLUG from socket (NOT the cable)</li>
+        <li>Clean probe with soft sterile cotton ball</li>
+        <li>Put probe into special case</li>
+      </ol>
+    </div>
+  </div>
+  <div class="score-row">
+    <span>Score: <strong id="sc-khawla">0</strong>/<strong id="st-khawla">0</strong></span>
+    <span class="pct-badge" id="sp-khawla">0%</span>
+    <div class="prog-wrap"><div class="prog-fill" id="pb-khawla"></div></div>
+    <button class="reset-btn" data-reset="khawla">↺ Reset</button>
+  </div>
+  <div class="sec-hdr">Multiple Choice <span class="badge k">20 Questions</span></div>
+  <div id="mcq-khawla"></div>
+</div>
+
+</main>
+
+<script>
+/* ── STICKY OFFSET: measure audio-bar actual height ── */
+function setOffset(){
+  const h=document.getElementById('audio-bar').offsetHeight;
+  document.documentElement.style.setProperty('--audio-h',h+'px');
+}
+setOffset();
+window.addEventListener('resize',setOffset);
+
+/* ══════════════════════════════════
+   QUESTION DATA
+══════════════════════════════════ */
+const TF_SALAH=[
+  {q:"In cattle and buffalo, AI is performed using the recto-vaginal method where one hand is placed in the rectum.",a:true,e:"Correct. Cattle/buffalo use recto-vaginal technique — hand in the rectum guides the catheter trans-cervically."},
+  {q:"Mares use the recto-vaginal AI technique just like cattle.",a:false,e:"Incorrect. Mares use the vaginal technique — the hand is placed inside the VAGINA, not the rectum."},
+  {q:"Laparoscopy originates from Greek words meaning abdomen/flank and to examine.",a:true,e:"Correct. Laparo = abdomen/flank; skopein = to examine. Illuminated telescope to examine the abdominal cavity."},
+  {q:"Laparoscopic AI consistently yields pregnancy rates of 60–80% with frozen semen in small ruminants.",a:true,e:"Correct! LAI with frozen semen achieves 60–80% pregnancy rates — higher than vaginal or TCAI methods."},
+  {q:"One frozen ejaculate via laparoscopy can inseminate only 5–10 ewes.",a:false,e:"Incorrect. One frozen ejaculate can inseminate 50–100 ewes via LAI — a major economic advantage."},
+  {q:"The injection site in laparoscopic AI is 4 cm cranial to the cornual bifurcation.",a:true,e:"Correct! The standard injection site is 4 cm cranial to the cornual bifurcation."},
+  {q:"The main disadvantage of laparoscopic AI is that pregnancy rates are too low.",a:false,e:"Incorrect. The main disadvantages are HIGH equipment cost and the steep surgical expertise curve required."},
+  {q:"The ewe cervical canal is very tortuous, making intrauterine insemination difficult.",a:true,e:"Correct. The highly tortuous ewe cervix is the main limitation of AI in sheep."},
+  {q:"Intracervical AI in sheep results in higher conception rates than natural service.",a:false,e:"Incorrect. Intracervical AI results in LOWER conception rates AND fewer lambs per litter than natural service."},
+  {q:"For laparoscopic AI in sheep, only 15–20 million spermatozoa per dose are needed.",a:true,e:"Correct! LAI needs only 15–20M sperm vs. 50–100M for vaginal insemination — efficient use of semen."},
+  {q:"Trans-cervical insemination is more difficult in goats than in sheep.",a:false,e:"Incorrect. It is EASIER in goats — fewer and less deep cervical folds than ewes."},
+  {q:"Subcutaneous emphysema during LAI occurs when trocars are placed too laterally.",a:true,e:"Correct. In large animals with broad abdominal girth, too-lateral trocars risk subcutaneous emphysema."},
+  {q:"Uterine bleeding during LAI is expected because of increased blood supply during estrus.",a:true,e:"Correct. Increased blood supply during estrus means minor oozing from injection sites is expected."},
+  {q:"Intra-abdominal adhesions can form in animals that have undergone previous LAI procedures.",a:true,e:"Correct. Prior LAI or surgical embryo flushes can cause omentum adhesions to the body wall."},
+  {q:"Vaginal insemination in sheep has excellent conception rates because semen is deposited near the UTJ.",a:false,e:"Incorrect. Vaginal AI in sheep has EXTREMELY POOR conception rates. Semen is in the cranial vagina, far from the UTJ."},
+];
+
+const MCQ_SALAH=[
+  {q:"Which AI technique is used in mares with the guiding hand placed in the vagina?",o:["Recto-vaginal","Vaginal","Laparoscopic","Endoscopic"],a:1,e:"Mares use the vaginal technique — hand inside the vagina guides the catheter through to the uterus."},
+  {q:"What is the recommended sperm dose for intracervical AI in sheep?",o:["15–20 million","25–50 million","50–100 million","100–200 million"],a:1,e:"Intracervical AI requires 25–50 million sperm. Vaginal needs 50–100M; laparoscopic only 15–20M."},
+  {q:"Which instrument is used for uterine stabilization during laparoscopic AI?",o:["Hopkins Telescope","10mm Trocar & Cannula","Grasper Forceps","Insemination Needle"],a:2,e:"The Grasper Forceps is specifically for uterine stabilization during laparoscopic AI."},
+  {q:"Which AI method involves trans-abdominal passage of the endoscope in sheep and goats?",o:["Trans-cervical","Recto-vaginal","Laparoscopic","Vaginal"],a:2,e:"Laparoscopic AI involves trans-abdominal passage of the endoscope in sheep and goats."},
+  {q:"The Guelph TCAI method in sheep involves:",o:["Placing the hand in the rectum","Grasping the cervix while placing the animal in a special position","Using laparoscopic instruments","Injecting PGF2α before AI"],a:1,e:"The Guelph method grasps the cervix while placing the animal in a special position for trans-cervical AI."},
+  {q:"Which does NOT require laparoscopy?",o:["Ovariectomy in goats","Embryo transfer in sheep","Estrus synchronization using intravaginal sponges","Pregnancy diagnosis in dogs"],a:2,e:"Intravaginal sponges for estrus synchronization do NOT need laparoscopy. All other options are laparoscopic applications."},
+  {q:"Hopkins Telescope specifications are:",o:["30° angle, 5mm, 20cm","30° angle, 10mm, 33cm","45° angle, 10mm, 25cm","15° angle, 8mm, 30cm"],a:1,e:"The Hopkins Telescope is 30° angle, 10mm diameter, 33cm length."},
+  {q:"IUI in farm animals was originally performed primarily for:",o:["Preventing reproductive diseases","Economic reasons — optimize fertilization with low doses","Replacing natural mating entirely","Preventing multiple ovulations"],a:1,e:"IUI in farm animals was originally performed for economic reasons — optimizing fertilization with low doses and poor-quality semen."},
+  {q:"Which LAI complication occurs due to proximity to mammary vessel branches?",o:["Subcutaneous emphysema","Peritonitis","Hematoma/subcutaneous bleeding","Uterine bleeding"],a:2,e:"Hematoma and subcutaneous bleeding occur due to proximity to branches of the mammary vessels during LAI."},
+  {q:"PGE2 cream (Dinoprostone) is used in TCAI to:",o:["Prevent bleeding","Cause cervical dilation","Stimulate ovulation","Preserve semen quality"],a:1,e:"PGE2 creams cause cervical dilation, facilitating trans-cervical catheter passage through the tortuous sheep cervix."},
+  {q:"Vaginal insemination in ewes can be improved by:",o:["Using frozen semen only","Inseminating twice daily and raising the hind quarters","Administering eCG before AI","Using curved catheters"],a:1,e:"Inseminating twice daily and raising the hind quarters after insemination improves vaginal AI conception rates."},
+  {q:"The 5mm Trocar & Cannula in LAI serves as:",o:["Optical port","Instrument port","Insemination port","CO₂ port"],a:1,e:"5mm Trocar & Cannula = instrument ports. The 10mm Trocar & Cannula = optical port."},
+  {q:"AI gun failure during LAI most commonly occurs due to:",o:["Excessive CO₂ pressure","Faulty O-rings or faulty semen straw batches","Incorrect animal positioning","Poor lighting"],a:1,e:"AI gun failure typically occurs due to faulty O-rings or faulty batches of semen straws."},
+  {q:"Which species use the endoscopic trans-cervical AI method?",o:["Cattle and buffalo","Mares and bitches","Sheep and goats","Sows and mares"],a:1,e:"Mares and bitches use the endoscopic trans-cervical AI method."},
+  {q:"Which organ in the caudal abdomen is at greatest risk during LAI?",o:["Rumen","Urinary bladder","Spleen","Cecum"],a:1,e:"The urinary bladder is at risk in the caudal abdomen; cecum/small intestines mid-abdomen; caudal rumen cranially."},
+  {q:"Why is LAI preferable to intracervical AI in sheep?",o:["Cheaper and easier","Deposits semen intrauterinely, bypassing the tortuous cervix","No anesthesia needed","Can be done on pregnant ewes"],a:1,e:"LAI bypasses the highly tortuous ewe cervix by depositing semen directly into the uterus trans-abdominally."},
+  {q:"How many spermatozoa per dose for vaginal insemination in sheep?",o:["15–20 million","25–50 million","50–100 million","100–200 million"],a:2,e:"Vaginal insemination in sheep requires 50–100 million sperm — the highest dose requirement of all AI methods."},
+  {q:"Which species use trans-cervical AI WITHOUT placing the hand inside the body?",o:["Cattle and mares","Sheep, sows, and bitches","Only cattle","Only goats"],a:1,e:"Sheep, sows, and bitches use trans-cervical AI where the catheter passes through the cervix with no hand placed inside."},
+];
+
+const TF_IVF=[
+  {q:"IVF involves fertilization of the egg inside the body (in vivo).",a:false,e:"Incorrect. IVF = IN VITRO fertilization — the egg is fertilized OUTSIDE the body in a laboratory."},
+  {q:"Grade A oocytes have at least 5 layers of cumulus cells and homogenous cytoplasm.",a:true,e:"Correct! Grade A = best quality — at least 5 cumulus layers with homogenous cytoplasm."},
+  {q:"The aspiration method for slaughterhouse oocyte collection uses an 18-gauge needle.",a:false,e:"Incorrect. Aspiration uses a 20-gauge needle. The 18-gauge needle is used in the PUNCTURE method."},
+  {q:"IVM is performed at 39°C with 95% humidity and 5% CO₂ for 24 hours.",a:true,e:"Correct! Exact IVM conditions: 39°C, 95% humidity, 5% CO₂, 24 hours."},
+  {q:"Fetal calf serum (FCS) is superior to BSA in oocyte maturation medium.",a:true,e:"Correct! FCS promotes cumulus expansion, enhances oocyte maturation, and supports regular embryonic development."},
+  {q:"In conventional IVF, approximately 1 million (10⁶) sperm are used in the fertilizing media.",a:true,e:"Correct! Conventional IVF uses 10⁶ sperm per well with 25–50 oocytes."},
+  {q:"In ICSI, multiple sperm cells are needed because several must penetrate the zona pellucida.",a:false,e:"Incorrect. ICSI requires only ONE sperm per oocyte — directly injected into the cytoplasm. No zona penetration needed."},
+  {q:"In ICSI, the acrosome reaction is required for successful fertilization.",a:false,e:"Incorrect. In ICSI, the acrosome reaction is NOT needed — sperm is injected directly into the oocyte cytoplasm."},
+  {q:"Sperm penetration of the oocyte in conventional IVF occurs within 4–6 hours.",a:true,e:"Correct! Penetration occurs 4–6 hours after combining oocytes and sperm in conventional IVF."},
+  {q:"Deep-freezing embryos at –196°C causes 30–50% damage due to ice crystal formation.",a:true,e:"Correct! Ice crystal formation within embryonic cells is the main cause of 30–50% damage in cryopreservation."},
+  {q:"Oocyte maturation is assessed by observing the first polar body in the perivitelline space.",a:true,e:"Correct! First polar body in the perivitelline space + cumulus oocyte complex expansion are the two maturation indicators."},
+  {q:"Grade D oocytes are the best quality for IVF procedures.",a:false,e:"Incorrect. Grade D (completely denuded, irregular cytoplasm) is the WORST quality. Grades A and B are used for IVF."},
+];
+
+const MCQ_IVF=[
+  {q:"What are the three main steps of IVF?",o:["Oocyte recovery → IVF → Embryo transfer","Oocyte recovery → IVM → IVF","Sperm capacitation → IVM → IVF","Superovulation → IVM → IVF"],a:1,e:"The 3 steps are: 1) Oocyte Recovery, 2) In Vitro Maturation (IVM), 3) In Vitro Fertilization (IVF)."},
+  {q:"Which instrument is used in the slicing method of oocyte collection?",o:["18-gauge needle","20-gauge needle","Scalpel blade","Laparoscope"],a:2,e:"The slicing method uses a scalpel blade to make incisions along the ovarian surface in 5ml harvesting medium."},
+  {q:"Which oocyte grade has 2–4 cumulus cell layers with homogenous cytoplasm?",o:["Grade A","Grade B","Grade C","Grade D"],a:1,e:"Grade B: 2–4 cumulus cell layers, homogenous cytoplasm — second-best quality for IVF."},
+  {q:"Minimum oocyte diameter required for successful IVM?",o:["Greater than 50 µm","Greater than 80 µm","Greater than 120 µm","Greater than 150 µm"],a:2,e:"Oocyte diameter must be more than 120 µm for successful in vitro maturation."},
+  {q:"Which two criteria evaluate oocyte maturation?",o:["Zona pellucida thickness and cumulus count","First polar body + cumulus oocyte complex expansion","Oocyte color and diameter","Sperm binding and cortical reaction"],a:1,e:"Maturation: (1) first polar body in perivitelline space and (2) cumulus oocyte complex (COC) expansion."},
+  {q:"Which component makes up 99% of culture media composition?",o:["Amino acids","Glucose","Triple distilled water","Buffer system"],a:2,e:"Triple distilled water makes up 99% of the culture media — the primary constituent."},
+  {q:"Heparin concentration in capacitation media is:",o:["1 µg/ml","5 µg/ml","10 µg/ml","20 µg/ml"],a:2,e:"Heparin is used at 10 µg/ml in capacitation media to facilitate sperm capacitation and fertilization."},
+  {q:"Fresh semen incubation time in capacitation media before mixing with oocytes is:",o:["15 minutes","1 hour","4 hours","24 hours"],a:2,e:"Fresh semen requires 4 hours of incubation in capacitation media. Frozen-thawed semen needs only 15 minutes."},
+  {q:"What confirms successful fertilization in IVF?",o:["Cumulus expansion only","Sperm head in cytoplasm + 2nd polar body","First polar body disappearance","Zona pellucida hardening only"],a:1,e:"Fertilization is confirmed by: (1) sperm head in the cytoplasm AND (2) 2nd polar body present."},
+  {q:"Short-term embryo storage for direct transfer is at:",o:["–37°C for 12 hours","5°C for 24–48 hours","Room temperature for 8–12 hours","–196°C for 1 week"],a:2,e:"Short-term storage for direct transfer: room temperature for 8–12 hours."},
+  {q:"In ICSI, what must be done to the sperm before injection?",o:["Capacitate for 4 hours","Mechanically separate the tail from the head","Freeze then thaw","Complete the acrosome reaction"],a:1,e:"In ICSI, the sperm's tail is mechanically separated from the head before injection into the oocyte cytoplasm."},
+  {q:"Which IVEP application involves producing genetically identical animals?",o:["Embryo sexing","Drug testing","Cloning","Cryopreservation"],a:2,e:"Cloning produces genetically identical animals and is a key application of in vitro embryo production (IVEP)."},
+  {q:"Temperature for thawing frozen semen before capacitation is:",o:["25–27°C","35–37°C","39–41°C","42–45°C"],a:1,e:"Frozen semen is thawed in warm water at 35–37°C before capacitation treatment."},
+  {q:"How many oocytes are placed per well in conventional IVF?",o:["1–5","10–15","25–50","100–200"],a:2,e:"Approximately 25–50 oocytes are placed per well in 4-well tissue culture plates for conventional IVF."},
+  {q:"Which IVF method does NOT require the acrosome reaction?",o:["Conventional IVF","ICSI","Both require it","Neither requires it"],a:1,e:"ICSI bypasses the need for acrosome reaction — sperm is directly injected into the oocyte cytoplasm."},
+  {q:"The main cause of embryo damage during long-term cryopreservation is:",o:["Osmotic shock","Ice crystal formation within embryonic cells","Free radical damage","pH imbalance"],a:1,e:"Ice crystal formation within embryonic cells is the primary cause of 30–50% embryo damage in cryopreservation."},
+  {q:"Caffeine concentration in capacitation media is:",o:["1 mM","5 mM","10 mM","20 mM"],a:1,e:"Caffeine is added at 5 mM concentration to capacitation media to enhance sperm capacitation and fertilization rates."},
+  {q:"Which lab equipment factor is essential for IVM?",o:["Donor age","Oocyte diameter","Tissue culture type and supplements","Inverted microscope, CO₂ incubator, and hood"],a:3,e:"Providing the necessary lab instruments — inverted microscope, culture hood, CO₂ incubator — is a key factor for IVM success."},
+];
+
+const MCQ_NAZIH=[
+  {q:"Ewes and does are classified as what type of seasonal breeders?",o:["Long-day breeders","Short-day breeders","Year-round breeders","Temperature-dependent breeders"],a:1,e:"Ewes and does are short-day breeders — reproductive activity is triggered by DECREASING photoperiod (shortening autumn days)."},
+  {q:"Which lighting type is slightly better for photoperiod manipulation in ewes?",o:["Fluorescent","LED","Tungsten","UV"],a:2,e:"Both tungsten and fluorescent lights have been used, but tungsten appears slightly better for ewes."},
+  {q:"Flushing works by:",o:["Extending the breeding season","Increasing the number of follicles that mature and ovulate","Directly stimulating LH release","Improving semen quality in rams"],a:1,e:"Flushing increases energy intake 4–6 days before estrus → more follicles ovulate → more lambs/piglets born."},
+  {q:"The male effect uses which type of ram?",o:["Fertile intact ram","Vasectomised ram","Castrated ram","Young ram lamb"],a:1,e:"A vasectomised (teaser) ram stimulates onset of estrous cycles and partial synchronization without pregnancy risk."},
+  {q:"eCG is obtained from:",o:["Urine of pregnant women","Urine of pregnant mares","Serum of pregnant mares","Pituitary glands of cattle"],a:2,e:"eCG is obtained from the SERUM of pregnant mares. It has mainly FSH-like activity with some LH-like activity."},
+  {q:"hCG has mainly what type of activity?",o:["FSH-like","LH-like","Progesterone-like","GnRH-like"],a:1,e:"hCG has mainly LH-like activity with some FSH-like activity. It is obtained from urine of pregnant women."},
+  {q:"Why are pituitary-extracted FSH/LH NOT used routinely commercially?",o:["Not effective in sheep","Expensive, time-consuming, and carry BSE risk","Cause superovulation","Permanently suppress cyclicity"],a:1,e:"Pituitary extracts are expensive, time-consuming, and risk transmitting BSE (bovine spongiform encephalitis)."},
+  {q:"Large doses of estrogens result in:",o:["Enhanced ovulation","Pituitary inhibition","Stimulated LH release","Increased progesterone"],a:1,e:"Large doses of estrogens cause pituitary INHIBITION. They affect behavior and genital tract but don't reliably induce ovulation."},
+  {q:"The main principle behind progestogen use for estrus synchronization is:",o:["Direct FSH stimulation","Mimic CL — suppress cyclicity via negative feedback, synchronized return when withdrawn","Cause CL luteolysis","Stimulate GnRH pulses"],a:1,e:"Progestogens mimic the CL's negative feedback on the anterior pituitary, suppressing cyclicity until withdrawn."},
+  {q:"Which progestogens are most commonly used in intravaginal sponges for ewes?",o:["Dexamethasone and cortisol","Natural progesterone","FGA (fluorogestone acetate) and MAP (medroxyprogesterone acetate)","hCG and eCG"],a:2,e:"FGA and MAP are potent short-acting analogues that have superseded natural progesterone in intravaginal sponges."},
+  {q:"eCG is NOT required for sponge-treated ewes when:",o:["During the non-breeding season","Sponges are inserted within 150 days BEFORE the median lambing date of current year","Rams are running with ewes","eCG is always required"],a:1,e:"Rule: if sponges are NOT inserted earlier than 150 days before the median lambing date, eCG will not be needed."},
+  {q:"Reduced fertility at the FIRST synchronized estrus is due to:",o:["Insufficient sperm numbers","Poor progestogen absorption or abnormal steroid balance affecting sperm transport/survival","Failure of ovulation","Immune reaction to sponge material"],a:1,e:"Reduced first-estrus fertility results from poor sponge absorption or abnormal steroid balance affecting sperm transport and survival."},
+  {q:"How long after sponge removal do goats show intense estrus?",o:["12–24 hours","24–36 hours","36–48 hours","48–72 hours"],a:2,e:"Goats show intense estrus 36–48 hours after sponge removal. Note: goats object more to sponge insertion than ewes."},
+  {q:"The ewe CL is RESPONSIVE to PGF2α for how many days?",o:["3 days","5 days","9 days","13 days"],a:2,e:"Ewe CL is responsive for 9 days; goat CL for 13 days. Both are refractory for 3–5 days post-ovulation."},
+  {q:"Two PGF2α injections to synchronize randomly-cycling ewes should be given:",o:["2–3 days apart","5–6 days apart","8–9 days apart","14 days apart"],a:2,e:"Two injections 8–9 days apart are needed to cover all ewes at random stages of their estrous cycle."},
+  {q:"PGF2α is absolutely CONTRAINDICATED in:",o:["Non-cycling ewes","Lactating ewes","Pregnant animals","Post-partum ewes"],a:2,e:"PGF2α is an ABORTIFACIENT — must NEVER be used in animals that might be pregnant."},
+  {q:"Melatonin implants contain how many mg and where placed?",o:["9 mg, behind shoulder","18 mg, subcutaneously at base of ear","12 mg, intramuscularly in neck","6 mg, under belly skin"],a:1,e:"Melatonin implants contain 18 mg and are inserted subcutaneously at the base of the ear."},
+  {q:"After melatonin implant insertion, rams should be reintroduced after how many days?",o:["Immediately","7–15 days","30–40 days","60 days"],a:2,e:"Rams must be separated ≥7 days BEFORE implant insertion and remain separated for 30–40 days before reintroduction."},
+  {q:"Immunization against androstenedione increases lambing percentage by approximately:",o:["10%","25%","50%","75%"],a:1,e:"Immunization with androstenedione conjugate increases lambing percentage by approximately 25%."},
+  {q:"Why should androstenedione immunization NOT be used in mountain/hill breeds?",o:["Already high ovulation rates","Risk of pregnancy toxemia in multiple-bearing ewes if inadequately fed","Immune suppression","Ineffective in these breeds"],a:1,e:"Multiple pregnancies from increased ovulation risk pregnancy toxemia if mountain/hill breed ewes are inadequately fed."},
+];
+
+const TF_SUPEROV=[
+  {q:"Superovulation is defined as the release of multiple eggs at a single estrus.",a:true,e:"Correct! Superovulation = release of many oocytes (eggs) during a SINGLE estrus period."},
+  {q:"Normally, two follicles rupture in cows and mares, releasing two ova.",a:false,e:"Incorrect. Normally ONE follicle ruptures in cows and mares. TWO follicles rupture in EWES."},
+  {q:"The best time to initiate superovulation in cows is between days 9–14 of the estrous cycle.",a:true,e:"Correct! Days 9–14 is optimal — CL is responsive and dominant follicle conditions are appropriate."},
+  {q:"FSH has a half-life of approximately 40 hours in the cow.",a:false,e:"Incorrect. FSH half-life ≈ 5 HOURS or less. PMSG has the ~40 hour half-life."},
+  {q:"In the FSH protocol, FSH is injected twice daily for 4 days, with PGF2α given on day 3.",a:true,e:"Correct! FSH: twice daily × 4 days. PGF2α on day 3 causes CL luteolysis, then heat 48–72h later."},
+  {q:"PMSG has only FSH-like activity and no LH-like activity.",a:false,e:"Incorrect. PMSG (like eCG) has BOTH FSH-like AND LH-like activity. Half-life ~40 hours."},
+  {q:"A key advantage of PMSG over FSH is that only a single injection is required.",a:true,e:"Correct! PMSG requires only ONE injection vs. FSH which requires twice-daily injections for 4 days (laborious)."},
+  {q:"eCG is the preferred hormone for superovulation programs in cows.",a:false,e:"Incorrect. eCG is NOT recommended for cows — it causes abnormal LH and progesterone profiles. FSH is preferred."},
+  {q:"PGF2α in superovulation protocols causes luteolysis of both the CL and accessory CL.",a:true,e:"Correct! PGF2α lyses both the CL and accessory CLs formed after superovulation."},
+  {q:"eCG is widely used for superovulation in ewes.",a:true,e:"Correct! While not recommended for cows, eCG IS widely used in ewes for superovulation programs."},
+  {q:"The minimum recommended interval between superovulation treatments is 45 days.",a:true,e:"Correct! Recommended minimum interval between repeat superovulation treatments is 45 days."},
+  {q:"The dose of PMSG used for superovulation in goats is typically 2500–3000 IU.",a:false,e:"Incorrect. 2500–3000 IU is the BOVINE dose. For GOATS, PMSG dose is approximately 500 IU."},
+  {q:"PMSG persists in the bovine circulation for up to 10 days.",a:true,e:"Correct! PMSG has a half-life of ~40 hours and PERSISTS in bovine circulation up to 10 DAYS — that's why it can cause unovulated follicle problems."},
+  {q:"FSH preparations are pure and have a long half-life, making them easy to use.",a:false,e:"Incorrect. FSH disadvantages: IMPURE, SHORT half-life (~5h), laborious, and may produce antibodies in the body."},
+  {q:"FSH may sometimes produce antibodies in the recipient animal.",a:true,e:"Correct! A disadvantage of FSH preparations is that they may produce antibodies in the body due to impurity."},
+  {q:"In sheep, eCG is widely used for superovulation, with a common dose of 1200 IU (range 700–2000 IU).",a:true,e:"Correct! Sheep protocol: eCG 1200 IU (700–2000 IU range), given i.m. or s.c. — widely used in ewes."},
+  {q:"In goats, when PMSG is used, a single injection is given 24–48 hours BEFORE CIDR removal.",a:true,e:"Correct! In does (goats), PMSG single injection 24–48h BEFORE CIDR removal — dose about 500 IU."},
+  {q:"Climate and nutrition do NOT affect the superovulation response.",a:false,e:"Incorrect. Both climate change AND nutrition are among the 10 listed factors affecting superovulation response."},
+  {q:"In the PMSG protocol, the animal usually comes into heat 48–72 hours after PGF2α injection.",a:true,e:"Correct! After PGF2α causes CL luteolysis, the animal will be in heat within 48–72 hours — AI is then performed."},
+  {q:"Ultrasonography is useful for monitoring follicular growth, size and number during superovulation.",a:true,e:"Correct! Ultrasonography is recommended to monitor the advance of follicular growth, size and number, and to detect the superovulatory response the day prior to ovulation at the time of AI."},
+];
+
+const MCQ_SUPEROV=[
+  {q:"Definition of superovulation?",o:["Release of one egg per estrus","Release of multiple eggs at a single estrus","Increased frequency of estrous cycles","Induction of estrus out of season"],a:1,e:"Superovulation = release of many oocytes during a SINGLE estrus — more than the species normally releases."},
+  {q:"How many normal transferable embryos can a cow typically produce per superovulation?",o:["1–2","Up to 5","10–15","Unlimited"],a:1,e:"A cow can release 10+ ova but typically yields up to 5 normal transferable embryos per superovulation cycle."},
+  {q:"Half-life of FSH in the cow?",o:["1–2 hours","About 5 hours or less","40 hours","10 days"],a:1,e:"FSH half-life ≈ 5 hours or less in the cow — much shorter than PMSG (~40h) or eCG (persists 10 days)."},
+  {q:"In the PMSG protocol, when is AI performed?",o:["Immediately after PMSG injection","On day 9 when PMSG is given","48–72 hours after PGF2α injection (day 3 of treatment)","6 days after PMSG injection"],a:2,e:"AI is done 48–72h after PGF2α injection when the animal comes into heat — day 3 of the PMSG protocol."},
+  {q:"What is the PMSG dose in the bovine superovulation protocol?",o:["500 IU","1000–1500 IU","2500–3000 IU","5000 IU"],a:2,e:"PMSG is given at 2500–3000 IU on day 9 of the estrous cycle in the bovine superovulation protocol."},
+  {q:"Embryo recovery (flushing) is performed how many days after AI?",o:["2 days","4 days","6 days","10 days"],a:2,e:"Embryo recovery (flushing) is performed 6 days after AI in superovulation protocols."},
+  {q:"Why is eCG NOT recommended for superovulation in cows?",o:["Too short a half-life","Causes abnormal LH and progesterone profiles more frequently than FSH","Requires multiple injections","Causes immediate CL regression"],a:1,e:"Endocrine studies show eCG-treated cows have abnormal LH and progesterone profiles more frequently than FSH-treated cows."},
+  {q:"Commonly used eCG dose for superovulation?",o:["500 IU","1000 IU","2500 IU IM (range 1500–3000 IU)","5000 IU"],a:2,e:"Recommended eCG doses range 1500–3000 IU; 2500 IU by intramuscular injection is commonly chosen."},
+  {q:"How is the problem of eCG's long half-life overcome?",o:["Give smaller doses","IV injection of anti-eCG antibodies at 1st AI (12–18h after estrus onset)","Add PGF2α simultaneously","Remove ovaries after collection"],a:1,e:"Overcome by intravenous injection of anti-eCG antibodies at the time of the first insemination (12–18h after estrus onset)."},
+  {q:"CIDR (controlled internal drug release) contains which hormone?",o:["Estrogen","FSH","Progesterone","LH"],a:2,e:"CIDR contains progesterone. Primarily for estrus synchronization but also used in superovulation and embryo transfer programs."},
+  {q:"Why is superovulation WITHOUT PGF2α (relying on natural luteolysis) NOT recommended?",o:["FSH doesn't work without it","Mean ova recovered is reduced and estrus timing is variable","Animals become pregnant before flushing","Too expensive"],a:1,e:"Without PGF2α, natural luteolysis on day 15–16 results in reduced ova recovery and variable estrus timing."},
+  {q:"In goats, FSH for superovulation is given every:",o:["6 hours","12 hours","24 hours","48 hours"],a:1,e:"In goats, FSH is injected every 12 HOURS during the last 3–4 days of progesterone treatment."},
+  {q:"Premature ovulation as a superovulation complication occurs because:",o:["Too much LH is given","Antral follicles ovulate before reaching ovulatory size","PGF2α inhibits follicle growth","Animals are not in estrus"],a:1,e:"Premature ovulation: antral follicles need further FSH but ovulate before reaching ovulatory size."},
+  {q:"The two FSH types mentioned in the superovulation protocol are:",o:["Ovidrel and Gonal-F","Follitropin and Pulsatile FSH","Menopur and Pergonal","Luveris and Elonva"],a:1,e:"The FSH types mentioned are Follitropin and Pulsatile (Pulsatile FSH)."},
+  {q:"Which factor affecting superovulation relates to the largest follicle present?",o:["Hormonal preparation","Body condition","Status of dominant follicle","Seasonal effects"],a:2,e:"The dominant follicle status is a key factor — its presence can interfere with superovulatory response by competing with developing follicles."},
+  {q:"The 2nd PGF2α in PMSG protocol is given when and why?",o:["48h before PMSG — to prepare uterus","12–24h after the first PGF2α — to improve embryo production","At time of AI — to cause ovulation","6 days post-AI — to prepare for flushing"],a:1,e:"A second PGF2α 12–24h after the first has been shown to improve embryo production in the PMSG superovulation protocol."},
+  {q:"A major disadvantage of PMSG due to its long half-life is:",o:["Requires multiple injections","Unovulated follicles continue growing → excess estrogen → disturbs fertilization and fallopian tube environment","Causes immediate CL lysis","Cannot be combined with progesterone"],a:1,e:"PMSG's long half-life means unovulated follicles continue growing, producing excess estrogen that disturbs fertilization and sperm passage."},
+  {q:"Superovulation used in embryo transfer can shorten the generation interval by:",o:["3–6 months","A year or more","5 years","2 weeks"],a:1,e:"Superovulation in embryo transfer programs can shorten the generation interval by a year or more."},
+  {q:"Normally, how many follicles rupture in cows and mares at each estrus?",o:["One","Two","Three","Five"],a:0,e:"Normally ONE follicle ruptures in cows and mares, releasing ONE ovum. Ewes rupture TWO follicles releasing two ova."},
+  {q:"Which is NOT listed as an advantage of superovulation?",o:["For embryo transfer programs","Shortening generation interval","Decreasing the animal population","Economic reasons for the owners"],a:2,e:"Listed advantages INCREASE the animal population — not decrease it. All other options are valid listed advantages."},
+  {q:"In the FSH protocol, how often and for how long is FSH injected?",o:["Once daily for 2 days","Twice daily for 4 days","Three times daily for 5 days","Once weekly for 1 month"],a:1,e:"FSH protocol: twice daily injections for 4 days. PGF2α is added on day 3 to cause CL luteolysis."},
+  {q:"On which day of the estrous cycle is the PMSG dose typically given in cattle?",o:["Day 1","Day 5","Day 9","Day 18"],a:2,e:"PMSG is given on day 9 of the estrous cycle in the bovine superovulation protocol — within the optimal 9–14 day window."},
+  {q:"The half-life of PMSG in the bovine circulation is approximately:",o:["5 hours","12 hours","40 hours","1 week"],a:2,e:"PMSG half-life ≈ 40 hours. It persists in bovine circulation for up to 10 days — much longer than FSH (~5h)."},
+  {q:"Which of these is NOT a disadvantage of PMSG (eCG)?",o:["Very high progesterone level","Large ovary sequel","Short half-life","Non-ovulatory follicles producing estrogen"],a:2,e:"PMSG has a LONG (not short) half-life — that is the source of many of its disadvantages. The other three are real disadvantages."},
+  {q:"Anti-eCG antibodies are administered intravenously to overcome eCG's long half-life. When are they given?",o:["At the time of eCG injection","12–18 hours after the onset of estrus, at first AI","6 days after eCG, at flushing","48 hours before PGF2α"],a:1,e:"IV anti-eCG antibodies are given at the time of first insemination — 12–18 hours after the onset of estrus."},
+  {q:"In the sheep eCG protocol (without progesterone), eCG is given on which day?",o:["Day 3","Day 8","Day 13","Day 20"],a:2,e:"In the sheep eCG-only protocol, eCG (1200 IU; range 700–2000 IU) is given on day 13, with estrus occurring on days 15–16."},
+  {q:"In the goat FSH + progesterone protocol, FSH injections are given:",o:["Once before sponge insertion","Daily for 7 days","Every 12 hours on the last 3–4 days of progesterone treatment","Only after progesterone removal"],a:2,e:"In does, FSH is given EVERY 12 HOURS during the last 3–4 days of progesterone (CIDR/sponge) treatment."},
+  {q:"Which 4 abnormalities are most commonly associated with superovulation?",o:["Anemia, infection, weight loss, fever","Abnormal follicular development, ovulation/sperm transport, oocyte maturation, ovum transport","Abortion, mastitis, retained placenta, metritis","Lameness, mastitis, ketosis, milk fever"],a:1,e:"Superovulation abnormalities: (1) follicular development, (2) ovulation and sperm transport, (3) oocyte maturation, (4) ovum/embryo transport — leading to unfertilized ova or poor-quality embryos."},
+  {q:"Premature LH surge failure during superovulation occurs because:",o:["Too little PGF2α was given","CL forms during the pre-ovulatory period, raising progesterone → blocks estrus expression and LH surge","Animals receive no AI","Animals are too young"],a:1,e:"CL formation during the pre-ovulatory period raises progesterone, leading to failure of estrus expression AND failure of the LH surge."},
+  {q:"The first principle of superovulation is to:",o:["Inject PGF2α to cause luteolysis","Stimulate extensive follicular development through use of hormone preparations","Synchronize estrus with progesterone","Perform double AI"],a:1,e:"Principle 1: Stimulate extensive follicular development through hormone preparations. Principle 2: Obtain a maximum number of fertilized, transferable embryos with high pregnancy probability."},
+];
+
+const MCQ_KHAWLA=[
+  {q:"Which ultrasound mode uses a single crystal and converts reflections into peaks on an oscilloscope?",o:["B-mode","Doppler","A-mode","M-mode"],a:2,e:"A-mode (Amplitude-depth/echo-pulse) uses one crystal; reflections appear as oscilloscope peaks or audible signals."},
+  {q:"What is A-mode UNABLE to determine?",o:["Presence of pregnancy","Fetal number and viability","Fluid-filled structures","Acoustic impedance differences"],a:1,e:"A-mode is quick and simple for pregnancy detection but CANNOT predict fetal number or fetal viability."},
+  {q:"Which ultrasound mode is PREFERRED for pregnancy diagnosis in ruminants?",o:["A-mode","Doppler","B-mode (Real-time)","M-mode"],a:2,e:"B-mode (Real-time/B-scan) is the preferred, accurate, rapid and safe method for ruminant pregnancy diagnosis."},
+  {q:"Doppler ultrasonography primarily provides information about:",o:["Ovarian follicle size","Fetal number and sex","Uteroplacental and fetoplacental circulation perfusion","Uterine wall thickness"],a:2,e:"Doppler investigates uterine and umbilical arteries, providing information on uteroplacental and fetoplacental perfusion."},
+  {q:"In Doppler, which feature is the MOST DIAGNOSTIC for pregnancy?",o:["Fetal movements","Maternal pulse","Fetal blood flow","Uterine fluid"],a:2,e:"Fetal blood flow is the most diagnostic feature in Doppler ultrasonography for pregnancy diagnosis."},
+  {q:"The 5 MHz linear array transducer gives what image type and depth range?",o:["Fan-shaped, 0–20 cm","Rectangular, 0–10 cm","Circular, 0–5 cm","Trapezoidal, 0–15 cm"],a:1,e:"The 5 MHz linear array produces a rectangular image with 0–10 cm depth and good resolution."},
+  {q:"Which transducer is BEST for follicle and corpus luteum observation?",o:["3.5 MHz sector","5 MHz linear array","7.5 MHz linear (prostate transducer)","A-mode probe"],a:2,e:"The 7.5 MHz transducer has the highest resolution (0–7 cm depth) — ideal for follicle/CL observation and early pregnancy."},
+  {q:"For advanced gestation, which transducer provides the greatest depth?",o:["7.5 MHz linear","5 MHz linear","3.5 MHz sector/linear (0–20 cm)","A-mode probe"],a:2,e:"The 3.5 MHz sector/linear probe provides 0–20 cm depth (lower resolution) — suitable for advanced gestation."},
+  {q:"What is the landmark for uterine examination by ultrasound in sheep and goats?",o:["Spleen","Liver","Rumen","Urinary bladder (anechoic)"],a:3,e:"The urinary bladder appears as an anechoic (echo-free) structure on the pelvic floor — the landmark for uterine exam."},
+  {q:"After superovulation treatment, how does the uterus appear on ultrasound?",o:["Completely empty","With fluid accumulation and homogenous non-smooth wall","Hyperechoic and bright","Completely absent"],a:1,e:"After superovulation, the uterus shows fluid accumulation with a homogenous, non-smooth wall on ultrasound."},
+  {q:"Which is NOT a listed use of B-mode ultrasonography?",o:["Diagnosis of fetal number","Detection of cystic ovaries","Measurement of semen volume","Estrus detection"],a:2,e:"Measuring semen volume is NOT a listed use. The 8 listed uses are: pregnancy, fetal number, sex, embryonic death, estrus detection, cystic ovaries, physiological state, and fetal age."},
+  {q:"Fetal age estimation by ultrasound uses which measurements?",o:["Only crown-rump length","Only head dimensions","Crown-rump length, placentome, embryonic vesicle, head, transthoracic/transabdominal lengths","Only embryonic vesicle length"],a:2,e:"Multiple parameters: Crown-Rump Length, Placentome length/width, Embryonic vesicle length, Transthoracic, Transabdominal, Head length/width."},
+  {q:"Sector probes produce which type of image?",o:["Rectangular","Circular","Fan-shaped (narrow at surface, wider deep)","Trapezoidal"],a:2,e:"Sector probes contain rotating crystals and produce a fan-shaped image narrow at the probe surface."},
+  {q:"The correct post-examination procedure (in order) is:",o:["Disconnect probe → power off → clean → store","Power off → pull PLUG from socket (not cable) → clean probe with sterile cotton → store in case","Clean probe → disconnect → store → power off","Pull cable → power off → store"],a:1,e:"Correct order: 1) Power off 2) Pull PLUG from socket (NOT cable) 3) Clean probe with sterile cotton 4) Store in special case."},
+  {q:"How does the fetal pulse compare to maternal pulse in Doppler?",o:["Fetal is slower","Fetal equals maternal","Fetal is FASTER than maternal","They are indistinguishable"],a:2,e:"The fetal pulse is FASTER than the maternal pulse — this difference is a positive criterion for pregnancy diagnosis."},
+  {q:"The urinary bladder can be visualized by which ultrasound routes in sheep/goats?",o:["Only trans-rectal","Only trans-abdominal","Both trans-rectal AND trans-abdominal","Only trans-vaginal"],a:2,e:"The urinary bladder serves as landmark for BOTH trans-rectal and trans-abdominal uterine examination in sheep and goats."},
+  {q:"Sector probes contain what crystal arrangement?",o:["Single fixed crystal","Parallel fixed array","Rotating crystals","Two stationary crystals"],a:2,e:"Sector probes contain ROTATING crystals producing the characteristic fan-shaped image."},
+  {q:"Early embryonic death can be detected by which ultrasound?",o:["A-mode only","Doppler only","B-mode","Ultrasound cannot detect embryonic death"],a:2,e:"B-mode ultrasonography is listed as a diagnostic tool for early embryonic death."},
+  {q:"The urinary bladder appears as what type of ultrasound structure?",o:["Hyperechoic (bright white)","Anechoic (echo-free/dark)","Isoechoic (same as surrounding tissue)","Heterogeneous with mixed echoes"],a:1,e:"The urinary bladder appears ANECHOIC (echo-free/dark) — fluid inside produces no internal echoes."},
+  {q:"After a B-mode ultrasound exam, to disconnect the equipment you should pull:",o:["The cable directly from the machine","The plug from the power supply socket","The probe from the animal first","Either cable or plug — no difference"],a:1,e:"You must pull the PLUG from the power supply socket — NOT the cable. Pulling the cable can damage the connection."},
+];
+
+/* ══════════════════════════════════
+   SCORING STATE
+══════════════════════════════════ */
+const S={salah:{c:0,t:0},ivf:{c:0,t:0},nazih:{c:0,t:0},superov:{c:0,t:0},khawla:{c:0,t:0}};
+
+function upScore(p,right){
+  S[p].t++; if(right)S[p].c++;
+  const pct=S[p].t>0?Math.round(S[p].c/S[p].t*100):0;
+  document.getElementById('sc-'+p).textContent=S[p].c;
+  document.getElementById('st-'+p).textContent=S[p].t;
+  document.getElementById('sp-'+p).textContent=pct+'%';
+  document.getElementById('pb-'+p).style.width=pct+'%';
+}
+
+/* ══════════════════════════════════
+   BUILD QUESTIONS
+══════════════════════════════════ */
+function buildTF(cid,data,panel){
+  const el=document.getElementById(cid); el.innerHTML='';
+  data.forEach((item,i)=>{
+    const d=document.createElement('div');
+    d.className='qcard'; d.id='tf-'+panel+'-'+i;
+    d.innerHTML=`<p class="qtext"><span class="qnum">${i+1}.</span>${item.q}</p>
+      <div class="tf-row">
+        <button class="tf-btn" data-tf="${panel}|${i}|true|${item.a}">✓ True</button>
+        <button class="tf-btn" data-tf="${panel}|${i}|false|${item.a}">✗ False</button>
+      </div><div class="fb" id="fb-tf-${panel}-${i}"></div>`;
+    el.appendChild(d);
+  });
+}
+
+function buildMCQ(cid,data,panel,hc=''){
+  const el=document.getElementById(cid); el.innerHTML='';
+  data.forEach((item,i)=>{
+    const d=document.createElement('div');
+    d.className='qcard'; d.id='mcq-'+panel+'-'+i;
+    const opts=item.o.map((o,j)=>`<button class="opt ${hc}" data-mcq="${panel}|${i}|${j}|${item.a}">${String.fromCharCode(65+j)}. ${o}</button>`).join('');
+    d.innerHTML=`<p class="qtext"><span class="qnum">${i+1}.</span>${item.q}</p>
+      <div class="opts">${opts}</div><div class="fb" id="fb-mcq-${panel}-${i}"></div>`;
+    el.appendChild(d);
+  });
+}
+
+/* ══════════════════════════════════
+   ANSWER HANDLERS
+══════════════════════════════════ */
+const TFD={salah:TF_SALAH,ivf:TF_IVF,superov:TF_SUPEROV};
+const MCQD={salah:MCQ_SALAH,ivf:MCQ_IVF,nazih:MCQ_NAZIH,superov:MCQ_SUPEROV,khawla:MCQ_KHAWLA};
+
+function doTF(panel,idx,chosen,correct){
+  const card=document.getElementById('tf-'+panel+'-'+idx);
+  const btns=card.querySelectorAll('.tf-btn');
+  if(btns[0].disabled)return;
+  btns.forEach(b=>b.disabled=true);
+  const right=chosen===correct;
+  btns[chosen?0:1].classList.add(right?'correct':'wrong');
+  if(!right)btns[correct?0:1].classList.add('correct');
+  const fb=document.getElementById('fb-tf-'+panel+'-'+idx);
+  fb.className='fb '+(right?'correct':'wrong');
+  fb.textContent=(right?'✓ Correct! ':'✗ Wrong. ')+TFD[panel][idx].e;
+  upScore(panel,right);
+}
+
+function doMCQ(panel,idx,chosen,correct){
+  const card=document.getElementById('mcq-'+panel+'-'+idx);
+  const btns=card.querySelectorAll('.opt');
+  if(btns[0].disabled)return;
+  btns.forEach(b=>b.disabled=true);
+  const right=chosen===correct;
+  btns[chosen].classList.add(right?'correct':'wrong');
+  if(!right)btns[correct].classList.add('correct');
+  const fb=document.getElementById('fb-mcq-'+panel+'-'+idx);
+  fb.className='fb '+(right?'correct':'wrong');
+  fb.textContent=(right?'✓ Correct! ':'✗ Wrong. ')+MCQD[panel][idx].e;
+  upScore(panel,right);
+}
+
+/* ══════════════════════════════════
+   RESET
+══════════════════════════════════ */
+function resetPanel(p){
+  S[p]={c:0,t:0};
+  document.getElementById('sc-'+p).textContent=0;
+  document.getElementById('st-'+p).textContent=0;
+  document.getElementById('sp-'+p).textContent='0%';
+  document.getElementById('pb-'+p).style.width='0%';
+  initPanel(p);
+}
+
+/* ══════════════════════════════════
+   TAB SWITCHING
+══════════════════════════════════ */
+function showTab(name,btn){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('panel-'+name).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ══════════════════════════════════
+   INIT
+══════════════════════════════════ */
+function initPanel(p){
+  if(p==='salah'){buildTF('tf-salah',TF_SALAH,'salah');buildMCQ('mcq-salah',MCQ_SALAH,'salah');}
+  else if(p==='ivf'){buildTF('tf-ivf',TF_IVF,'ivf');buildMCQ('mcq-ivf',MCQ_IVF,'ivf');}
+  else if(p==='nazih'){buildMCQ('mcq-nazih',MCQ_NAZIH,'nazih','hn');}
+  else if(p==='superov'){buildTF('tf-superov',TF_SUPEROV,'superov');buildMCQ('mcq-superov',MCQ_SUPEROV,'superov','hn2');}
+  else if(p==='khawla'){buildMCQ('mcq-khawla',MCQ_KHAWLA,'khawla','hk');}
+}
+['salah','ivf','nazih','superov','khawla'].forEach(initPanel);
+
+/* ══════════════════════════════════
+   ENHANCED TTS — voices, pause/resume,
+   volume, sentence highlight, click-to-read
+   ALL FAULT-TOLERANT: if speech API is missing or
+   throws, nav/scoring still keep working.
+══════════════════════════════════ */
+let voices=[];
+const synth=(typeof window!=='undefined'&&window.speechSynthesis)?window.speechSynthesis:null;
+const HAS_TTS=!!synth;
+let utterQueue=[];
+let currentUtter=null;
+let highlightedEls=[];
+let clickMode=true;
+let isPaused=false;
+
+function setStatus(msg){try{document.getElementById('tts-status').textContent=msg;}catch(_){}}
+
+function loadVoices(){
+  if(!HAS_TTS)return;
+  try{voices=synth.getVoices()||[];}catch(_){voices=[];return;}
+  const sel=document.getElementById('voice-select');
+  if(!sel)return;
+  const prev=sel.value;
+  sel.innerHTML='<option value="">Default</option>';
+  const sorted=voices.map((v,i)=>({v,i})).sort((a,b)=>{
+    const score=x=>{
+      const l=(x.v.lang||'').toLowerCase();
+      if(l.startsWith('en'))return 0;
+      if(l.startsWith('ar'))return 1;
+      return 2;
+    };
+    return score(a)-score(b);
+  });
+  sorted.forEach(({v,i})=>{
+    const o=document.createElement('option');
+    o.value=i; o.textContent=v.name+' ('+v.lang+')';
+    sel.appendChild(o);
+  });
+  if(prev)sel.value=prev;
+}
+if(HAS_TTS){
+  try{loadVoices();}catch(_){}
+  try{
+    if(typeof speechSynthesis.onvoiceschanged!=='undefined')
+      speechSynthesis.onvoiceschanged=loadVoices;
+  }catch(_){}
+  let voiceTries=0;
+  const voicePoller=setInterval(()=>{
+    try{loadVoices();}catch(_){}
+    voiceTries++;
+    if(voices.length>0||voiceTries>=10){clearInterval(voicePoller);}
+  },400);
+} else {
+  // Disable voice-related controls visually
+  ['voice-select','rate-range','pitch-range','vol-range','pause-btn','stop-btn']
+    .forEach(id=>{const e=document.getElementById(id);if(e)e.disabled=true;});
+  setStatus('🔇 No speech support');
+}
+
+/* Rate display */
+{const rr=document.getElementById('rate-range');
+ if(rr)rr.addEventListener('input',function(){
+   const rv=document.getElementById('rate-val');
+   if(rv)rv.textContent=parseFloat(this.value).toFixed(1)+'×';
+ });}
+
+/* Read parameters from controls */
+function getTTSConfig(){
+  const vIdx=document.getElementById('voice-select').value;
+  return {
+    voice: (vIdx!==''&&voices[parseInt(vIdx)])?voices[parseInt(vIdx)]:null,
+    rate:  parseFloat(document.getElementById('rate-range').value)||1,
+    pitch: parseFloat(document.getElementById('pitch-range').value)||1,
+    volume:parseFloat(document.getElementById('vol-range').value)||1,
+  };
+}
+
+/* Clear highlights */
+function clearHighlights(){
+  highlightedEls.forEach(el=>{
+    el.classList.remove('speaking','sent-active');
+  });
+  highlightedEls=[];
+}
+
+/* Build an utterance with current settings */
+function makeUtter(text){
+  if(!HAS_TTS||typeof SpeechSynthesisUtterance==='undefined')return null;
+  try{
+    const u=new SpeechSynthesisUtterance(text);
+    const c=getTTSConfig();
+    if(c.voice)u.voice=c.voice;
+    u.rate=c.rate;
+    u.pitch=c.pitch;
+    u.volume=c.volume;
+    return u;
+  }catch(_){return null;}
+}
+
+/* Cancel everything */
+function cancelAll(){
+  utterQueue=[];
+  currentUtter=null;
+  if(HAS_TTS){try{synth.cancel();}catch(_){}}
+  clearHighlights();
+  isPaused=false;
+  const pb=document.getElementById('pause-btn');
+  if(pb)pb.textContent='⏸';
+}
+
+/* Speak a whole element — chunked into sentences */
+function speakEl(id){
+  if(!HAS_TTS){setStatus('🔇 No speech support');return;}
+  cancelAll();
+  const el=document.getElementById(id);
+  if(!el){setStatus('⚠ No element');return;}
+  const text=(el.innerText||el.textContent||'').trim();
+  if(!text){setStatus('⚠ No text');return;}
+
+  const parts=text.match(/[^.!?\n]+[.!?]?/g)||[text];
+  const sentences=parts.map(s=>s.trim()).filter(s=>s.length>0);
+
+  utterQueue=sentences.map((s,idx)=>{
+    const u=makeUtter(s);
+    if(!u)return null;
+    u.onstart=()=>{
+      setStatus('🔊 Speaking '+(idx+1)+'/'+sentences.length+'…');
+      el.classList.add('sent-active');
+      if(!highlightedEls.includes(el))highlightedEls.push(el);
+    };
+    u.onend=()=>{
+      if(idx===sentences.length-1){setStatus('✓ Done');clearHighlights();}
+    };
+    u.onerror=(e)=>setStatus('⚠ '+(e.error||'error'));
+    return u;
+  }).filter(Boolean);
+
+  utterQueue.forEach(u=>{try{synth.speak(u);}catch(_){}});
+}
+
+/* Speak a single word (click-to-read) */
+function speakWord(word){
+  if(!HAS_TTS){setStatus('🔇 No speech support');return;}
+  try{synth.cancel();}catch(_){}
+  clearHighlights();
+  const u=makeUtter(word);
+  if(!u){setStatus('⚠ TTS error');return;}
+  u.onstart=()=>setStatus('🔊 "'+word+'"');
+  u.onend=()=>setStatus('✓ Done');
+  u.onerror=(e)=>setStatus('⚠ '+(e.error||'error'));
+  try{synth.speak(u);}catch(_){setStatus('⚠ Speech blocked');}
+}
+
+/* ── CLICK-TO-READ WORDS ──
+   Wrap every word in readable areas in <span class="word"> so each
+   word is individually clickable. We wrap on demand (lazy) and observe
+   for new content. */
+function wrapWords(root){
+  if(!root)return;
+  // Avoid double-wrapping
+  if(root.dataset.wordWrapped==='1')return;
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{
+    acceptNode:n=>{
+      if(!n.nodeValue||!n.nodeValue.trim())return NodeFilter.FILTER_REJECT;
+      // skip if inside a button/script/style
+      let p=n.parentNode;
+      while(p&&p!==root){
+        const t=(p.tagName||'').toLowerCase();
+        if(t==='button'||t==='script'||t==='style'||t==='input'||t==='select'||t==='textarea')
+          return NodeFilter.FILTER_REJECT;
+        if(p.classList&&p.classList.contains('word'))return NodeFilter.FILTER_REJECT;
+        p=p.parentNode;
+      }
+      return NodeFilter.FILTER_ACCEPT;
+    }
+  });
+  const targets=[];
+  let n;
+  while(n=walker.nextNode())targets.push(n);
+  targets.forEach(node=>{
+    const frag=document.createDocumentFragment();
+    // Split on whitespace but keep the whitespace
+    const parts=node.nodeValue.split(/(\s+)/);
+    parts.forEach(p=>{
+      if(!p)return;
+      if(/^\s+$/.test(p)){
+        frag.appendChild(document.createTextNode(p));
+      } else {
+        const span=document.createElement('span');
+        span.className='word';
+        span.textContent=p;
+        frag.appendChild(span);
+      }
+    });
+    node.parentNode.replaceChild(frag,node);
+  });
+  root.dataset.wordWrapped='1';
+}
+
+/* Wrap all summary bodies + question cards once they exist */
+function wrapAllReadable(){
+  document.querySelectorAll('.sum-body').forEach(wrapWords);
+  document.querySelectorAll('.qtext, .opt, .tf-btn, .fb').forEach(wrapWords);
+}
+
+/* ══════════════════════════════════
+   UNIFIED EVENT DELEGATION
+   One handler on document.body — works on file://,
+   no inline onclick dependency, robust on iOS.
+══════════════════════════════════ */
+function handleAction(target,evt){
+  // 1) TAB
+  const tab=target.closest('[data-tab]');
+  if(tab){
+    const name=tab.getAttribute('data-tab');
+    cancelAll();
+    setStatus('Ready');
+    document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    const panel=document.getElementById('panel-'+name);
+    if(panel)panel.classList.add('active');
+    tab.classList.add('active');
+    try{window.scrollTo({top:0,behavior:'smooth'});}catch(_){window.scrollTo(0,0);}
+    setTimeout(wrapAllReadable,50);
+    return true;
+  }
+  // 2) READ-ALOUD summary button
+  const sb=target.closest('[data-speak]');
+  if(sb){
+    speakEl(sb.getAttribute('data-speak'));
+    return true;
+  }
+  // 3) RESET panel button
+  const rb=target.closest('[data-reset]');
+  if(rb){
+    resetPanel(rb.getAttribute('data-reset'));
+    return true;
+  }
+  // 4) TF answer
+  const tfb=target.closest('[data-tf]');
+  if(tfb){
+    const [panel,idx,chosen,correct]=tfb.getAttribute('data-tf').split('|');
+    doTF(panel,parseInt(idx,10),chosen==='true',correct==='true');
+    return true;
+  }
+  // 5) MCQ answer
+  const mb=target.closest('[data-mcq]');
+  if(mb){
+    const [panel,idx,chosen,correct]=mb.getAttribute('data-mcq').split('|');
+    doMCQ(panel,parseInt(idx,10),parseInt(chosen,10),parseInt(correct,10));
+    return true;
+  }
+  // 6) WORD click-to-read (only if not inside a button we handled above)
+  if(clickMode && target.classList && target.classList.contains('word')){
+    // Don't speak the word if click was inside any interactive button
+    if(target.closest('button'))return false;
+    const word=(target.textContent||'').replace(/[^\p{L}\p{N}\-]/gu,'');
+    if(word.length<1)return false;
+    clearHighlights();
+    target.classList.add('speaking');
+    highlightedEls.push(target);
+    // First gesture primes audio on iOS — see ensureAudio()
+    ensureAudio();
+    speakWord(word);
+    return true;
+  }
+  return false;
+}
+
+document.body.addEventListener('click',e=>{
+  handleAction(e.target,e);
+},false);
+
+/* Re-wrap when MCQ/TF are rebuilt */
+const origInitPanel=initPanel;
+initPanel=function(p){
+  origInitPanel(p);
+  setTimeout(wrapAllReadable,30);
+};
+setTimeout(wrapAllReadable,50);
+
+/* Click-mode toggle */
+{const ct=document.getElementById('click-toggle');
+ if(ct){ct.addEventListener('click',(e)=>{
+   e.stopPropagation();
+   clickMode=!clickMode;
+   ct.classList.toggle('toggle-on',clickMode);
+   ct.textContent=clickMode?'🖱 Word-Click: ON':'🖱 Word-Click: OFF';
+   document.body.classList.toggle('click-mode',clickMode);
+   setStatus(clickMode?'Click any word':'Word-click off');
+ });}}
+document.body.classList.add('click-mode');
+
+/* Pause / Resume */
+{const pb=document.getElementById('pause-btn');
+ if(pb){pb.addEventListener('click',(e)=>{
+   e.stopPropagation();
+   if(!HAS_TTS){setStatus('🔇 No speech');return;}
+   ensureAudio();
+   if(!synth.speaking&&!isPaused){setStatus('Nothing playing');return;}
+   try{
+     if(isPaused){synth.resume();isPaused=false;pb.textContent='⏸';setStatus('▶ Resumed');}
+     else{synth.pause();isPaused=true;pb.textContent='▶';setStatus('⏸ Paused');}
+   }catch(_){}
+ });}}
+
+/* Stop */
+{const sb=document.getElementById('stop-btn');
+ if(sb){sb.addEventListener('click',(e)=>{
+   e.stopPropagation();
+   cancelAll();
+   setStatus('⏹ Stopped');
+ });}}
+
+/* Chrome keep-alive */
+if(HAS_TTS){
+  setInterval(()=>{
+    try{if(synth&&synth.speaking&&!isPaused){synth.pause();synth.resume();}}catch(_){}
+  },10000);
+}
+
+/* AUDIO PRIMER — first user gesture unlocks iOS/Android speech */
+let audioPrimed=false;
+function ensureAudio(){
+  if(audioPrimed||!HAS_TTS||typeof SpeechSynthesisUtterance==='undefined')return;
+  try{
+    const u=new SpeechSynthesisUtterance(' ');
+    u.volume=0;
+    synth.speak(u);
+    audioPrimed=true;
+  }catch(_){}
+}
+document.addEventListener('click',ensureAudio,{once:true,capture:true});
+document.addEventListener('touchstart',ensureAudio,{once:true,capture:true,passive:true});
+
+/* ══════════════════════════════════
+   DIAGNOSTIC BANNER
+   If something is wrong, show the user what.
+══════════════════════════════════ */
+(function diag(){
+  const issues=[];
+  if(!HAS_TTS)issues.push('🔇 This viewer doesn\'t support speech (sound won\'t work). Try Chrome or Safari.');
+  if(location.protocol==='file:')issues.push('📂 Opened from a local file. If buttons don\'t respond, your file viewer is blocking JavaScript. Open the file in <b>Chrome</b> or <b>Safari</b> directly.');
+  if(issues.length){
+    const d=document.createElement('div');
+    d.style.cssText='position:fixed;bottom:0;left:0;right:0;background:#fb923c;color:#000;padding:10px 14px;font-size:.78rem;line-height:1.5;z-index:9999;text-align:center;box-shadow:0 -2px 12px rgba(0,0,0,.4);';
+    d.innerHTML=issues.join('<br>')+' <button style="background:#000;color:#fb923c;border:0;border-radius:4px;padding:4px 10px;margin-left:8px;cursor:pointer;font-size:.75rem;" onclick="this.parentNode.remove()">Dismiss</button>';
+    document.body.appendChild(d);
+  }
+})();
+</script>
+</body>
+</html>
