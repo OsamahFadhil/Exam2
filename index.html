@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Forensic Vet Study Cat 🐾 | قطّة مراجعة الطب الشرعي</title>
+<title>San's Study Cat 🐾 | قطّة مراجعة أخلاقيات الطب البيطري</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -27,21 +27,52 @@
   .wrap{position:relative;z-index:1;max-width:1020px;margin:0 auto;padding:0 18px 90px}
 
   header{text-align:center;padding:32px 0 10px}
-  .mascot{width:120px;height:120px;margin:0 auto;display:block;filter:drop-shadow(0 8px 14px var(--shadow));animation:bob 4s ease-in-out infinite}
+  .mascot-wrap{position:relative;width:160px;margin:0 auto}
+  .mascot{width:130px;height:auto;margin:0 auto;display:block;filter:drop-shadow(0 8px 14px var(--shadow));animation:bob 4s ease-in-out infinite}
   @keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-9px) rotate(1deg)}}
   h1{font-family:'Baloo 2',cursive;font-size:clamp(1.5rem,4vw,2.4rem);color:var(--coral-deep);margin-top:6px;line-height:1.15}
-  h1 .ar{display:block;font-family:'Tajawal';font-size:.8em;color:var(--sage-deep);direction:rtl}
+  h1 .ar{display:block;font-family:'Tajawal';font-size:.78em;color:var(--sage-deep);direction:rtl}
   .subtitle{color:var(--brown);font-weight:700;font-size:.95rem;margin-top:6px}
   .subtitle .ar{display:block;font-family:'Tajawal';direction:rtl}
-  .love-note{display:inline-block;margin-top:12px;background:var(--pink);color:var(--coral-deep);
-    padding:9px 18px;border-radius:30px;font-weight:800;font-size:.9rem;box-shadow:0 4px 0 #f3bfa9}
-  .love-note .ar{display:block;font-family:'Tajawal';direction:rtl;margin-top:2px}
+
+  /* animated cat */
+  .cat-eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.6s infinite}
+  @keyframes blink{0%,90%,100%{transform:scaleY(1)}93%{transform:scaleY(.08)}96%{transform:scaleY(1)}}
+  .cat-tail{transform-box:fill-box;transform-origin:left center;animation:wag 2.4s ease-in-out infinite}
+  @keyframes wag{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(11deg)}}
+  .cat-ears{transform-box:fill-box;transform-origin:center bottom;animation:twitch 5s ease-in-out infinite}
+  @keyframes twitch{0%,86%,100%{transform:rotate(0)}90%{transform:rotate(-3deg)}94%{transform:rotate(3deg)}}
+  .cat-paw{transform-box:fill-box;transform-origin:top left;animation:wave 2.8s ease-in-out infinite}
+  @keyframes wave{0%,100%{transform:rotate(0)}15%{transform:rotate(-20deg)}30%{transform:rotate(2deg)}45%{transform:rotate(-12deg)}60%{transform:rotate(0)}}
+
+  .hearts{position:absolute;inset:0;pointer-events:none;overflow:visible;z-index:0}
+  .hearts i{position:absolute;bottom:0;font-style:normal;opacity:0;font-size:14px;
+    animation:floatUp linear infinite;filter:drop-shadow(0 2px 3px rgba(232,100,60,.25))}
+  @keyframes floatUp{0%{transform:translateY(10px) scale(.5) rotate(-8deg);opacity:0}15%{opacity:.95}100%{transform:translateY(-150px) scale(1.15) rotate(8deg);opacity:0}}
+
+  .love-card{position:relative;margin:16px auto 0;max-width:540px;padding:18px 22px;border-radius:22px;
+    background:linear-gradient(135deg,#fff0e6 0%,#ffe5ef 100%);border:2px solid var(--pink);
+    box-shadow:0 10px 26px var(--shadow);overflow:hidden;animation:cardIn .9s ease both .2s}
+  @keyframes cardIn{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
+  .love-card::after{content:"";position:absolute;inset:0;border-radius:22px;pointer-events:none;
+    background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);
+    background-size:220% 100%;animation:shimmer 5.5s ease-in-out infinite}
+  @keyframes shimmer{0%{background-position:140% 0}60%,100%{background-position:-40% 0}}
+  .love-card h2{position:relative;z-index:1;font-family:'Baloo 2',cursive;color:var(--coral-deep);font-size:1.2rem;margin-bottom:6px}
+  .love-card p{position:relative;z-index:1;color:var(--brown);font-weight:700;font-size:.96rem;line-height:1.55}
+  .love-card .nm{color:var(--coral-deep);font-weight:800;background:linear-gradient(transparent 65%,#ffd6c4 0);padding:0 2px}
+  .beat{display:inline-block;animation:beat 1.15s ease-in-out infinite}
+  @keyframes beat{0%,100%{transform:scale(1)}20%{transform:scale(1.3)}38%{transform:scale(1.05)}55%{transform:scale(1.18)}}
+
+  .bg-hearts{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .bg-hearts i{position:absolute;bottom:-30px;font-style:normal;opacity:.12;font-size:22px;animation:drift linear infinite}
+  @keyframes drift{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(-115vh) rotate(40deg)}}
+  @media (prefers-reduced-motion: reduce){*{animation:none !important}}
 
   .toolbar{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;
     align-items:center;padding:11px;margin:16px 0;background:rgba(255,250,244,.94);
     backdrop-filter:blur(8px);border:2px solid var(--pink);border-radius:20px;box-shadow:0 6px 16px var(--shadow)}
-  .btn{font-family:'Nunito';font-weight:800;border:none;cursor:pointer;border-radius:14px;
-    padding:10px 16px;font-size:.9rem;transition:.15s;display:inline-flex;align-items:center;gap:6px}
+  .btn{font-family:'Nunito';font-weight:800;border:none;cursor:pointer;border-radius:14px;padding:10px 16px;font-size:.9rem;transition:.15s;display:inline-flex;align-items:center;gap:6px}
   .btn:active{transform:translateY(2px)}
   .btn-sage{background:var(--sage);color:#fff;box-shadow:0 4px 0 var(--sage-deep)}
   .btn-coral{background:var(--coral);color:#fff;box-shadow:0 4px 0 var(--coral-deep)}
@@ -49,8 +80,7 @@
   .hint .ar{font-family:'Tajawal';direction:rtl}
 
   nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:24px}
-  .pill{font-family:'Baloo 2',cursive;font-weight:600;border:none;cursor:pointer;background:#fff;
-    color:var(--brown);padding:8px 14px;border-radius:30px;font-size:.85rem;box-shadow:0 3px 0 #ecdccf;transition:.15s;text-align:center}
+  .pill{font-family:'Baloo 2',cursive;font-weight:600;border:none;cursor:pointer;background:#fff;color:var(--brown);padding:8px 14px;border-radius:30px;font-size:.85rem;box-shadow:0 3px 0 #ecdccf;transition:.15s;text-align:center}
   .pill .ar{display:block;font-family:'Tajawal';font-weight:700;font-size:.92em;direction:rtl}
   .pill:hover{transform:translateY(-2px)}
   .pill.active{background:var(--coral);color:#fff;box-shadow:0 3px 0 var(--coral-deep)}
@@ -65,20 +95,15 @@
   .sec-intro{background:var(--paper);border:2px dashed var(--pink);border-radius:18px;padding:14px 16px;margin:10px 0 22px}
 
   .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
-  .card{background:var(--paper);border-radius:20px;padding:18px;box-shadow:0 6px 16px var(--shadow);
-    border:1px solid #f1e2d5;transition:.18s}
+  .card{background:var(--paper);border-radius:20px;padding:18px;box-shadow:0 6px 16px var(--shadow);border:1px solid #f1e2d5;transition:.18s}
   .card:hover{transform:translateY(-4px);box-shadow:0 12px 22px var(--shadow)}
-  .card h3{font-family:'Baloo 2',cursive;color:var(--sage-deep);font-size:1.08rem;margin-bottom:10px;
-    display:flex;align-items:flex-start;gap:8px;justify-content:space-between}
+  .card h3{font-family:'Baloo 2',cursive;color:var(--sage-deep);font-size:1.08rem;margin-bottom:10px;display:flex;align-items:flex-start;gap:8px;justify-content:space-between}
   .card h3 .ttl .ar{display:block;font-family:'Tajawal';font-weight:800;font-size:.92em;color:var(--coral-deep);direction:rtl}
   .card ul{list-style:none}
   .card li{position:relative;padding-inline-start:20px;margin-bottom:11px}
   .card li::before{content:"🐾";position:absolute;inset-inline-start:0;font-size:.66rem;top:5px}
-
-  /* bilingual stacked lines */
   .en-line{font-weight:700;font-size:.95rem;color:var(--plum)}
-  .ar-line{display:block;direction:rtl;text-align:right;font-family:'Tajawal';font-weight:500;
-    font-size:.95rem;color:var(--brown);margin-top:2px;border-top:1px dotted #e9d5c5;padding-top:3px}
+  .ar-line{display:block;direction:rtl;text-align:right;font-family:'Tajawal';font-weight:500;font-size:.95rem;color:var(--brown);margin-top:2px;border-top:1px dotted #e9d5c5;padding-top:3px}
 
   .w{cursor:pointer;border-radius:5px;padding:0 1px;transition:background .12s}
   .w:hover{background:var(--gold);color:#4a3413}
@@ -86,7 +111,6 @@
   .say{background:none;border:none;cursor:pointer;font-size:1rem;flex-shrink:0;opacity:.65;transition:.15s}
   .say:hover{opacity:1;transform:scale(1.2)}
 
-  /* EXAM */
   .progress{height:14px;background:#fff;border-radius:20px;overflow:hidden;margin:14px 0;border:1px solid #f0e0d2;position:sticky;top:64px;z-index:10}
   .progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sage),var(--gold));transition:width .35s}
   .quiz-card{background:var(--paper);border-radius:18px;padding:18px;box-shadow:0 6px 16px var(--shadow);border:1px solid #f1e2d5;margin-bottom:14px}
@@ -96,8 +120,7 @@
   .qtext{font-weight:800;font-size:1rem;margin:6px 0 4px;color:var(--plum)}
   .qtext .ar{display:block;font-family:'Tajawal';direction:rtl;color:var(--brown);font-size:.96em;margin-top:2px;border-top:1px dotted #e9d5c5;padding-top:3px}
   .opts{margin-top:10px}
-  .opt{display:block;width:100%;text-align:start;background:#fff;border:2px solid #f0e0d2;border-radius:12px;
-    padding:9px 13px;margin-bottom:8px;cursor:pointer;font-family:'Nunito';font-weight:700;font-size:.92rem;color:var(--brown);transition:.13s}
+  .opt{display:block;width:100%;text-align:start;background:#fff;border:2px solid #f0e0d2;border-radius:12px;padding:9px 13px;margin-bottom:8px;cursor:pointer;font-family:'Nunito';font-weight:700;font-size:.92rem;color:var(--brown);transition:.13s}
   .opt .ar{display:block;font-family:'Tajawal';direction:rtl;font-weight:500;font-size:.95em;opacity:.85;margin-top:1px}
   .opt:hover{border-color:var(--coral);transform:translateY(-1px)}
   .opt.correct{background:#e2f6ea;border-color:var(--ok);color:#27734f}
@@ -113,49 +136,6 @@
 
   footer{text-align:center;margin-top:40px;color:var(--brown);font-weight:700;font-size:.84rem}
   footer .ar{display:block;font-family:'Tajawal';direction:rtl;margin-top:3px}
-  /* ---------- ANIMATED CAT & ROMANTIC TOUCHES ---------- */
-  .mascot-wrap{position:relative;width:160px;margin:0 auto}
-  .cat-eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.6s infinite}
-  @keyframes blink{0%,90%,100%{transform:scaleY(1)}93%{transform:scaleY(.08)}96%{transform:scaleY(1)}}
-  .cat-tail{transform-box:fill-box;transform-origin:left center;animation:wag 2.4s ease-in-out infinite}
-  @keyframes wag{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(11deg)}}
-  .cat-ears{transform-box:fill-box;transform-origin:center bottom;animation:twitch 5s ease-in-out infinite}
-  @keyframes twitch{0%,86%,100%{transform:rotate(0)}90%{transform:rotate(-3deg)}94%{transform:rotate(3deg)}}
-  .cat-paw{transform-box:fill-box;transform-origin:top left;animation:wave 2.8s ease-in-out infinite}
-  @keyframes wave{0%,100%{transform:rotate(0)}15%{transform:rotate(-20deg)}30%{transform:rotate(2deg)}45%{transform:rotate(-12deg)}60%{transform:rotate(0)}}
-
-  /* floating hearts (header + card) */
-  .hearts{position:absolute;inset:0;pointer-events:none;overflow:visible;z-index:0}
-  .hearts i{position:absolute;bottom:0;font-style:normal;opacity:0;font-size:14px;
-    animation:floatUp linear infinite;filter:drop-shadow(0 2px 3px rgba(232,100,60,.25))}
-  @keyframes floatUp{
-    0%{transform:translateY(10px) scale(.5) rotate(-8deg);opacity:0}
-    15%{opacity:.95}
-    100%{transform:translateY(-150px) scale(1.15) rotate(8deg);opacity:0}}
-
-  /* romantic love card */
-  .love-card{position:relative;margin:16px auto 0;max-width:540px;padding:18px 22px;border-radius:22px;
-    background:linear-gradient(135deg,#fff0e6 0%,#ffe5ef 100%);border:2px solid var(--pink);
-    box-shadow:0 10px 26px var(--shadow);overflow:hidden;animation:cardIn .9s ease both .2s}
-  @keyframes cardIn{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
-  .love-card::after{content:"";position:absolute;inset:0;border-radius:22px;pointer-events:none;
-    background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);
-    background-size:220% 100%;animation:shimmer 5.5s ease-in-out infinite}
-  @keyframes shimmer{0%{background-position:140% 0}60%,100%{background-position:-40% 0}}
-  .love-card h2{position:relative;z-index:1;font-family:'Baloo 2',cursive;color:var(--coral-deep);font-size:1.2rem;margin-bottom:6px}
-  .love-card p{position:relative;z-index:1;color:var(--brown);font-weight:700;font-size:.96rem;line-height:1.55}
-  .love-card .nm{color:var(--coral-deep);font-weight:800;background:linear-gradient(transparent 65%,#ffd6c4 0);padding:0 2px}
-  .beat{display:inline-block;animation:beat 1.15s ease-in-out infinite}
-  @keyframes beat{0%,100%{transform:scale(1)}20%{transform:scale(1.3)}38%{transform:scale(1.05)}55%{transform:scale(1.18)}}
-
-  /* gentle drifting hearts across the whole page background */
-  .bg-hearts{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-  .bg-hearts i{position:absolute;bottom:-30px;font-style:normal;opacity:.12;font-size:22px;
-    animation:drift linear infinite}
-  @keyframes drift{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(-115vh) rotate(40deg)}}
-
-  @media (prefers-reduced-motion: reduce){*{animation:none !important}}
-
   ::selection{background:var(--gold);color:#4a3413}
 </style>
 </head>
@@ -166,42 +146,30 @@
     <div class="mascot-wrap">
       <div class="hearts" id="catHearts"></div>
       <svg class="mascot" viewBox="0 0 140 132" xmlns="http://www.w3.org/2000/svg" aria-label="animated cat">
-        <!-- wagging tail -->
         <path class="cat-tail" d="M104 92 q30 4 26 -26 q-3 -18 -16 -15 q11 4 9 17 q-3 14 -22 9 Z" fill="#ff8a65"/>
         <ellipse cx="66" cy="120" rx="36" ry="7" fill="#000" opacity=".07"/>
-        <!-- ears (twitch) -->
         <g class="cat-ears">
           <path d="M34 44 L26 16 L52 36 Z" fill="#ff8a65"/><path d="M36 42 L32 24 L48 37 Z" fill="#ffd6c4"/>
           <path d="M98 44 L106 16 L80 36 Z" fill="#ff8a65"/><path d="M96 42 L100 24 L84 37 Z" fill="#ffd6c4"/>
         </g>
-        <!-- head/body -->
         <circle cx="66" cy="66" r="42" fill="#ff8a65"/>
         <circle cx="66" cy="66" r="42" fill="none" stroke="#e8643c" stroke-width="2" opacity=".35"/>
-        <!-- blinking eyes group -->
         <g class="cat-eyes">
           <ellipse cx="51" cy="60" rx="8.5" ry="11" fill="#fff"/><ellipse cx="81" cy="60" rx="8.5" ry="11" fill="#fff"/>
           <circle cx="52.5" cy="62" r="4.8" fill="#4a3b42"/><circle cx="79.5" cy="62" r="4.8" fill="#4a3b42"/>
           <circle cx="54" cy="60.5" r="1.6" fill="#fff"/><circle cx="81" cy="60.5" r="1.6" fill="#fff"/>
         </g>
-        <!-- cheeks -->
         <circle cx="42" cy="74" r="5.5" fill="#ffb59c" opacity=".7"/><circle cx="90" cy="74" r="5.5" fill="#ffb59c" opacity=".7"/>
-        <!-- nose + mouth -->
         <path d="M62 74 L70 74 L66 79 Z" fill="#e8643c"/>
         <path d="M66 79 Q66 84 60 84 M66 79 Q66 84 72 84" stroke="#4a3b42" stroke-width="2" fill="none" stroke-linecap="round"/>
-        <!-- whiskers -->
         <path d="M36 68 L18 64 M36 74 L19 74 M36 80 L20 84" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
         <path d="M96 68 L114 64 M96 74 L113 74 M96 80 L112 84" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
-        <!-- waving paw holding a heart -->
-        <g class="cat-paw">
-          <ellipse cx="104" cy="100" rx="9" ry="7" fill="#ff8a65"/>
-          <text x="104" y="92" font-size="13" text-anchor="middle">💛</text>
-        </g>
+        <g class="cat-paw"><ellipse cx="104" cy="100" rx="9" ry="7" fill="#ff8a65"/><text x="104" y="92" font-size="13" text-anchor="middle">💛</text></g>
       </svg>
     </div>
-    <h1>San's Study Cat 🐾<span class="ar">قطّة مراجعة الطب الشرعي البيطري</span></h1>
-    <div class="subtitle">Full summary + 50-question exam · Veterinary Forensic Medicine
-      <span class="ar">ملخّص شامل + امتحان من ٥٠ سؤالًا · الطب الشرعي البيطري</span></div>
-
+    <h1>San's Study Cat 🐾<span class="ar">قطّة مراجعة أخلاقيات الطب البيطري</span></h1>
+    <div class="subtitle">Full summary + 50-question exam · Veterinary Ethics, Welfare &amp; Research
+      <span class="ar">ملخّص شامل + امتحان من ٥٠ سؤالًا · أخلاقيات ورفاهية الحيوان والبحث العلمي</span></div>
     <div class="love-card">
       <div class="hearts" id="cardHearts"></div>
       <h2>For my dearest <span class="nm">San</span> <span class="beat">💛</span></h2>
@@ -224,291 +192,273 @@
 </div>
 
 <script>
-/* ===================== CONTENT (full PDF coverage) ===================== */
+/* ===================== CONTENT (Veterinary Ethics — full coverage of the 3 lectures) ===================== */
 const SECTIONS = [
-{ id:"plants", emoji:"🌿", title:{en:"Plant Poisoning",ar:"التسمم النباتي"},
-  intro:{en:"Plant poisoning is important in veterinary forensic cases and may be accidental or intentional. It appears in animal abuse, negligence, or poisoning disputes. Goals: identify toxic plants, understand mechanisms, detect lesions, and support legal evidence.",
-         ar:"التسمم النباتي مهمّ في القضايا الشرعية البيطرية وقد يكون عرضيًا أو متعمّدًا. يظهر في قضايا إساءة معاملة الحيوان أو الإهمال أو نزاعات التسميم. الأهداف: تحديد النباتات السامة، وفهم الآليات، وكشف الآفات، ودعم الأدلة القانونية."},
+{ id:"history", emoji:"🐾", title:{en:"Use of Animals in Education & Research",ar:"استخدام الحيوانات في التعليم والبحث"},
+  intro:{en:"Animals have always supported human discovery, even before domestication, and today they remain central to biomedical, drug-safety, and ecological research.",
+         ar:"دعمت الحيوانات الاكتشاف البشري منذ القدم، حتى قبل التدجين، وما زالت اليوم محورية في البحوث الطبية الحيوية وسلامة الأدوية والبحوث البيئية."},
   cards:[
-    {t:{en:"Basics, Sources & Evidence",ar:"الأساسيات والمصادر والأدلة"},p:[
-      {en:"Forensic vet toxicology investigates toxins in animals.",ar:"يبحث علم السموم الشرعي البيطري في السموم داخل الحيوانات."},
-      {en:"Sources of exposure: pasture plants, contaminated feed, deliberate poisoning.",ar:"مصادر التعرّض: نباتات المرعى، العلف الملوّث، التسميم المتعمّد."},
-      {en:"Types of cases: accidental, malicious, environmental contamination.",ar:"أنواع الحالات: عرضية، كيدية، تلوّث بيئي."},
-      {en:"Chain of evidence: proper collection, labeling, and storage of samples.",ar:"سلسلة الأدلة: جمع وتوسيم وتخزين العينات بشكل صحيح."},
-      {en:"Samples: stomach contents, liver, kidney, blood, urine, plant samples.",ar:"العينات: محتويات المعدة، الكبد، الكلية، الدم، البول، عينات النبات."},
-      {en:"Postmortem exam: external and internal examination for toxic signs.",ar:"التشريح: فحص خارجي وداخلي بحثًا عن علامات التسمم."}
+    {t:{en:"Early Role of Animals",ar:"الدور المبكر للحيوانات"},p:[
+      {en:"Hunting techniques: observing predators like wolves and big cats shaped human hunting strategies.",ar:"تقنيات الصيد: مراقبة المفترسات كالذئاب والقطط الكبيرة شكّلت استراتيجيات الصيد البشري."},
+      {en:"Food sources: animals led humans to edible plants, water, and fertile land.",ar:"مصادر الغذاء: قادت الحيوانات الإنسان إلى النباتات الصالحة للأكل والماء والأرض الخصبة."},
+      {en:"Language & art: animal sounds and movements inspired communication.",ar:"اللغة والفن: ألهمت أصوات الحيوانات وحركاتها التواصل."},
+      {en:"Cave paintings showed animals as spiritual symbols, not just food.",ar:"صوّرت رسوم الكهوف الحيوانات كرموز روحية، لا مجرد طعام."}
     ]},
-    {t:{en:"Cyanogenic — Sorghum, Wild cherry",ar:"السيانوجينية — الذرة الرفيعة، الكرز البري"},p:[
-      {en:"Mechanism: blocks cellular respiration, causing rapid death.",ar:"الآلية: تمنع التنفّس الخلوي مسبّبةً موتًا سريعًا."},
-      {en:"Forensic signs: bright red blood, rapid rigor mortis.",ar:"العلامات الشرعية: دم أحمر فاتح، تيبّس رمّي سريع."},
-      {en:"Lesions: minimal; sometimes a bitter-almond smell.",ar:"الآفات: قليلة؛ أحيانًا رائحة اللوز المرّ."}
+    {t:{en:"Domestication & Advancement",ar:"التدجين والتقدّم"},p:[
+      {en:"Transport & exploration: horses, camels, and elephants connected distant regions.",ar:"النقل والاستكشاف: ربطت الخيول والجمال والفِيَلة المناطق البعيدة."},
+      {en:"Medical insights: dogs licking wounds inspired antiseptic research.",ar:"رؤى طبية: ألهم لعق الكلاب للجروح أبحاث المطهّرات."},
+      {en:"Agriculture: farming animals helped humans settle and grow technologically.",ar:"الزراعة: ساعدت حيوانات المزرعة الإنسان على الاستقرار والنمو التقني."}
     ]},
-    {t:{en:"Nitrate / Nitrite — Amaranthus, Oats",ar:"النترات/النتريت — القطيفة، الشوفان"},p:[
-      {en:"Mechanism: methemoglobinemia reduces oxygen transport.",ar:"الآلية: ميتهيموغلوبينية الدم تقلّل نقل الأكسجين."},
-      {en:"Forensic signs: chocolate-colored blood.",ar:"العلامات الشرعية: دم بلون الشوكولاتة."},
-      {en:"Lesions: dark tissues and signs of hypoxia.",ar:"الآفات: أنسجة داكنة وعلامات نقص الأكسجين."}
+    {t:{en:"Biomedical Research",ar:"البحث الطبي الحيوي"},p:[
+      {en:"Disease research: animal models study cancer, Alzheimer's, diabetes, infections.",ar:"بحوث الأمراض: نماذج حيوانية لدراسة السرطان والزهايمر والسكري والعدوى."},
+      {en:"Vaccine development: animals were essential to life-saving vaccines.",ar:"تطوير اللقاحات: كانت الحيوانات أساسية في لقاحات منقذة للحياة."},
+      {en:"Surgical procedures: refined transplants and cardiac surgery before human use.",ar:"الإجراءات الجراحية: صقلت زراعة الأعضاء وجراحة القلب قبل تطبيقها على البشر."},
+      {en:"Genetic research: GM animals reveal the genetic basis of disease and therapies.",ar:"البحوث الجينية: تكشف الحيوانات المعدّلة وراثيًا الأساس الجيني للأمراض والعلاجات."}
     ]},
-    {t:{en:"Oxalate — Halogeton, Rhubarb",ar:"الأكسالات — الهالوجيتون، الراوند"},p:[
-      {en:"Mechanism: calcium binding leads to kidney failure.",ar:"الآلية: ارتباط الكالسيوم يؤدّي إلى فشل كلوي."},
-      {en:"Forensic signs: renal failure signs and weakness.",ar:"العلامات الشرعية: علامات فشل كلوي وضعف."},
-      {en:"Lesions: kidney damage and crystal deposition.",ar:"الآفات: تلف الكلية وترسّب البلورات."}
-    ]},
-    {t:{en:"Alkaloid — Hemlock, Lupine",ar:"القلويدات — الشوكران، الترمس"},p:[
-      {en:"Mechanism: affects central nervous system receptors.",ar:"الآلية: تؤثّر على مستقبلات الجهاز العصبي المركزي."},
-      {en:"Forensic signs: neurological symptoms before death.",ar:"العلامات الشرعية: أعراض عصبية قبل الموت."},
-      {en:"Lesions: minimal gross lesions.",ar:"الآفات: آفات عيانية قليلة."}
-    ]},
-    {t:{en:"Cardiac Glycosides — Oleander, Foxglove",ar:"الغليكوسيدات القلبية — الدفلى، قمع الثعلب"},p:[
-      {en:"Mechanism: cardiac arrhythmias.",ar:"الآلية: اضطرابات نظم القلب."},
-      {en:"Forensic signs: sudden death and heart irregularities.",ar:"العلامات الشرعية: موت مفاجئ وعدم انتظام القلب."},
-      {en:"Lesions: cardiac congestion.",ar:"الآفات: احتقان قلبي."}
-    ]},
-    {t:{en:"Photosensitization — St. John's wort",ar:"التحسّس الضوئي — نبتة سانت جون"},p:[
-      {en:"Mechanism: light-reactive toxins affect the skin.",ar:"الآلية: سموم تتفاعل مع الضوء وتؤثّر على الجلد."},
-      {en:"Forensic signs: skin lesions in exposed areas.",ar:"العلامات الشرعية: آفات جلدية في المناطق المكشوفة."},
-      {en:"Lesions: dermatitis and necrosis.",ar:"الآفات: التهاب الجلد ونخر."}
-    ]},
-    {t:{en:"Diagnosis, Legal & Challenges",ar:"التشخيص والجانب القانوني والتحدّيات"},p:[
-      {en:"Laboratory diagnosis: toxicology tests such as GC-MS and HPLC.",ar:"التشخيص المخبري: فحوص سمّية مثل GC-MS و HPLC."},
-      {en:"Histopathology: microscopic lesions in organs.",ar:"النسيج المرضي: آفات مجهرية في الأعضاء."},
-      {en:"Legal aspects: documentation, reporting, expert testimony.",ar:"الجوانب القانونية: التوثيق والتقارير وشهادة الخبير."},
-      {en:"Case investigation: history, environment, feed analysis.",ar:"التحقيق في الحالة: التاريخ، البيئة، تحليل العلف."},
-      {en:"Differential diagnosis: rule out infectious and metabolic diseases.",ar:"التشخيص التفريقي: استبعاد الأمراض المعدية والأيضية."},
-      {en:"Challenges: decomposition and lack of evidence.",ar:"التحدّيات: التحلّل ونقص الأدلة."}
+    {t:{en:"Drug Safety & Ecology",ar:"سلامة الأدوية والبيئة"},p:[
+      {en:"Animals evaluate safety and efficacy of new drugs before human trials.",ar:"تُقيّم الحيوانات سلامة وفعالية الأدوية الجديدة قبل التجارب البشرية."},
+      {en:"Toxicology ensures medications, cosmetics, and chemicals are safe.",ar:"يضمن علم السموم سلامة الأدوية ومستحضرات التجميل والكيماويات."},
+      {en:"Wildlife studies inform conservation and climate-change research.",ar:"تُفيد دراسات الحياة البرية في الحفظ وأبحاث تغيّر المناخ."},
+      {en:"Indicator species (e.g. amphibians) reveal pollution; keystone species aid ecosystem restoration.",ar:"الأنواع الدالّة (كالبرمائيات) تكشف التلوّث؛ والأنواع الأساسية تساعد في استعادة النظام البيئي."}
     ]}
   ]},
 
-{ id:"tox", emoji:"☠️", title:{en:"Forensic Toxicology",ar:"علم السموم الشرعي"},
-  intro:{en:"Veterinary forensic toxicology studies toxic substances affecting animals to identify cause of death, detect intentional poisoning, and support legal investigations. A poison is any substance that causes illness, injury, or death in sufficient quantity, entering by ingestion, inhalation, dermal absorption, or injection.",
-         ar:"يدرس علم السموم الشرعي البيطري المواد السامة المؤثّرة على الحيوانات لتحديد سبب الوفاة وكشف التسميم المتعمّد ودعم التحقيقات القانونية. السمّ هو أي مادة تسبّب المرض أو الأذى أو الموت بكمية كافية، وتدخل عبر البلع أو الاستنشاق أو الامتصاص الجلدي أو الحقن."},
+{ id:"welfare", emoji:"💚", title:{en:"Animal Welfare & the Five Freedoms",ar:"رفاهية الحيوان والحريات الخمس"},
+  intro:{en:"Animal welfare refers to an animal's quality of life: they should be healthy, well fed, suitably housed, relatively free of negative states, and able to perform behaviors they are strongly motivated to do.",
+         ar:"تشير رفاهية الحيوان إلى جودة حياته: أن يكون سليمًا، حسن التغذية، مُؤوى بشكل مناسب، وخاليًا نسبيًا من الحالات السلبية، وقادرًا على ممارسة السلوكيات التي يندفع بقوة لأدائها."},
   cards:[
-    {t:{en:"Importance & Sources",ar:"الأهمية والمصادر"},p:[
-      {en:"Importance: investigate suspicious deaths, detect criminal poisoning, protect livestock, identify environmental contamination, provide legal evidence.",ar:"الأهمية: التحقيق في الوفيات المشبوهة، كشف التسميم الجنائي، حماية الماشية، تحديد التلوّث البيئي، تقديم أدلة قانونية."},
-      {en:"Sources: toxic plants, pesticides/insecticides, rodenticides, heavy metals, veterinary drugs, industrial chemicals, mycotoxins.",ar:"المصادر: النباتات السامة، المبيدات الحشرية، مبيدات القوارض، المعادن الثقيلة، الأدوية البيطرية، المواد الصناعية، السموم الفطرية."},
-      {en:"Major toxic agents also include carbamate insecticides, cyanide, and nitrates/nitrites.",ar:"تشمل العوامل السامة الرئيسية أيضًا مبيدات الكارباميت والسيانيد والنترات/النتريت."}
+    {t:{en:"What Welfare Means",ar:"معنى الرفاهية"},p:[
+      {en:"\"Animal welfare\" = an animal's quality of life.",ar:"\"رفاهية الحيوان\" = جودة حياة الحيوان."},
+      {en:"Healthy, well fed, and housed in an environment they might choose.",ar:"سليم، حسن التغذية، ومُؤوى في بيئة قد يختارها بنفسه."},
+      {en:"Relatively free from pain, fear, and distress, and able to enjoy life.",ar:"خالٍ نسبيًا من الألم والخوف والكرب، وقادر على الاستمتاع بالحياة."},
+      {en:"Able to carry out behaviors they are strongly motivated to do.",ar:"قادر على ممارسة السلوكيات التي يندفع بقوة لأدائها."}
     ]},
-    {t:{en:"Routes & General Signs",ar:"طرق التعرّض والعلامات العامة"},p:[
-      {en:"Routes: oral ingestion (most common), inhalation, dermal absorption, injection.",ar:"الطرق: البلع (الأكثر شيوعًا)، الاستنشاق، الامتصاص الجلدي، الحقن."},
-      {en:"General signs: sudden death, neurological signs, excessive salivation.",ar:"العلامات العامة: موت مفاجئ، علامات عصبية، فرط سيلان اللعاب."},
-      {en:"Also: vomiting or diarrhea, respiratory distress, convulsions, weakness or paralysis.",ar:"أيضًا: قيء أو إسهال، ضيق تنفّس، تشنجات، ضعف أو شلل."}
-    ]},
-    {t:{en:"Organophosphates",ar:"المركبات الفوسفورية العضوية"},p:[
-      {en:"Examples: parathion, malathion, diazinon.",ar:"أمثلة: باراثيون، ملاثيون، ديازينون."},
-      {en:"Inhibit acetylcholinesterase, causing acetylcholine to accumulate in the nervous system.",ar:"تثبّط إنزيم الأستيل كولين استراز، فيتراكم الأستيل كولين في الجهاز العصبي."},
-      {en:"Signs: salivation, muscle tremors, respiratory distress, diarrhea, convulsions. Death often from respiratory failure.",ar:"العلامات: سيلان لعاب، رعشة عضلية، ضيق تنفّس، إسهال، تشنجات. والموت غالبًا بفشل تنفّسي."}
-    ]},
-    {t:{en:"Rodenticides",ar:"مبيدات القوارض"},p:[
-      {en:"Examples: warfarin, brodifacoum, zinc phosphide.",ar:"أمثلة: وارفارين، بروديفاكوم، فوسفيد الزنك."},
-      {en:"Poisoning may be accidental or intentional.",ar:"قد يكون التسمم عرضيًا أو متعمّدًا."},
-      {en:"Effects: internal bleeding, weakness, pale mucous membranes, hemorrhage in multiple organs.",ar:"التأثيرات: نزيف داخلي، ضعف، أغشية مخاطية شاحبة، نزيف في أعضاء متعددة."}
-    ]},
-    {t:{en:"Cyanide",ar:"السيانيد"},p:[
-      {en:"May originate from toxic plants or industrial chemicals.",ar:"قد ينشأ من نباتات سامة أو مواد كيميائية صناعية."},
-      {en:"Inhibits cytochrome oxidase and blocks cellular respiration.",ar:"يثبّط سيتوكروم أوكسيداز ويمنع التنفّس الخلوي."},
-      {en:"Signs: rapid breathing, convulsions, bright red blood, sudden death from cellular hypoxia.",ar:"العلامات: تنفّس سريع، تشنجات، دم أحمر فاتح، موت مفاجئ بسبب نقص الأكسجين الخلوي."}
-    ]},
-    {t:{en:"Heavy Metals",ar:"المعادن الثقيلة"},p:[
-      {en:"Important metals: lead, arsenic, mercury, cadmium.",ar:"معادن مهمّة: الرصاص، الزرنيخ، الزئبق، الكادميوم."},
-      {en:"They accumulate in tissues and organs.",ar:"تتراكم في الأنسجة والأعضاء."},
-      {en:"Pathological effects: kidney damage, liver degeneration, nervous system damage, GI irritation.",ar:"التأثيرات المرضية: تلف الكلية، تنكّس الكبد، تلف الجهاز العصبي، تهيّج الجهاز الهضمي."}
-    ]},
-    {t:{en:"Mycotoxins",ar:"السموم الفطرية"},p:[
-      {en:"Toxic substances produced by fungi.",ar:"مواد سامة تنتجها الفطريات."},
-      {en:"Examples: aflatoxin, ochratoxin, zearalenone.",ar:"أمثلة: أفلاتوكسين، أوكراتوكسين، زيرالينون."},
-      {en:"Effects: liver damage, immunosuppression, reduced productivity, reproductive disorders.",ar:"التأثيرات: تلف الكبد، كبت المناعة، انخفاض الإنتاجية، اضطرابات تناسلية."}
-    ]},
-    {t:{en:"Detection, Postmortem & Prevention",ar:"الكشف والتشريح والوقاية"},p:[
-      {en:"Detection: Gas Chromatography (GC), HPLC, Mass Spectrometry, Atomic Absorption Spectroscopy, immunoassays.",ar:"الكشف: كروماتوغرافيا الغاز (GC)، HPLC، مطيافية الكتلة، مطيافية الامتصاص الذرّي، المقايسات المناعية."},
-      {en:"Samples: stomach contents, liver, kidney, blood, urine, feed samples.",ar:"العينات: محتويات المعدة، الكبد، الكلية، الدم، البول، عينات العلف."},
-      {en:"Postmortem findings: congestion, hemorrhage, edema, organ degeneration (depending on toxin).",ar:"نتائج التشريح: احتقان، نزيف، وذمة، تنكّس الأعضاء (حسب السمّ)."},
-      {en:"Pathologist role: perform necropsy, collect samples, interpret lesions, give expert opinion.",ar:"دور الأخصائي: إجراء التشريح، جمع العينات، تفسير الآفات، تقديم رأي الخبير."},
-      {en:"Prevention: safe chemical storage, feed-quality monitoring, correct pesticide use, awareness.",ar:"الوقاية: تخزين آمن للكيماويات، مراقبة جودة العلف، الاستخدام الصحيح للمبيدات، التوعية."},
-      {en:"References: Gupta, Plumlee, McDonough; Journal of Veterinary Diagnostic Investigation.",ar:"المراجع: غوبتا، بلوملي، ماكدونو؛ ومجلة التشخيص البيطري."}
+    {t:{en:"The Five Freedoms",ar:"الحريات الخمس"},p:[
+      {en:"1. Freedom from hunger & thirst.",ar:"١. التحرّر من الجوع والعطش."},
+      {en:"2. Freedom from discomfort.",ar:"٢. التحرّر من الانزعاج."},
+      {en:"3. Freedom from pain, injury & disease.",ar:"٣. التحرّر من الألم والإصابة والمرض."},
+      {en:"4. Freedom from fear & distress.",ar:"٤. التحرّر من الخوف والكرب."},
+      {en:"5. Freedom to express normal behavior.",ar:"٥. حرية التعبير عن السلوك الطبيعي."}
     ]}
   ]},
 
-{ id:"fractures", emoji:"🦴", title:{en:"Fractures",ar:"الكسور"},
-  intro:{en:"Fractures are breaks in bones caused by trauma or pathological conditions. A fracture is a disruption in the continuity of bone tissue caused by mechanical force. Forensic analysis of pattern, location, and biological response reveals cause, timing, mechanism, and whether trauma occurred before or after death.",
-         ar:"الكسور هي انكسارات في العظام بسبب الرضّ أو حالات مرضية. الكسر هو انقطاع في استمرارية نسيج العظم بفعل قوة ميكانيكية. ويكشف التحليل الشرعي للنمط والموقع والاستجابة البيولوجية السبب والتوقيت والآلية، وهل حدث الرضّ قبل الموت أم بعده."},
+{ id:"rights", emoji:"⚖️", title:{en:"Welfare vs. Rights",ar:"الرفاهية مقابل الحقوق"},
+  intro:{en:"The terms are often used interchangeably but represent a major ethical divide between two philosophies.",
+         ar:"كثيرًا ما يُستخدم المصطلحان بالتبادل، لكنهما يمثّلان انقسامًا أخلاقيًا كبيرًا بين فلسفتين."},
   cards:[
-    {t:{en:"The 7 Major Types",ar:"الأنواع السبعة الرئيسية"},p:[
-      {en:"The seven types: transverse, oblique, spiral, comminuted, depressed, greenstick, impacted.",ar:"الأنواع السبعة: عرضي، مائل، حلزوني، مفتّت، منخسف، غصن نضير، منحشر."},
-      {en:"Transverse: line perpendicular to the long axis; cause: direct force/bending; seen with strong direct blows.",ar:"العرضي: خط عمودي على المحور الطولي؛ السبب: قوة مباشرة/انحناء؛ يُرى مع الضربات المباشرة القوية."},
-      {en:"Oblique: diagonal line; cause: compression and bending; seen in falls or indirect trauma.",ar:"المائل: خط قطري؛ السبب: ضغط وانحناء؛ يُرى في السقوط أو الرضّ غير المباشر."},
-      {en:"Spiral: encircles bone like a spiral; cause: twisting (torsional) force; relates to rotational injuries.",ar:"الحلزوني: يلتفّ حول العظم كاللولب؛ السبب: قوة التواء؛ يرتبط بالإصابات الدورانية."},
-      {en:"Comminuted: bone broken into multiple fragments; cause: high-energy trauma; indicates severe impact.",ar:"المفتّت: ينكسر العظم إلى شظايا متعددة؛ السبب: رضّ عالي الطاقة؛ يدل على اصطدام شديد."}
+    {t:{en:"Animal Welfare (Utilitarianism)",ar:"رفاهية الحيوان (النفعية)"},p:[
+      {en:"The dominant view in veterinary science.",ar:"الرؤية السائدة في الطب البيطري."},
+      {en:"Using animals is morally acceptable if benefits to society outweigh the cost to the animal — provided it is treated humanely.",ar:"استخدام الحيوانات مقبول أخلاقيًا إذا فاقت المنافع للمجتمع التكلفة على الحيوان — شرط معاملته بإنسانية."},
+      {en:"Focuses on the Five Freedoms.",ar:"يركّز على الحريات الخمس."}
     ]},
-    {t:{en:"Antemortem (before death)",ar:"قبل الموت"},p:[
-      {en:"Evidence of healing.",ar:"دليل على الالتئام."},
-      {en:"Bone remodeling.",ar:"إعادة تشكّل العظم."},
-      {en:"Inflammation and callus formation.",ar:"التهاب وتكوّن الكُلَّس (الجُسء)."},
-      {en:"Rounded fracture edges.",ar:"حواف كسر مستديرة."}
-    ]},
-    {t:{en:"Perimortem (around death)",ar:"حول وقت الموت"},p:[
-      {en:"No healing response.",ar:"لا توجد استجابة التئام."},
-      {en:"Bone still fresh and flexible.",ar:"العظم ما زال طازجًا ومرنًا."},
-      {en:"Sharp fracture margins.",ar:"حواف كسر حادة."},
-      {en:"Hinged or plastic deformation may be present.",ar:"قد يوجد تشوّه مفصلي أو لدن."}
-    ]},
-    {t:{en:"Postmortem (after death)",ar:"بعد الموت"},p:[
-      {en:"Dry and brittle bone.",ar:"عظم جاف وهشّ."},
-      {en:"Irregular, jagged edges.",ar:"حواف غير منتظمة ومسنّنة."},
-      {en:"Lighter-colored fracture surfaces.",ar:"أسطح كسر أفتح لونًا."},
-      {en:"No biological reaction.",ar:"لا يوجد تفاعل بيولوجي."}
-    ]},
-    {t:{en:"Forensic Importance",ar:"الأهمية الشرعية"},p:[
-      {en:"Determines timing of injury.",ar:"يحدّد توقيت الإصابة."},
-      {en:"Determines type of force applied.",ar:"يحدّد نوع القوة المطبّقة."},
-      {en:"Suggests possible weapon or mechanism.",ar:"يقترح السلاح أو الآلية المحتملة."},
-      {en:"Tells whether trauma occurred before or after death.",ar:"يبيّن هل حدث الرضّ قبل الموت أم بعده."}
+    {t:{en:"Animal Rights (Deontology)",ar:"حقوق الحيوان (الواجبية)"},p:[
+      {en:"Animals have inherent rights that should not be violated.",ar:"للحيوانات حقوق أصيلة لا يجوز انتهاكها."},
+      {en:"This holds regardless of the potential medical benefit to others.",ar:"وهذا بصرف النظر عن المنفعة الطبية المحتملة للآخرين."},
+      {en:"An animal cannot be used as a \"means to an end.\"",ar:"لا يمكن استخدام الحيوان كـ\"وسيلة لتحقيق غاية\"."}
     ]}
   ]},
 
-{ id:"burns", emoji:"🔥", title:{en:"Burns",ar:"الحروق"},
-  intro:{en:"A burn is tissue damage caused by heat — directly from thermal energy or when another form of energy converts to heat. It is damage to skin or body parts from extreme heat, flame, hot objects, or chemicals. Treatment depends on depth, area, and location.",
-         ar:"الحرق هو تلف نسيجي ناتج عن الحرارة — مباشرةً من الطاقة الحرارية أو عند تحوّل طاقة أخرى إلى حرارة. وهو تلف للجلد أو أجزاء الجسم من الحرارة الشديدة أو اللهب أو الأجسام الساخنة أو المواد الكيميائية. ويعتمد العلاج على العمق والمساحة والموقع."},
+{ id:"threeRs", emoji:"🔄", title:{en:"The 3Rs Framework",ar:"إطار الـ 3Rs"},
+  intro:{en:"Introduced in 1959 by British scientists William Russell (zoologist) and Rex Burch (microbiologist) in The Principles of Humane Experimental Technique — the \"Golden Rule\" for IACUC and the foundation of modern veterinary research.",
+         ar:"قُدِّم عام ١٩٥٩ على يد العالمَين البريطانيَّين ويليام راسل (عالم حيوان) ورِكس بِرتش (عالم أحياء دقيقة) في كتاب \"مبادئ التقنية التجريبية الإنسانية\" — وهو \"القاعدة الذهبية\" للجان IACUC وأساس البحث البيطري الحديث."},
   cards:[
-    {t:{en:"Types of Burns",ar:"أنواع الحروق"},p:[
-      {en:"Thermal (contact with something hot).",ar:"حرارية (ملامسة شيء ساخن)."},
-      {en:"Chemical.",ar:"كيميائية."},
-      {en:"Electrical.",ar:"كهربائية."},
-      {en:"Friction.",ar:"احتكاكية."},
-      {en:"Radiation.",ar:"إشعاعية."}
+    {t:{en:"Origins & Concept",ar:"النشأة والمفهوم"},p:[
+      {en:"Introduced in 1959 to improve the ethical treatment of research animals.",ar:"قُدِّم عام ١٩٥٩ لتحسين المعاملة الأخلاقية لحيوانات البحث."},
+      {en:"Developed by Russell and Burch after WWII's surge in animal experiments.",ar:"طوّره راسل وبِرتش بعد تزايد التجارب على الحيوانات إثر الحرب العالمية الثانية."},
+      {en:"Use animals only after best efforts to find a non-animal alternative fail; then use the most humane methods on the fewest animals for valid data.",ar:"لا تُستخدم الحيوانات إلا بعد فشل أفضل الجهود لإيجاد بديل غير حيواني؛ ثم تُستخدم أكثر الطرق إنسانية على أقل عدد للحصول على بيانات صحيحة."}
     ]},
-    {t:{en:"First-Degree (superficial)",ar:"الدرجة الأولى (سطحية)"},p:[
-      {en:"Affects only the outer layer of skin, the epidermis.",ar:"تصيب الطبقة الخارجية فقط من الجلد، البشرة."},
-      {en:"Burn site is red, painful, dry, and has no blisters.",ar:"موضع الحرق أحمر، مؤلم، جاف، ودون بثور."},
-      {en:"Example: mild sunburn; long-term damage is rare.",ar:"مثال: حروق الشمس الخفيفة؛ ونادرًا ما يترك أثرًا دائمًا."}
+    {t:{en:"Replacement",ar:"الاستبدال"},p:[
+      {en:"Relative replacement: methods using cells, tissues, or organs of animals.",ar:"الاستبدال النسبي: طرق تستخدم خلايا أو أنسجة أو أعضاء الحيوانات."},
+      {en:"Absolute replacement: methods needing no animals at all to achieve the aim.",ar:"الاستبدال المطلق: طرق لا تتطلّب أي حيوانات لتحقيق الهدف."}
     ]},
-    {t:{en:"Second-Degree (partial thickness)",ar:"الدرجة الثانية (سُمك جزئي)"},p:[
-      {en:"Affects the epidermis and part of the dermis (lower layer).",ar:"تصيب البشرة وجزءًا من الأدمة (الطبقة السفلى)."},
-      {en:"Symptoms: pain, deep redness, blistering.",ar:"الأعراض: ألم، احمرار عميق، بثور."},
-      {en:"Exposed tissue is moist and shiny; site may be swollen.",ar:"النسيج المكشوف رطب ولامع؛ وقد يكون الموضع متورّمًا."}
+    {t:{en:"Reduction",ar:"التقليل"},p:[
+      {en:"Obtain comparable information from fewer animals, or more from the same number.",ar:"الحصول على معلومات مماثلة من حيوانات أقل، أو أكثر من العدد نفسه."},
+      {en:"Tied to good experimental design and proper statistics for sample size.",ar:"مرتبط بتصميم تجريبي جيد واستخدام صحيح للإحصاء لتحديد حجم العينة."}
     ]},
-    {t:{en:"Third & Fourth Degree",ar:"الدرجتان الثالثة والرابعة"},p:[
-      {en:"Third-degree (full thickness): destroys epidermis and dermis; may reach the subcutaneous tissue.",ar:"الثالثة (كامل السُمك): تدمّر البشرة والأدمة؛ وقد تصل إلى النسيج تحت الجلد."},
-      {en:"Fourth-degree: extends into deeper tissues.",ar:"الرابعة: تمتد إلى أنسجة أعمق."},
-      {en:"Respiratory failure and sepsis are leading causes of death; multi-organ failure in over 50% of burn deaths.",ar:"الفشل التنفسي والإنتان من أبرز أسباب الوفاة؛ وفشل أعضاء متعدد في أكثر من ٥٠٪ من وفيات الحروق."}
-    ]},
-    {t:{en:"Scalding & Ante/Post-mortem",ar:"السمط وقبل/بعد الموت"},p:[
-      {en:"Scalding (from hot fluids or steam, e.g. boiling water) is usually 1st–2nd degree; prolonged contact can reach 3rd.",ar:"السمط (من السوائل الساخنة أو البخار، مثل الماء المغلي) عادةً درجة أولى–ثانية؛ والتلامس المطوّل قد يصل للثالثة."},
-      {en:"Ante-mortem injuries occur before death; post-mortem injuries occur after death.",ar:"إصابات ما قبل الموت تحدث قبل الوفاة؛ وإصابات ما بعد الموت تحدث بعدها."},
-      {en:"Antemortem burns were present in 96% of cases vs 4% postmortem, so histopathology is key to telling them apart.",ar:"ظهرت الحروق قبل الموت في ٩٦٪ من الحالات مقابل ٤٪ بعد الموت، لذا فالنسيج المرضي أساسي للتمييز بينها."}
-    ]},
-    {t:{en:"Pathophysiology & Systemic Effects",ar:"الفيزيولوجيا المرضية والتأثيرات الجهازية"},p:[
-      {en:"Burn wound shows an inflammatory reaction → rapid oedema from increased microvascular permeability and vasodilation.",ar:"يُظهر جرح الحرق تفاعلًا التهابيًا ← وذمة سريعة بسبب زيادة نفاذية الأوعية الدقيقة وتوسّعها."},
-      {en:"Changes of the interstitial tissue after burn trauma are important.",ar:"تغيّرات النسيج الخلالي بعد رضّ الحرق مهمّة."},
-      {en:"Systemic: inflammation, hypermetabolism, muscle wasting, insulin resistance — may last years.",ar:"جهازيًا: التهاب، فرط استقلاب، هزال عضلي، مقاومة الإنسولين — وقد تستمر سنوات."}
+    {t:{en:"Refinement",ar:"التحسين"},p:[
+      {en:"Methods that prevent, alleviate, or minimize pain, suffering, distress, or lasting harm.",ar:"طرق تمنع أو تخفّف أو تقلّل الألم والمعاناة والكرب أو الأذى الدائم."},
+      {en:"Select species with less nervous-system complexity where appropriate.",ar:"اختيار أنواع أقل تعقيدًا في الجهاز العصبي عند الاقتضاء."},
+      {en:"Apply across the animal's life: housing, transport, procedures, euthanasia.",ar:"يُطبَّق طوال حياة الحيوان: الإيواء والنقل والإجراءات والقتل الرحيم."}
     ]}
   ]},
 
-{ id:"evidence", emoji:"🔬", title:{en:"Evidence Collection",ar:"جمع الأدلة"},
-  intro:{en:"A forensic necropsy is essential in prosecuting animal-abuse cases. Like a human autopsy, the integrity of each item of evidence must be protected so it withstands courtroom scrutiny. The veterinary forensic pathologist's duty is to the court, acting as an advocate for the truth.",
-         ar:"التشريح الشرعي أساسي في ملاحقة قضايا إساءة معاملة الحيوان قضائيًا. وكالتشريح البشري، يجب حماية سلامة كل دليل ليصمد أمام تدقيق المحكمة. ومسؤولية أخصائي الباثولوجيا الشرعي البيطري تجاه المحكمة، إذ يعمل مدافعًا عن الحقيقة."},
+{ id:"practice", emoji:"🤝", title:{en:"Ethics in Research Practice",ar:"الأخلاق في ممارسة البحث"},
+  intro:{en:"Researchers must balance competing interests and manage the special challenges of consent and humane endpoints.",
+         ar:"على الباحثين الموازنة بين مصالح متنافسة وإدارة تحدّيات خاصة تتعلّق بالموافقة ونقاط النهاية الرحيمة."},
   cards:[
-    {t:{en:"Specimens & Histopathology Rules",ar:"العينات وقواعد الفحص النسيجي"},p:[
-      {en:"The vet collects, packages, labels, and preserves biological specimens.",ar:"يجمع الطبيب البيطري العينات الحيوية ويعبّئها ويوسّمها ويحفظها."},
-      {en:"Document if collected blood is central, peripheral, or from a cavity.",ar:"يوثّق ما إذا كان الدم المجموع مركزيًا أو طرفيًا أو من تجويف."},
-      {en:"Collect samples for bacteriology, parasitology, molecular biology, virology, clinical pathology, forensic entomology, bone-marrow fat analysis, and/or toxicology if needed.",ar:"يجمع عينات للبكتريولوجيا، الطفيليات، البيولوجيا الجزيئية، الفيروسات، الباثولوجيا السريرية، الحشرات الشرعية، تحليل دهون نقي العظم، و/أو السموم عند الحاجة."},
-      {en:"Histopathology when death has no reasonable explanation after gross exam, tests, and scene evaluation — unless skeletonized/severely decomposed.",ar:"يُجرى الفحص النسيجي عند عدم وجود تفسير معقول للوفاة بعد الفحص العياني والاختبارات وتقييم مسرح الحدث — إلّا إذا كانت البقايا هيكلية/متحلّلة بشدّة."},
-      {en:"Histopathology also when the age of injuries has evidentiary value.",ar:"ويُجرى أيضًا عندما يكون لعمر الإصابات قيمة استدلالية."},
-      {en:"Access to services: histology lab, radiologist, toxicology testing, diagnostic imaging, on-site body & organ scales.",ar:"الوصول للخدمات: مختبر أنسجة، أخصائي أشعة، فحص سموم، تصوير تشخيصي، موازين للجسم والأعضاء بالموقع."}
+    {t:{en:"The Ethical Triad",ar:"الثالوث الأخلاقي"},p:[
+      {en:"1. The Animal: right to be free from unnecessary suffering, welfare prioritized.",ar:"١. الحيوان: حقّه في التحرّر من المعاناة غير الضرورية وإعطاء الأولوية لرفاهيته."},
+      {en:"2. The Client/Owner: gives consent but may have biased hopes for a \"miracle cure.\"",ar:"٢. العميل/المالك: يمنح الموافقة لكنه قد يحمل آمالًا متحيّزة بـ\"علاج معجزة\"."},
+      {en:"3. Society/Science: the broader need for medical breakthroughs (incl. zoonotic).",ar:"٣. المجتمع/العلم: الحاجة الأوسع للإنجازات الطبية (بما في ذلك الأمراض المشتركة)."}
     ]},
-    {t:{en:"Blood",ar:"الدم"},p:[
-      {en:"Use disposable syringes and K3EDTA-coated vials; amount 0.2–2 ml by animal size.",ar:"استخدمي محاقن للاستعمال مرة واحدة وأنابيب مطليّة بـ K3EDTA؛ والكمية ٠٫٢–٢ مل حسب حجم الحيوان."},
-      {en:"Anaesthetize first (with a vet present); only a trained technician/phlebotomist draws blood.",ar:"التخدير أولًا (بحضور طبيب بيطري)؛ ويسحب الدم فقط فنّي مدرّب."},
-      {en:"Transfer immediately to the vial; label name, age, sex, date, and location.",ar:"انقليه فورًا إلى الأنبوب؛ ووسّمي الاسم والعمر والجنس والتاريخ والموقع."}
+    {t:{en:"The Consent Dilemma",ar:"معضلة الموافقة"},p:[
+      {en:"Animals cannot consent, so the vet acts as a fiduciary — a legal and moral guardian.",ar:"لا يستطيع الحيوان منح الموافقة، لذا يعمل الطبيب البيطري كوصيّ ائتماني — حارس قانوني وأخلاقي."},
+      {en:"Owners must not be coerced by \"free treatment\" if they can't afford standard care.",ar:"يجب ألّا يُكرَه الملّاك بإغراء \"العلاج المجاني\" إذا عجزوا عن تحمّل الرعاية المعتادة."}
     ]},
-    {t:{en:"Blood Stains",ar:"بقع الدم"},p:[
-      {en:"From soil, plant parts, a knife or an axe; 5–10 grams.",ar:"من التربة أو أجزاء النبات أو سكين أو فأس؛ ٥–١٠ غرامات."},
-      {en:"Scrape dried stains gently (not vigorously) into a clean dry tube.",ar:"اكشطي البقع الجافة برفق (لا بعنف) داخل أنبوب نظيف وجاف."},
-      {en:"Store/transport in a dry box containing an ice-pack.",ar:"خزّني/انقلي في صندوق جاف يحتوي على كمّادة ثلج."}
+    {t:{en:"Humane Endpoints",ar:"نقاط النهاية الرحيمة"},p:[
+      {en:"A humane endpoint = when an animal's pain/distress is no longer justified by the goal, so it is euthanized or removed.",ar:"نقطة النهاية الرحيمة = حين لا يعود ألم الحيوان/كربه مبرّرًا بالهدف، فيُقتل رحيمًا أو يُخرَج من الدراسة."},
+      {en:"\"Death as an endpoint\" is now largely unacceptable; use physiological markers (weight loss, behavior) to intervene early.",ar:"\"الموت كنقطة نهاية\" بات غير مقبول إلى حدّ كبير؛ تُستخدم مؤشّرات فسيولوجية (فقدان الوزن، السلوك) للتدخّل مبكرًا."}
     ]},
-    {t:{en:"Faeces / Dung",ar:"البراز / الروث"},p:[
-      {en:"Collect fresh (< 24 hours) without contamination; about 50 grams.",ar:"اجمعي عيّنة طازجة (أقل من ٢٤ ساعة) دون تلوّث؛ نحو ٥٠ غرامًا."},
-      {en:"Use a sterilized, dry spoon; place in a zip-lock with silica-gel beads to absorb moisture.",ar:"استخدمي ملعقة معقّمة جافة؛ وضعيها في كيس بسحّاب مع حبيبات سيليكا لامتصاص الرطوبة."},
-      {en:"Transport in an ice box or store at 4°C short-term.",ar:"انقليها في صندوق ثلج أو احفظيها عند ٤°م لفترة قصيرة."}
+    {t:{en:"Clinical vs. Laboratory Research",ar:"البحث السريري مقابل المخبري"},p:[
+      {en:"Purpose: lab = basic science / drug safety; clinical = improving treatment for patients.",ar:"الغرض: المخبري = علم أساسي/سلامة دواء؛ السريري = تحسين علاج المرضى."},
+      {en:"Consent: lab = internal institutional review; clinical = informed consent from the owner.",ar:"الموافقة: المخبري = مراجعة مؤسسية داخلية؛ السريري = موافقة مستنيرة من المالك."},
+      {en:"End goal: lab = knowledge/regulatory approval; clinical = patient recovery/health.",ar:"الهدف النهائي: المخبري = معرفة/موافقة تنظيمية؛ السريري = شفاء المريض/صحته."}
+    ]}
+  ]},
+
+{ id:"laws", emoji:"📜", title:{en:"Laws, CPCSEA & IAEC",ar:"القوانين ولجنتا CPCSEA و IAEC"},
+  intro:{en:"Animal experimentation is governed by rules and committees that register facilities, approve protocols, and protect animals before, during, and after experiments.",
+         ar:"تخضع التجارب على الحيوانات لقواعد ولجان تسجّل المرافق وتُقرّ البروتوكولات وتحمي الحيوانات قبل التجارب وأثناءها وبعدها."},
+  cards:[
+    {t:{en:"Experiments Rules (1968) — Stocking",ar:"قواعد التجارب (١٩٦٨) — الإيواء"},p:[
+      {en:"Under PCA Act 1960, a committee controls and supervises experiments on animals.",ar:"بموجب قانون PCA لعام ١٩٦٠، تتحكّم لجنة في التجارب على الحيوانات وتشرف عليها."},
+      {en:"Animal houses located in a quiet atmosphere; cages comfortable, no overcrowding.",ar:"تقع بيوت الحيوانات في جوّ هادئ؛ والأقفاص مريحة دون اكتظاظ."},
+      {en:"Attendants must be trained and experienced.",ar:"يجب أن يكون القائمون على الرعاية مدرَّبين وذوي خبرة."}
     ]},
-    {t:{en:"Hair",ar:"الشعر"},p:[
-      {en:"Pluck with forceps (do NOT cut) so the root stays intact.",ar:"انتزعيه بالملقط (لا تقصّيه) ليبقى الجذر سليمًا."},
-      {en:"Collect 15–20 strands.",ar:"اجمعي ١٥–٢٠ شعرة."},
-      {en:"Place in a dry zip-lock pouch or Petri dish and label accurately.",ar:"ضعيه في كيس جاف بسحّاب أو طبق بتري ووسّميه بدقة."}
+    {t:{en:"Conduct of Experiments",ar:"إجراء التجارب"},p:[
+      {en:"Performed with due care and humanity, by qualified persons in equipped labs.",ar:"تُجرى بعناية وإنسانية، بواسطة أشخاص مؤهّلين في مختبرات مجهّزة."},
+      {en:"Use the minimum number of animals; severe procedures require sufficient anaesthesia throughout.",ar:"استخدام أقل عدد من الحيوانات؛ والإجراءات الشديدة تتطلّب تخديرًا كافيًا طوال الوقت."},
+      {en:"Not for mere manual skill, lecture illustration, or public demonstration (except to advance knowledge).",ar:"ليست لمجرد المهارة اليدوية أو توضيح محاضرة أو عرض عام (إلا لتقدّم المعرفة)."},
+      {en:"Curare/paralysants only with anaesthesia deep enough to cause loss of consciousness.",ar:"الكورارِ/المواد المشلّة تُستخدم فقط مع تخدير عميق يكفي لفقدان الوعي."},
+      {en:"No repeating experiments with conclusively known results without justification; dogs shall not be debarked; records must be kept.",ar:"لا تُكرّر التجارب المعروفة نتائجها يقينًا دون تبرير؛ ولا تُنزع أصوات الكلاب؛ ويجب حفظ السجلّات."}
     ]},
-    {t:{en:"Meat / Cooked Meat",ar:"اللحم / اللحم المطبوخ"},p:[
-      {en:"Cut a 5–10 g slice with a sterilized blade.",ar:"اقطعي شريحة ٥–١٠ غرامات بشفرة معقّمة."},
-      {en:"Preserve in common salt or alcohol — NEVER put the sample in formalin.",ar:"احفظيها في الملح العادي أو الكحول — لا تضعي العيّنة أبدًا في الفورمالين."},
-      {en:"Store in an ice box short-term, or in a 4°C refrigerator longer.",ar:"خزّنيها في صندوق ثلج لفترة قصيرة، أو في ثلّاجة ٤°م لفترة أطول."}
+    {t:{en:"CPCSEA",ar:"لجنة CPCSEA"},p:[
+      {en:"A statutory committee under PCA Act 1960 (Ch.4, s.15(1)).",ar:"لجنة قانونية بموجب قانون PCA ١٩٦٠ (الفصل ٤، المادة ١٥(١))."},
+      {en:"Registers establishments and approves animal-house facilities after inspection.",ar:"تسجّل المنشآت وتعتمد مرافق بيوت الحيوانات بعد التفتيش."},
+      {en:"Appoints IAEC nominees, permits experiments, recommends animal imports, acts on violations.",ar:"تعيّن مرشّحي IAEC، وتسمح بالتجارب، وتوصي باستيراد الحيوانات، وتتّخذ إجراءات عند المخالفات."}
     ]},
-    {t:{en:"Skin",ar:"الجلد"},p:[
-      {en:"Clean scissors/blade with alcohol for sterilization.",ar:"نظّفي المقص/الشفرة بالكحول للتعقيم."},
-      {en:"Cut about a 5 × 5 cm piece of skin (or hide).",ar:"اقطعي قطعة جلد (أو إهاب) نحو ٥×٥ سم."},
-      {en:"Place in a clean dry zip-lock or Petri dish; keep at 4°C or in an ice box.",ar:"ضعيها في كيس جاف بسحّاب أو طبق بتري؛ واحفظيها عند ٤°م أو في صندوق ثلج."}
+    {t:{en:"IAEC — Goals & Composition",ar:"IAEC — الأهداف والتكوين"},p:[
+      {en:"A local body approved by CPCSEA (empowered for small animals, 2006 amendment).",ar:"هيئة محلية معتمدة من CPCSEA (مخوّلة للحيوانات الصغيرة، تعديل ٢٠٠٦)."},
+      {en:"Reviews/approves protocols; prevents unnecessary suffering; ensures care and humane disposal.",ar:"تراجع وتُقرّ البروتوكولات؛ وتمنع المعاناة غير الضرورية؛ وتضمن الرعاية والتخلّص الرحيم."},
+      {en:"Avoid large animals when small lab animals (guinea pigs, rabbits, mice, rats) give the same results.",ar:"تجنّب الحيوانات الكبيرة عندما تعطي الصغيرة (خنازير غينيا، أرانب، فئران، جرذان) النتائج نفسها."},
+      {en:"Composition: minimum 6 members; duration 5 years; includes a CPCSEA nominee and a non-scientific socially aware member.",ar:"التكوين: ٦ أعضاء كحدّ أدنى؛ والمدة ٥ سنوات؛ ويشمل مرشّح CPCSEA وعضوًا غير علمي واعيًا اجتماعيًا."}
+    ]},
+    {t:{en:"Animal-House Welfare & 2026 Frontier",ar:"رفاهية بيوت الحيوانات وحدود ٢٠٢٦"},p:[
+      {en:"Provide proper housing, feed, clean water, exercise, health checks, trained handling.",ar:"توفير إيواء مناسب وعلف وماء نظيف وتمرين وفحوص صحية ومناولة مدرَّبة."},
+      {en:"Companionship of compatible same-species members; solitary confinement is not recommended.",ar:"رفقة أفراد متوافقين من النوع نفسه؛ ولا يُنصح بالحبس الانفرادي."},
+      {en:"Emerging frontier (2026): CRISPR/genetic editing shifts the question from \"Can we?\" to \"Should we alter a species' nature?\"",ar:"حدود ناشئة (٢٠٢٦): يحوّل تعديل الجينات/كريسبر السؤال من \"هل نستطيع؟\" إلى \"هل ينبغي أن نغيّر طبيعة النوع؟\""}
+    ]}
+  ]},
+
+{ id:"vetethics", emoji:"🩺", title:{en:"Veterinary Medical Ethics",ar:"أخلاقيات الطب البيطري"},
+  intro:{en:"Veterinarians swear to use their knowledge for society's benefit: to promote animal health and welfare, prevent and relieve suffering, and protect public and environmental health. Their duties span five groups.",
+         ar:"يقسم الأطباء البيطريون على استخدام معرفتهم لمنفعة المجتمع: تعزيز صحة الحيوان ورفاهيته، ومنع المعاناة وتخفيفها، وحماية صحة الجمهور والبيئة. وتمتدّ واجباتهم إلى خمس فئات."},
+  cards:[
+    {t:{en:"Responsibilities to Animals",ar:"المسؤوليات تجاه الحيوانات"},p:[
+      {en:"Consider the patient first: relieve disease, suffering, disability; minimize pain and fear.",ar:"إعطاء الأولوية للمريض: تخفيف المرض والمعاناة والعجز؛ وتقليل الألم والخوف."},
+      {en:"Provide appropriate, adequate care using current scientific knowledge.",ar:"تقديم رعاية مناسبة وكافية باستخدام المعرفة العلمية الحديثة."},
+      {en:"Stay within your competence and refer cases responsibly.",ar:"البقاء ضمن حدود الكفاءة وإحالة الحالات بمسؤولية."}
+    ]},
+    {t:{en:"Responsibilities to Clients",ar:"المسؤوليات تجاه العملاء"},p:[
+      {en:"Be open, honest, fair, courteous, and compassionate; give impartial advice.",ar:"الصراحة والأمانة والإنصاف واللطف والرحمة؛ وتقديم نصيحة محايدة."},
+      {en:"Obtain informed owner consent before treatments or procedures.",ar:"الحصول على موافقة المالك المستنيرة قبل العلاجات أو الإجراءات."},
+      {en:"Keep clear, accurate records; protect privacy; disclose any harm promptly.",ar:"حفظ سجلّات واضحة ودقيقة؛ وحماية الخصوصية؛ والإفصاح فورًا عن أي ضرر."}
+    ]},
+    {t:{en:"To Public, Team & Self",ar:"تجاه الجمهور والفريق والنفس"},p:[
+      {en:"Public: protect public and animal health and the environment; obey the law; no misleading ads.",ar:"الجمهور: حماية الصحة العامة وصحة الحيوان والبيئة؛ واحترام القانون؛ ولا إعلانات مضلّلة."},
+      {en:"Team: coordinate care, delegate only to the competent, treat colleagues with dignity.",ar:"الفريق: تنسيق الرعاية، وتفويض المؤهّلين فقط، ومعاملة الزملاء بكرامة."},
+      {en:"Self: seek help for personal problems; manage stress and protect well-being.",ar:"النفس: طلب المساعدة للمشكلات الشخصية؛ وإدارة الضغوط وحماية الصحة النفسية."}
+    ]},
+    {t:{en:"Public Health Duty",ar:"واجب الصحة العامة"},p:[
+      {en:"Protect the public from biological/chemical hazards in animal products.",ar:"حماية الجمهور من المخاطر البيولوجية/الكيميائية في المنتجات الحيوانية."},
+      {en:"Ensure animals slaughtered for food are treated humanely.",ar:"ضمان معاملة الحيوانات المذبوحة للغذاء معاملة إنسانية."},
+      {en:"In emergencies, provide essential services to save life or relieve suffering.",ar:"في الطوارئ، تقديم الخدمات الأساسية لإنقاذ الحياة أو تخفيف المعاناة."}
+    ]}
+  ]},
+
+{ id:"research", emoji:"🔬", title:{en:"Research Ethics",ar:"أخلاقيات البحث"},
+  intro:{en:"Ethics is a system of moral principles distinguishing acceptable from unacceptable conduct. Research ethics protects participants' rights and ensures sound, lawful research.",
+         ar:"الأخلاق منظومة من المبادئ الأخلاقية تميّز السلوك المقبول من غير المقبول. وتحمي أخلاقيات البحث حقوق المشاركين وتضمن بحثًا سليمًا وقانونيًا."},
+  cards:[
+    {t:{en:"Definitions & History",ar:"التعريفات والتاريخ"},p:[
+      {en:"\"Ethics\" derives from the Greek ethos = custom, habit, disposition.",ar:"\"الأخلاق (Ethics)\" مشتقّة من اليونانية ethos = العُرف والعادة والطبع."},
+      {en:"Nuremberg Code (1948): voluntary consent is essential before any human experiment.",ar:"مدوّنة نورمبرغ (١٩٤٨): الموافقة الطوعية ضرورية قبل أي تجربة على البشر."},
+      {en:"Declaration of Helsinki (1964, World Medical Association): basis of Good Clinical Practice.",ar:"إعلان هلسنكي (١٩٦٤، جمعية الطب العالمية): أساس الممارسة السريرية الجيدة."}
+    ]},
+    {t:{en:"Declaration of Helsinki",ar:"إعلان هلسنكي"},p:[
+      {en:"Human research should build on lab and animal experimentation first.",ar:"يجب أن يُبنى البحث على البشر على التجارب المخبرية والحيوانية أولًا."},
+      {en:"Protocols reviewed by an independent committee before starting.",ar:"تُراجع البروتوكولات بواسطة لجنة مستقلة قبل البدء."},
+      {en:"Informed consent required; conducted by qualified individuals; risks must not exceed benefits.",ar:"الموافقة المستنيرة مطلوبة؛ ويجريه مؤهّلون؛ ويجب ألّا تتجاوز المخاطر المنافع."}
+    ]},
+    {t:{en:"The 5 Principles of Research Ethics",ar:"مبادئ أخلاقيات البحث الخمسة"},p:[
+      {en:"1. Minimize the risk of harm (physical, psychological, social, financial, privacy).",ar:"١. تقليل خطر الأذى (الجسدي والنفسي والاجتماعي والمالي والخصوصية)."},
+      {en:"2. Obtain informed consent (purpose, methods, outcomes, risks).",ar:"٢. الحصول على موافقة مستنيرة (الغرض والطرق والنتائج والمخاطر)."},
+      {en:"3. Protect anonymity and confidentiality.",ar:"٣. حماية إخفاء الهوية والسرّية."},
+      {en:"4. Avoid deceptive practices (covert research justified only in special cases).",ar:"٤. تجنّب الممارسات الخادعة (البحث السرّي يُبرَّر فقط في حالات خاصة)."},
+      {en:"5. Provide the right to withdraw at any stage, without pressure.",ar:"٥. منح حقّ الانسحاب في أي مرحلة دون ضغط."}
+    ]},
+    {t:{en:"Ethical Approval & Code Basis",ar:"الموافقة الأخلاقية وأساس المدوّنة"},p:[
+      {en:"Approval protects participants' rights and welfare and the researcher's lawful standing.",ar:"تحمي الموافقة حقوق المشاركين ورفاهيتهم والمكانة القانونية للباحث."},
+      {en:"It reduces negligence claims and is increasingly required by funders and journals.",ar:"وتقلّل دعاوى الإهمال، وتطلبها جهات التمويل والمجلات بشكل متزايد."},
+      {en:"A code of ethics is based on human rights & norms, social justice, international code, and anti-discrimination.",ar:"تستند مدوّنة الأخلاق إلى حقوق الإنسان والمعايير، والعدالة الاجتماعية، والمدوّنة الدولية، ومناهضة التمييز."}
     ]}
   ]}
 ];
 
 /* ===================== EXAM: 50 questions (mcq + tf) ===================== */
 const QUIZ = [
- // --- Plant Poisoning ---
- {type:"mcq",q:{en:"Cyanogenic plants include:",ar:"النباتات السيانوجينية تشمل:"},o:[{en:"Sorghum and wild cherry",ar:"الذرة الرفيعة والكرز البري"},{en:"Oleander and foxglove",ar:"الدفلى وقمع الثعلب"},{en:"Halogeton and rhubarb",ar:"الهالوجيتون والراوند"}],a:0},
- {type:"mcq",q:{en:"The mechanism of cyanide poisoning is:",ar:"آلية التسمم بالسيانيد هي:"},o:[{en:"Blocks cellular respiration → rapid death",ar:"يمنع التنفّس الخلوي ← موت سريع"},{en:"Calcium binding → kidney failure",ar:"ربط الكالسيوم ← فشل كلوي"},{en:"Methemoglobinemia",ar:"ميتهيموغلوبينية الدم"}],a:0},
- {type:"tf",q:{en:"Cyanide poisoning produces chocolate-colored blood.",ar:"يُنتج التسمم بالسيانيد دمًا بلون الشوكولاتة."},a:false},
- {type:"tf",q:{en:"A bitter-almond smell may sometimes accompany cyanide poisoning.",ar:"قد ترافق رائحة اللوز المرّ أحيانًا التسمم بالسيانيد."},a:true},
- {type:"mcq",q:{en:"Nitrate/nitrite plants include:",ar:"نباتات النترات/النتريت تشمل:"},o:[{en:"Hemlock and lupine",ar:"الشوكران والترمس"},{en:"Amaranthus and oats",ar:"القطيفة والشوفان"},{en:"Sorghum and wild cherry",ar:"الذرة الرفيعة والكرز البري"}],a:1},
- {type:"mcq",q:{en:"Nitrate poisoning works by:",ar:"يعمل التسمم بالنترات عبر:"},o:[{en:"Cardiac arrhythmia",ar:"اضطراب نظم القلب"},{en:"Methemoglobinemia reducing oxygen transport",ar:"ميتهيموغلوبينية تقلّل نقل الأكسجين"},{en:"CNS receptor effects",ar:"التأثير على مستقبلات الجهاز العصبي"}],a:1},
- {type:"tf",q:{en:"Chocolate-colored blood is a sign of nitrate/nitrite poisoning.",ar:"الدم بلون الشوكولاتة علامة على التسمم بالنترات/النتريت."},a:true},
- {type:"mcq",q:{en:"Oxalate plants (halogeton, rhubarb) mainly cause:",ar:"نباتات الأكسالات (الهالوجيتون، الراوند) تسبّب أساسًا:"},o:[{en:"Kidney failure",ar:"فشل كلوي"},{en:"Skin lesions",ar:"آفات جلدية"},{en:"Heart irregularities",ar:"عدم انتظام القلب"}],a:0},
- {type:"tf",q:{en:"Oxalate poisoning causes crystal deposition and kidney damage.",ar:"يسبّب التسمم بالأكسالات ترسّب البلورات وتلف الكلية."},a:true},
- {type:"mcq",q:{en:"Hemlock and lupine are examples of which group?",ar:"الشوكران والترمس مثالان على أي مجموعة؟"},o:[{en:"Cardiac glycosides",ar:"الغليكوسيدات القلبية"},{en:"Alkaloid plants",ar:"النباتات القلويدية"},{en:"Oxalate plants",ar:"نباتات الأكسالات"}],a:1},
- {type:"mcq",q:{en:"Alkaloids primarily affect:",ar:"تؤثّر القلويدات أساسًا على:"},o:[{en:"The kidneys",ar:"الكلى"},{en:"CNS receptors",ar:"مستقبلات الجهاز العصبي المركزي"},{en:"The liver",ar:"الكبد"}],a:1},
- {type:"mcq",q:{en:"Oleander and foxglove are:",ar:"الدفلى وقمع الثعلب هما:"},o:[{en:"Cardiac glycosides",ar:"غليكوسيدات قلبية"},{en:"Cyanogenic plants",ar:"نباتات سيانوجينية"},{en:"Nitrate plants",ar:"نباتات نترات"}],a:0},
- {type:"tf",q:{en:"The main lesion of cardiac glycoside poisoning is cardiac congestion.",ar:"الآفة الرئيسية للتسمم بالغليكوسيدات القلبية هي الاحتقان القلبي."},a:true},
- {type:"mcq",q:{en:"St. John's wort is associated with:",ar:"ترتبط نبتة سانت جون بـ:"},o:[{en:"Photosensitization (skin lesions)",ar:"التحسّس الضوئي (آفات جلدية)"},{en:"Kidney failure",ar:"الفشل الكلوي"},{en:"Methemoglobinemia",ar:"ميتهيموغلوبينية الدم"}],a:0},
- {type:"mcq",q:{en:"Differential diagnosis in plant poisoning must rule out:",ar:"يجب أن يستبعد التشخيص التفريقي في التسمم النباتي:"},o:[{en:"Infectious and metabolic diseases",ar:"الأمراض المعدية والأيضية"},{en:"Only fractures",ar:"الكسور فقط"},{en:"Only burns",ar:"الحروق فقط"}],a:0},
- // --- Toxicology ---
- {type:"mcq",q:{en:"The most common route of exposure to poisons is:",ar:"أكثر طرق التعرّض للسموم شيوعًا هي:"},o:[{en:"Injection",ar:"الحقن"},{en:"Oral ingestion",ar:"البلع عن طريق الفم"},{en:"Dermal absorption",ar:"الامتصاص الجلدي"}],a:1},
- {type:"mcq",q:{en:"Organophosphate examples include:",ar:"أمثلة المركبات الفوسفورية العضوية تشمل:"},o:[{en:"Warfarin, brodifacoum",ar:"وارفارين، بروديفاكوم"},{en:"Parathion, malathion, diazinon",ar:"باراثيون، ملاثيون، ديازينون"},{en:"Aflatoxin, ochratoxin",ar:"أفلاتوكسين، أوكراتوكسين"}],a:1},
- {type:"mcq",q:{en:"Organophosphates poison animals by inhibiting:",ar:"تسمّم المركبات الفوسفورية الحيوان بتثبيط:"},o:[{en:"Acetylcholinesterase",ar:"الأستيل كولين استراز"},{en:"Cytochrome oxidase",ar:"سيتوكروم أوكسيداز"},{en:"Hemoglobin",ar:"الهيموغلوبين"}],a:0},
- {type:"tf",q:{en:"In organophosphate poisoning, death often results from respiratory failure.",ar:"في التسمم بالمركبات الفوسفورية، يحدث الموت غالبًا بفشل تنفّسي."},a:true},
- {type:"mcq",q:{en:"Which are rodenticides?",ar:"أيٌّ من التالي مبيدات قوارض؟"},o:[{en:"Lead, arsenic, mercury",ar:"الرصاص، الزرنيخ، الزئبق"},{en:"Warfarin, brodifacoum, zinc phosphide",ar:"وارفارين، بروديفاكوم، فوسفيد الزنك"},{en:"Hemlock, lupine",ar:"الشوكران، الترمس"}],a:1},
- {type:"mcq",q:{en:"A key effect of rodenticide poisoning is:",ar:"أحد التأثيرات الرئيسية للتسمم بمبيدات القوارض:"},o:[{en:"Internal bleeding / hemorrhage",ar:"نزيف داخلي"},{en:"Bright red blood",ar:"دم أحمر فاتح"},{en:"Skin necrosis",ar:"نخر جلدي"}],a:0},
- {type:"mcq",q:{en:"Cyanide kills cells by inhibiting:",ar:"يقتل السيانيد الخلايا بتثبيط:"},o:[{en:"Cytochrome oxidase",ar:"سيتوكروم أوكسيداز"},{en:"Acetylcholinesterase",ar:"الأستيل كولين استراز"},{en:"Calcium channels",ar:"قنوات الكالسيوم"}],a:0},
- {type:"mcq",q:{en:"Important toxic heavy metals include:",ar:"المعادن الثقيلة السامة المهمّة تشمل:"},o:[{en:"Lead, arsenic, mercury, cadmium",ar:"الرصاص، الزرنيخ، الزئبق، الكادميوم"},{en:"Warfarin and diazinon",ar:"وارفارين وديازينون"},{en:"Aflatoxin and zearalenone",ar:"أفلاتوكسين وزيرالينون"}],a:0},
- {type:"tf",q:{en:"Heavy metals accumulate in tissues and organs.",ar:"تتراكم المعادن الثقيلة في الأنسجة والأعضاء."},a:true},
- {type:"mcq",q:{en:"Mycotoxins are produced by:",ar:"تُنتَج السموم الفطرية بواسطة:"},o:[{en:"Fungi",ar:"الفطريات"},{en:"Bacteria",ar:"البكتيريا"},{en:"Viruses",ar:"الفيروسات"}],a:0},
- {type:"mcq",q:{en:"Examples of mycotoxins are:",ar:"أمثلة السموم الفطرية:"},o:[{en:"Aflatoxin, ochratoxin, zearalenone",ar:"أفلاتوكسين، أوكراتوكسين، زيرالينون"},{en:"Parathion, malathion",ar:"باراثيون، ملاثيون"},{en:"Lead, cadmium",ar:"الرصاص، الكادميوم"}],a:0},
- {type:"tf",q:{en:"Mycotoxins can cause immunosuppression and liver damage.",ar:"يمكن أن تسبّب السموم الفطرية كبت المناعة وتلف الكبد."},a:true},
- {type:"mcq",q:{en:"Laboratory detection methods include:",ar:"طرق الكشف المخبرية تشمل:"},o:[{en:"GC, HPLC, Mass Spectrometry, Atomic Absorption, immunoassays",ar:"GC، HPLC، مطيافية الكتلة، الامتصاص الذرّي، المقايسات المناعية"},{en:"X-ray only",ar:"الأشعة السينية فقط"},{en:"Ultrasound only",ar:"الموجات فوق الصوتية فقط"}],a:0},
- {type:"mcq",q:{en:"Common postmortem toxicology findings include:",ar:"تشمل نتائج التشريح السمّية الشائعة:"},o:[{en:"Congestion, hemorrhage, edema, organ degeneration",ar:"احتقان، نزيف، وذمة، تنكّس الأعضاء"},{en:"Callus formation",ar:"تكوّن الكُلَّس"},{en:"Bright red blood only",ar:"دم أحمر فاتح فقط"}],a:0},
- {type:"tf",q:{en:"Prevention of poisoning includes safe chemical storage and feed monitoring.",ar:"تشمل الوقاية من التسمم التخزين الآمن للكيماويات ومراقبة العلف."},a:true},
- // --- Fractures ---
- {type:"mcq",q:{en:"A spiral fracture is caused by which force?",ar:"الكسر الحلزوني تسبّبه أي قوة؟"},o:[{en:"Twisting (torsional) force",ar:"قوة الالتواء"},{en:"Direct blow",ar:"ضربة مباشرة"},{en:"Compression only",ar:"الضغط فقط"}],a:0},
- {type:"mcq",q:{en:"A transverse fracture line is:",ar:"خط الكسر العرضي يكون:"},o:[{en:"Perpendicular to the long axis of the bone",ar:"عموديًا على المحور الطولي للعظم"},{en:"Diagonal",ar:"قطريًا"},{en:"Spiral-shaped",ar:"حلزونيًا"}],a:0},
- {type:"mcq",q:{en:"A comminuted fracture means the bone is:",ar:"الكسر المفتّت يعني أن العظم:"},o:[{en:"Broken into multiple fragments",ar:"مكسور إلى شظايا متعددة"},{en:"Bent but not broken",ar:"منحنٍ دون كسر"},{en:"Healed",ar:"ملتئم"}],a:0},
- {type:"mcq",q:{en:"An oblique fracture is caused by:",ar:"الكسر المائل سببه:"},o:[{en:"Compression and bending forces",ar:"قوّتا الضغط والانحناء"},{en:"Pure twisting",ar:"التواء خالص"},{en:"No force",ar:"دون قوة"}],a:0},
- {type:"tf",q:{en:"Antemortem fractures show healing, remodeling, and callus formation.",ar:"تُظهر كسور ما قبل الموت الالتئام وإعادة التشكّل وتكوّن الكُلَّس."},a:true},
- {type:"mcq",q:{en:"A feature of a PERIMORTEM fracture is:",ar:"من صفات كسر حول وقت الموت:"},o:[{en:"Sharp margins, no healing, bone still flexible",ar:"حواف حادة، دون التئام، والعظم ما زال مرنًا"},{en:"Callus formation",ar:"تكوّن الكُلَّس"},{en:"Dry brittle bone",ar:"عظم جاف هشّ"}],a:0},
- {type:"tf",q:{en:"Postmortem fractures show dry, brittle bone with jagged, lighter-colored edges.",ar:"تُظهر كسور ما بعد الموت عظمًا جافًا هشًّا بحواف مسنّنة أفتح لونًا."},a:true},
- // --- Burns ---
- {type:"mcq",q:{en:"A first-degree burn affects only the:",ar:"حرق الدرجة الأولى يصيب فقط:"},o:[{en:"Epidermis",ar:"البشرة"},{en:"Subcutaneous tissue",ar:"النسيج تحت الجلد"},{en:"Muscle",ar:"العضلة"}],a:0},
- {type:"mcq",q:{en:"A second-degree burn affects:",ar:"حرق الدرجة الثانية يصيب:"},o:[{en:"The epidermis and part of the dermis",ar:"البشرة وجزءًا من الأدمة"},{en:"Only the epidermis",ar:"البشرة فقط"},{en:"Bone",ar:"العظم"}],a:0},
- {type:"tf",q:{en:"Third-degree burns destroy epidermis and dermis and may reach the subcutaneous tissue.",ar:"تدمّر حروق الدرجة الثالثة البشرة والأدمة وقد تصل النسيج تحت الجلد."},a:true},
- {type:"mcq",q:{en:"Antemortem burns appeared in about what percentage of cases?",ar:"ظهرت الحروق قبل الموت في نحو أي نسبة من الحالات؟"},o:[{en:"About 96%",ar:"نحو ٩٦٪"},{en:"About 50%",ar:"نحو ٥٠٪"},{en:"About 4%",ar:"نحو ٤٪"}],a:0},
- {type:"mcq",q:{en:"Scalding is a thermal burn caused by:",ar:"السمط حرق حراري ناتج عن:"},o:[{en:"Heated fluids such as boiling water or steam",ar:"سوائل ساخنة كالماء المغلي أو البخار"},{en:"Electricity",ar:"الكهرباء"},{en:"Friction",ar:"الاحتكاك"}],a:0},
- {type:"tf",q:{en:"Multi-organ failure is present in over 50% of deaths after burn injury.",ar:"يوجد فشل أعضاء متعدد في أكثر من ٥٠٪ من الوفيات بعد إصابة الحرق."},a:true},
- // --- Evidence Collection ---
- {type:"tf",q:{en:"Meat samples should NEVER be preserved in formalin.",ar:"يجب ألّا تُحفظ عينات اللحم أبدًا في الفورمالين."},a:true},
- {type:"mcq",q:{en:"Hair samples should be:",ar:"عيّنات الشعر يجب أن:"},o:[{en:"Plucked with forceps so the root stays intact",ar:"تُنتزع بالملقط ليبقى الجذر سليمًا"},{en:"Cut with scissors",ar:"تُقصّ بالمقص"},{en:"Stored in formalin",ar:"تُحفظ في الفورمالين"}],a:0},
- {type:"mcq",q:{en:"Blood is collected into vials coated with:",ar:"يُجمع الدم في أنابيب مطليّة بـ:"},o:[{en:"K3EDTA",ar:"K3EDTA"},{en:"Formalin",ar:"الفورمالين"},{en:"Salt",ar:"الملح"}],a:0},
- {type:"mcq",q:{en:"A skin specimen piece should be about:",ar:"قطعة عيّنة الجلد يجب أن تكون نحو:"},o:[{en:"5 × 5 cm",ar:"٥×٥ سم"},{en:"50 × 50 cm",ar:"٥٠×٥٠ سم"},{en:"1 mm",ar:"١ مم"}],a:0},
- {type:"tf",q:{en:"A faeces sample should be stored with silica-gel beads to absorb moisture.",ar:"يجب حفظ عيّنة البراز مع حبيبات سيليكا لامتصاص الرطوبة."},a:true},
- {type:"mcq",q:{en:"The veterinary forensic pathologist's primary duty is to:",ar:"الواجب الأساسي لأخصائي الباثولوجيا الشرعي البيطري هو تجاه:"},o:[{en:"The court",ar:"المحكمة"},{en:"The animal owner",ar:"مالك الحيوان"},{en:"The police only",ar:"الشرطة فقط"}],a:0},
- {type:"tf",q:{en:"Histopathology is performed when death has no reasonable explanation after gross exam and tests.",ar:"يُجرى الفحص النسيجي عند عدم وجود تفسير معقول للوفاة بعد الفحص العياني والاختبارات."},a:true}
+ // History & Use
+ {type:"mcq",q:{en:"Observing predators like wolves and big cats helped early humans develop:",ar:"ساعدت مراقبة المفترسات كالذئاب والقطط الكبيرة الإنسان المبكر على تطوير:"},o:[{en:"Hunting strategies",ar:"استراتيجيات الصيد"},{en:"Written language",ar:"اللغة المكتوبة"},{en:"Vaccines",ar:"اللقاحات"}],a:0},
+ {type:"tf",q:{en:"Cave paintings showed animals only as food sources.",ar:"صوّرت رسوم الكهوف الحيوانات كمصادر غذاء فقط."},a:false},
+ {type:"mcq",q:{en:"Which animals are noted for transport and exploration?",ar:"أي حيوانات ذُكرت للنقل والاستكشاف؟"},o:[{en:"Horses, camels, and elephants",ar:"الخيول والجمال والفِيَلة"},{en:"Mice and rats",ar:"الفئران والجرذان"},{en:"Amphibians",ar:"البرمائيات"}],a:0},
+ {type:"mcq",q:{en:"Dogs licking wounds historically inspired:",ar:"ألهم لعق الكلاب للجروح تاريخيًا:"},o:[{en:"Antiseptic research",ar:"أبحاث المطهّرات"},{en:"Vaccine storage",ar:"تخزين اللقاحات"},{en:"Organ transplants",ar:"زراعة الأعضاء"}],a:0},
+ {type:"mcq",q:{en:"Animal models are used to study diseases such as:",ar:"تُستخدم النماذج الحيوانية لدراسة أمراض مثل:"},o:[{en:"Cancer, Alzheimer's, diabetes, infections",ar:"السرطان والزهايمر والسكري والعدوى"},{en:"Only the common cold",ar:"الزكام فقط"},{en:"No diseases",ar:"لا أمراض"}],a:0},
+ {type:"tf",q:{en:"Animals have been essential in the development of life-saving vaccines.",ar:"كانت الحيوانات أساسية في تطوير لقاحات منقذة للحياة."},a:true},
+ {type:"mcq",q:{en:"Amphibians are often used as:",ar:"تُستخدم البرمائيات غالبًا كـ:"},o:[{en:"Indicator species of environmental health",ar:"أنواع دالّة على صحة البيئة"},{en:"Transport animals",ar:"حيوانات نقل"},{en:"Surgical models",ar:"نماذج جراحية"}],a:0},
+ // Welfare & Five Freedoms
+ {type:"mcq",q:{en:"\"Animal welfare\" is widely used to refer to:",ar:"يُستخدم مصطلح \"رفاهية الحيوان\" للإشارة إلى:"},o:[{en:"An animal's quality of life",ar:"جودة حياة الحيوان"},{en:"An animal's market price",ar:"السعر السوقي للحيوان"},{en:"An animal's species name",ar:"اسم نوع الحيوان"}],a:0},
+ {type:"mcq",q:{en:"How many Freedoms make up animal welfare?",ar:"كم عدد الحريات التي تتكوّن منها رفاهية الحيوان؟"},o:[{en:"Five",ar:"خمس"},{en:"Three",ar:"ثلاث"},{en:"Seven",ar:"سبع"}],a:0},
+ {type:"tf",q:{en:"Freedom to express normal behavior is one of the Five Freedoms.",ar:"حرية التعبير عن السلوك الطبيعي هي إحدى الحريات الخمس."},a:true},
+ {type:"mcq",q:{en:"Which is NOT one of the Five Freedoms?",ar:"أيٌّ مما يلي ليس من الحريات الخمس؟"},o:[{en:"Freedom from financial loss",ar:"التحرّر من الخسارة المالية"},{en:"Freedom from hunger and thirst",ar:"التحرّر من الجوع والعطش"},{en:"Freedom from pain, injury and disease",ar:"التحرّر من الألم والإصابة والمرض"}],a:0},
+ {type:"tf",q:{en:"Animals should be relatively free from pain, fear, and distress.",ar:"ينبغي أن يكون الحيوان خاليًا نسبيًا من الألم والخوف والكرب."},a:true},
+ // Welfare vs Rights
+ {type:"mcq",q:{en:"The Animal Welfare view is based on which philosophy?",ar:"تستند رؤية رفاهية الحيوان إلى أي فلسفة؟"},o:[{en:"Utilitarianism",ar:"النفعية"},{en:"Deontology",ar:"الواجبية"},{en:"Nihilism",ar:"العدمية"}],a:0},
+ {type:"mcq",q:{en:"The Animal Rights view is based on:",ar:"تستند رؤية حقوق الحيوان إلى:"},o:[{en:"Deontology",ar:"الواجبية"},{en:"Utilitarianism",ar:"النفعية"},{en:"Empiricism",ar:"التجريبية"}],a:0},
+ {type:"tf",q:{en:"Animal Welfare (utilitarianism) is the dominant view in veterinary science.",ar:"رفاهية الحيوان (النفعية) هي الرؤية السائدة في الطب البيطري."},a:true},
+ {type:"mcq",q:{en:"\"An animal cannot be used as a means to an end\" expresses:",ar:"عبارة \"لا يمكن استخدام الحيوان كوسيلة لغاية\" تعبّر عن:"},o:[{en:"Animal Rights (deontology)",ar:"حقوق الحيوان (الواجبية)"},{en:"Animal Welfare (utilitarianism)",ar:"رفاهية الحيوان (النفعية)"},{en:"The 3Rs",ar:"الـ 3Rs"}],a:0},
+ {type:"tf",q:{en:"Under welfare/utilitarianism, using animals is acceptable only if they are treated humanely and benefits outweigh costs.",ar:"وفق النفعية/الرفاهية، يُقبل استخدام الحيوانات فقط إذا عوملت بإنسانية وفاقت المنافع التكاليف."},a:true},
+ // 3Rs
+ {type:"mcq",q:{en:"The 3Rs stand for:",ar:"تشير الـ 3Rs إلى:"},o:[{en:"Replacement, Reduction, Refinement",ar:"الاستبدال، التقليل، التحسين"},{en:"Research, Records, Rules",ar:"البحث، السجلّات، القواعد"},{en:"Rights, Respect, Recovery",ar:"الحقوق، الاحترام، التعافي"}],a:0},
+ {type:"mcq",q:{en:"The 3Rs concept was introduced in:",ar:"قُدِّم مفهوم الـ 3Rs عام:"},o:[{en:"1959",ar:"١٩٥٩"},{en:"1948",ar:"١٩٤٨"},{en:"2006",ar:"٢٠٠٦"}],a:0},
+ {type:"mcq",q:{en:"The 3Rs framework was developed by:",ar:"طوّر إطار الـ 3Rs:"},o:[{en:"Russell and Burch",ar:"راسل وبِرتش"},{en:"Nuremberg and Helsinki",ar:"نورمبرغ وهلسنكي"},{en:"Russell and Helsinki",ar:"راسل وهلسنكي"}],a:0},
+ {type:"mcq",q:{en:"Using cells, tissues, or organs instead of whole animals is:",ar:"استخدام الخلايا أو الأنسجة أو الأعضاء بدلًا من الحيوان الكامل هو:"},o:[{en:"Replacement",ar:"الاستبدال"},{en:"Reduction",ar:"التقليل"},{en:"Refinement",ar:"التحسين"}],a:0},
+ {type:"mcq",q:{en:"Getting comparable information from fewer animals is:",ar:"الحصول على معلومات مماثلة من حيوانات أقل هو:"},o:[{en:"Reduction",ar:"التقليل"},{en:"Replacement",ar:"الاستبدال"},{en:"Refinement",ar:"التحسين"}],a:0},
+ {type:"mcq",q:{en:"Methods that minimize pain, suffering, and distress are:",ar:"الطرق التي تقلّل الألم والمعاناة والكرب هي:"},o:[{en:"Refinement",ar:"التحسين"},{en:"Reduction",ar:"التقليل"},{en:"Replacement",ar:"الاستبدال"}],a:0},
+ {type:"tf",q:{en:"Reduction is closely tied to good experimental design and proper statistics.",ar:"يرتبط التقليل ارتباطًا وثيقًا بالتصميم التجريبي الجيد والإحصاء السليم."},a:true},
+ {type:"mcq",q:{en:"The 3Rs serve as the \"Golden Rule\" for:",ar:"تُعدّ الـ 3Rs \"القاعدة الذهبية\" لـ:"},o:[{en:"IACUC (Animal Care and Use Committees)",ar:"لجان رعاية واستخدام الحيوان (IACUC)"},{en:"The World Medical Association",ar:"جمعية الطب العالمية"},{en:"Police investigations",ar:"تحقيقات الشرطة"}],a:0},
+ {type:"tf",q:{en:"Absolute replacement means achieving the scientific aim without using animals at all.",ar:"الاستبدال المطلق يعني تحقيق الهدف العلمي دون استخدام أي حيوانات."},a:true},
+ // Practice
+ {type:"mcq",q:{en:"The Ethical Triad balances the interests of:",ar:"يوازن الثالوث الأخلاقي مصالح:"},o:[{en:"The animal, the client/owner, and society/science",ar:"الحيوان، والعميل/المالك، والمجتمع/العلم"},{en:"Only the researcher",ar:"الباحث فقط"},{en:"Only the government",ar:"الحكومة فقط"}],a:0},
+ {type:"tf",q:{en:"Animals can give informed consent to participate in experiments.",ar:"يستطيع الحيوان منح موافقة مستنيرة للمشاركة في التجارب."},a:false},
+ {type:"mcq",q:{en:"Because animals cannot consent, the veterinarian acts as a:",ar:"لأن الحيوان لا يستطيع الموافقة، يعمل الطبيب البيطري كـ:"},o:[{en:"Fiduciary (legal and moral guardian)",ar:"وصيّ ائتماني (حارس قانوني وأخلاقي)"},{en:"Salesperson",ar:"بائع"},{en:"Bystander",ar:"متفرّج"}],a:0},
+ {type:"mcq",q:{en:"A \"humane endpoint\" is the point at which:",ar:"\"نقطة النهاية الرحيمة\" هي النقطة التي:"},o:[{en:"Pain/distress is no longer justified by the scientific goal",ar:"لا يعود الألم/الكرب مبرّرًا بالهدف العلمي"},{en:"The budget runs out",ar:"تنفد فيها الميزانية"},{en:"The paper is published",ar:"يُنشر فيها البحث"}],a:0},
+ {type:"tf",q:{en:"\"Death as an endpoint\" is now considered largely unacceptable in modern veterinary ethics.",ar:"\"الموت كنقطة نهاية\" بات يُعدّ غير مقبول إلى حدّ كبير في الأخلاقيات البيطرية الحديثة."},a:true},
+ {type:"mcq",q:{en:"In clinical (field) research, consent comes from:",ar:"في البحث السريري (الميداني)، تأتي الموافقة من:"},o:[{en:"Informed consent from the owner",ar:"موافقة مستنيرة من المالك"},{en:"Internal institutional review only",ar:"مراجعة مؤسسية داخلية فقط"},{en:"The animal itself",ar:"الحيوان نفسه"}],a:0},
+ // Laws & Committees
+ {type:"mcq",q:{en:"CPCSEA is best described as:",ar:"تُوصف CPCSEA بأنها:"},o:[{en:"A statutory committee controlling/supervising experiments on animals",ar:"لجنة قانونية تتحكّم في التجارب على الحيوانات وتشرف عليها"},{en:"A pharmaceutical company",ar:"شركة أدوية"},{en:"A research journal",ar:"مجلة بحثية"}],a:0},
+ {type:"tf",q:{en:"Dogs held for experimental purposes may be debarked.",ar:"يجوز نزع أصوات الكلاب المحتجزة لأغراض التجارب."},a:false},
+ {type:"mcq",q:{en:"Curare (a paralysant) may be used only:",ar:"يُستخدم الكورارِ (مادة مشلّة) فقط:"},o:[{en:"With anaesthesia deep enough to cause loss of consciousness",ar:"مع تخدير عميق يكفي لفقدان الوعي"},{en:"Without any anaesthesia",ar:"دون أي تخدير"},{en:"In public demonstrations",ar:"في العروض العامة"}],a:0},
+ {type:"tf",q:{en:"An experiment whose result is already conclusively known may be repeated freely without justification.",ar:"يمكن تكرار التجربة المعروفة نتائجها يقينًا بحرّية ودون تبرير."},a:false},
+ {type:"mcq",q:{en:"The IAEC requires a minimum membership and term of:",ar:"تتطلّب IAEC حدًّا أدنى من الأعضاء ومدة قدرها:"},o:[{en:"6 members, 5 years",ar:"٦ أعضاء، ٥ سنوات"},{en:"3 members, 1 year",ar:"٣ أعضاء، سنة واحدة"},{en:"10 members, 10 years",ar:"١٠ أعضاء، ١٠ سنوات"}],a:0},
+ {type:"mcq",q:{en:"A goal of the IAEC is to:",ar:"من أهداف IAEC:"},o:[{en:"Review/approve protocols and prevent unnecessary suffering",ar:"مراجعة/إقرار البروتوكولات ومنع المعاناة غير الضرورية"},{en:"Maximize the number of animals used",ar:"زيادة عدد الحيوانات المستخدمة"},{en:"Sell research data",ar:"بيع بيانات البحث"}],a:0},
+ {type:"tf",q:{en:"Experiments on large animals should be avoided when small lab animals can give the same results.",ar:"ينبغي تجنّب التجارب على الحيوانات الكبيرة عندما تعطي الصغيرة النتائج نفسها."},a:true},
+ {type:"mcq",q:{en:"Regarding companionship, solitary confinement of animals is:",ar:"بخصوص الرفقة، فإن الحبس الانفرادي للحيوانات:"},o:[{en:"Not recommended except in specific cases",ar:"غير مُوصى به إلا في حالات محدّدة"},{en:"Always required",ar:"مطلوب دائمًا"},{en:"Preferred for all species",ar:"مفضّل لكل الأنواع"}],a:0},
+ {type:"tf",q:{en:"As of 2026, CRISPR/genetic-editing ethics shifted the question from \"Can we?\" to \"Should we alter a species' nature?\"",ar:"اعتبارًا من ٢٠٢٦، حوّلت أخلاقيات كريسبر/تعديل الجينات السؤال من \"هل نستطيع؟\" إلى \"هل ينبغي أن نغيّر طبيعة النوع؟\""},a:true},
+ // Veterinary Medical Ethics
+ {type:"mcq",q:{en:"Per the Veterinary Oath, the vet's role is to:",ar:"وفق القَسَم البيطري، دور الطبيب هو:"},o:[{en:"Promote animal health/welfare, relieve suffering, protect public & environment",ar:"تعزيز صحة/رفاهية الحيوان، وتخفيف المعاناة، وحماية الجمهور والبيئة"},{en:"Maximize clinic profit",ar:"تعظيم أرباح العيادة"},{en:"Avoid all emergencies",ar:"تجنّب كل الطوارئ"}],a:0},
+ {type:"tf",q:{en:"It is acceptable for veterinarians to use false or misleading claims when advertising.",ar:"يُقبل أن يستخدم الأطباء البيطريون ادّعاءات كاذبة أو مضلّلة في الإعلان."},a:false},
+ {type:"mcq",q:{en:"Before treatments or procedures, veterinarians must obtain:",ar:"قبل العلاجات أو الإجراءات، يجب أن يحصل الطبيب البيطري على:"},o:[{en:"Informed owner consent",ar:"موافقة المالك المستنيرة"},{en:"A government permit each time",ar:"تصريح حكومي في كل مرة"},{en:"Nothing at all",ar:"لا شيء على الإطلاق"}],a:0},
+ {type:"mcq",q:{en:"In emergencies, veterinarians have an ethical responsibility to:",ar:"في الطوارئ، على الطبيب البيطري مسؤولية أخلاقية بأن:"},o:[{en:"Provide essential services to save life or relieve suffering",ar:"يقدّم الخدمات الأساسية لإنقاذ الحياة أو تخفيف المعاناة"},{en:"Refer every case elsewhere",ar:"يحيل كل حالة إلى مكان آخر"},{en:"Wait for office hours",ar:"ينتظر ساعات الدوام"}],a:0},
+ // Research Ethics
+ {type:"mcq",q:{en:"The word \"ethics\" derives from the Greek \"ethos,\" meaning:",ar:"كلمة \"ethics\" مشتقّة من اليونانية \"ethos\" التي تعني:"},o:[{en:"Custom, habit, or disposition",ar:"العُرف أو العادة أو الطبع"},{en:"Money",ar:"المال"},{en:"Disease",ar:"المرض"}],a:0},
+ {type:"mcq",q:{en:"The Nuremberg Code (1948) established that:",ar:"أرست مدوّنة نورمبرغ (١٩٤٨) أن:"},o:[{en:"Voluntary consent is essential before human experiments",ar:"الموافقة الطوعية ضرورية قبل التجارب على البشر"},{en:"Animals need no anaesthesia",ar:"الحيوانات لا تحتاج تخديرًا"},{en:"Research needs no review",ar:"البحث لا يحتاج مراجعة"}],a:0},
+ {type:"mcq",q:{en:"The Declaration of Helsinki (1964) was established by:",ar:"وُضع إعلان هلسنكي (١٩٦٤) من قِبل:"},o:[{en:"The World Medical Association",ar:"جمعية الطب العالمية"},{en:"CPCSEA",ar:"لجنة CPCSEA"},{en:"Russell and Burch",ar:"راسل وبِرتش"}],a:0},
+ {type:"mcq",q:{en:"Which is one of the five principles of research ethics?",ar:"أيٌّ مما يلي من مبادئ أخلاقيات البحث الخمسة؟"},o:[{en:"Providing the right to withdraw",ar:"منح حقّ الانسحاب"},{en:"Maximizing participant risk",ar:"تعظيم خطر المشارك"},{en:"Hiding the purpose always",ar:"إخفاء الغرض دائمًا"}],a:0},
+ {type:"tf",q:{en:"Research participants should always have the right to withdraw at any stage, without being pressured.",ar:"ينبغي أن يملك المشاركون دائمًا حقّ الانسحاب في أي مرحلة دون ضغط."},a:true}
 ];
 
 /* ===================== HELPERS ===================== */
 function attrJson(s){ return JSON.stringify(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;'); }
-/* wrap each word as clickable span carrying its language */
 function W(text,lng){
   return text.split(/(\s+)/).map(tok=>{
     if(/^\s+$/.test(tok)||tok==='') return tok;
@@ -516,11 +466,10 @@ function W(text,lng){
     return `<span class="w" data-lang="${lng}" onclick="sayWord(this)">${clean}</span>`;
   }).join('');
 }
-/* bilingual stacked: EN on top, AR below */
 function bi(en,ar){ return `<span class="en-line">${W(en,'en')}</span><span class="ar-line">${W(ar,'ar')}</span>`; }
 
 /* ===================== RENDER ===================== */
-let current='plants';
+let current='history';
 function render(){
   const nav=document.getElementById('nav');
   nav.innerHTML = SECTIONS.map(s=>
@@ -546,7 +495,6 @@ function render(){
     html+=`</div></section>`;
   });
 
-  // exam
   html+=`<section class="section ${current==='exam'?'show':''}" id="sec-exam">
     <div class="sec-head"><span class="sec-emoji">📝</span>
       <span class="sec-title">Quick Exam — 50 Questions<span class="ar">امتحان سريع — ٥٠ سؤالًا</span></span></div>
