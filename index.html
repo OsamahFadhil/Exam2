@@ -35,7 +35,6 @@
   .subtitle{color:var(--brown);font-weight:700;font-size:.95rem;margin-top:6px}
   .subtitle .ar{display:block;font-family:'Tajawal';direction:rtl}
 
-  /* animated cat */
   .cat-eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.6s infinite}
   @keyframes blink{0%,90%,100%{transform:scaleY(1)}93%{transform:scaleY(.08)}96%{transform:scaleY(1)}}
   .cat-tail{transform-box:fill-box;transform-origin:left center;animation:wag 2.4s ease-in-out infinite}
@@ -46,8 +45,7 @@
   @keyframes wave{0%,100%{transform:rotate(0)}15%{transform:rotate(-20deg)}30%{transform:rotate(2deg)}45%{transform:rotate(-12deg)}60%{transform:rotate(0)}}
 
   .hearts{position:absolute;inset:0;pointer-events:none;overflow:visible;z-index:0}
-  .hearts i{position:absolute;bottom:0;font-style:normal;opacity:0;font-size:14px;
-    animation:floatUp linear infinite;filter:drop-shadow(0 2px 3px rgba(232,100,60,.25))}
+  .hearts i{position:absolute;bottom:0;font-style:normal;opacity:0;font-size:14px;animation:floatUp linear infinite;filter:drop-shadow(0 2px 3px rgba(232,100,60,.25))}
   @keyframes floatUp{0%{transform:translateY(10px) scale(.5) rotate(-8deg);opacity:0}15%{opacity:.95}100%{transform:translateY(-150px) scale(1.15) rotate(8deg);opacity:0}}
 
   .love-card{position:relative;margin:16px auto 0;max-width:540px;padding:18px 22px;border-radius:22px;
@@ -69,9 +67,7 @@
   @keyframes drift{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(-115vh) rotate(40deg)}}
   @media (prefers-reduced-motion: reduce){*{animation:none !important}}
 
-  .toolbar{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;
-    align-items:center;padding:11px;margin:16px 0;background:rgba(255,250,244,.94);
-    backdrop-filter:blur(8px);border:2px solid var(--pink);border-radius:20px;box-shadow:0 6px 16px var(--shadow)}
+  .toolbar{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;padding:11px;margin:16px 0;background:rgba(255,250,244,.94);backdrop-filter:blur(8px);border:2px solid var(--pink);border-radius:20px;box-shadow:0 6px 16px var(--shadow)}
   .btn{font-family:'Nunito';font-weight:800;border:none;cursor:pointer;border-radius:14px;padding:10px 16px;font-size:.9rem;transition:.15s;display:inline-flex;align-items:center;gap:6px}
   .btn:active{transform:translateY(2px)}
   .btn-sage{background:var(--sage);color:#fff;box-shadow:0 4px 0 var(--sage-deep)}
@@ -168,8 +164,8 @@
       </svg>
     </div>
     <h1>San's Study Cat 🐾<span class="ar">قطّة مراجعة أخلاقيات الطب البيطري</span></h1>
-    <div class="subtitle">Full summary + 50-question exam · Veterinary Ethics, Welfare &amp; Research
-      <span class="ar">ملخّص شامل + امتحان من ٥٠ سؤالًا · أخلاقيات ورفاهية الحيوان والبحث العلمي</span></div>
+    <div class="subtitle">Complete summary (every slide) + 50-question exam · Veterinary Ethics, Welfare &amp; Research
+      <span class="ar">ملخّص كامل (كل الشرائح) + امتحان من ٥٠ سؤالًا · أخلاقيات ورفاهية الحيوان والبحث العلمي</span></div>
     <div class="love-card">
       <div class="hearts" id="cardHearts"></div>
       <h2>For my dearest <span class="nm">San</span> <span class="beat">💛</span></h2>
@@ -192,212 +188,391 @@
 </div>
 
 <script>
-/* ===================== CONTENT (Veterinary Ethics — full coverage of the 3 lectures) ===================== */
+/* ===================== CONTENT — FULL, UNABRIDGED COVERAGE OF ALL 3 LECTURES ===================== */
 const SECTIONS = [
+/* ===== LECTURE 1: Dr. Ammar — Ethics & Welfare of Animals in Education & Research ===== */
 { id:"history", emoji:"🐾", title:{en:"Use of Animals in Education & Research",ar:"استخدام الحيوانات في التعليم والبحث"},
-  intro:{en:"Animals have always supported human discovery, even before domestication, and today they remain central to biomedical, drug-safety, and ecological research.",
-         ar:"دعمت الحيوانات الاكتشاف البشري منذ القدم، حتى قبل التدجين، وما زالت اليوم محورية في البحوث الطبية الحيوية وسلامة الأدوية والبحوث البيئية."},
+  intro:{en:"Animals have always played an important role in support of human discovery, even before their domestication.",
+         ar:"لعبت الحيوانات دائمًا دورًا مهمًّا في دعم الاكتشاف البشري، حتى قبل تدجينها."},
   cards:[
     {t:{en:"Early Role of Animals",ar:"الدور المبكر للحيوانات"},p:[
-      {en:"Hunting techniques: observing predators like wolves and big cats shaped human hunting strategies.",ar:"تقنيات الصيد: مراقبة المفترسات كالذئاب والقطط الكبيرة شكّلت استراتيجيات الصيد البشري."},
-      {en:"Food sources: animals led humans to edible plants, water, and fertile land.",ar:"مصادر الغذاء: قادت الحيوانات الإنسان إلى النباتات الصالحة للأكل والماء والأرض الخصبة."},
-      {en:"Language & art: animal sounds and movements inspired communication.",ar:"اللغة والفن: ألهمت أصوات الحيوانات وحركاتها التواصل."},
-      {en:"Cave paintings showed animals as spiritual symbols, not just food.",ar:"صوّرت رسوم الكهوف الحيوانات كرموز روحية، لا مجرد طعام."}
+      {en:"Animals have always played an important role in support of human discovery, even before their domestication.",ar:"لعبت الحيوانات دائمًا دورًا مهمًّا في دعم الاكتشاف البشري، حتى قبل تدجينها."},
+      {en:"Hunting Techniques: observing predators like wolves and big cats helped humans develop strategies for hunting.",ar:"تقنيات الصيد: ساعدت مراقبة المفترسات كالذئاب والقطط الكبيرة الإنسان على تطوير استراتيجيات للصيد."},
+      {en:"Food Sources: animals led humans to discover edible plants, water sources, and fertile land.",ar:"مصادر الغذاء: قادت الحيوانات الإنسان إلى اكتشاف النباتات الصالحة للأكل ومصادر المياه والأرض الخصبة."},
+      {en:"Early humans used animal sounds and movements as inspiration for communication, leading to the development of language and art.",ar:"استخدم البشر الأوائل أصوات الحيوانات وحركاتها مصدرَ إلهام للتواصل، مما أدّى إلى تطوّر اللغة والفن."},
+      {en:"Cave paintings described animals not just as food but as spiritual symbols, demonstrating their deep influence on human culture and understanding.",ar:"صوّرت رسوم الكهوف الحيوانات لا كطعام فحسب بل كرموز روحية، مما يُظهر تأثيرها العميق على الثقافة والفهم البشري."}
     ]},
-    {t:{en:"Domestication & Advancement",ar:"التدجين والتقدّم"},p:[
-      {en:"Transport & exploration: horses, camels, and elephants connected distant regions.",ar:"النقل والاستكشاف: ربطت الخيول والجمال والفِيَلة المناطق البعيدة."},
-      {en:"Medical insights: dogs licking wounds inspired antiseptic research.",ar:"رؤى طبية: ألهم لعق الكلاب للجروح أبحاث المطهّرات."},
-      {en:"Agriculture: farming animals helped humans settle and grow technologically.",ar:"الزراعة: ساعدت حيوانات المزرعة الإنسان على الاستقرار والنمو التقني."}
+    {t:{en:"Domestication & Scientific Advancements",ar:"التدجين والتقدّم العلمي"},p:[
+      {en:"Transport and exploration: horses, camels, and elephants enabled humans to explore and connect distant regions, spreading knowledge and ideas.",ar:"النقل والاستكشاف: مكّنت الخيول والجمال والفِيَلة الإنسان من استكشاف المناطق البعيدة وربطها، ونشر المعرفة والأفكار."},
+      {en:"Medical insights: ancient societies observed healing practices through animals, such as dogs licking wounds, which inspired antiseptic research.",ar:"رؤى طبية: لاحظت المجتمعات القديمة ممارسات الشفاء عبر الحيوانات، مثل لعق الكلاب للجروح، مما ألهم أبحاث المطهّرات."},
+      {en:"Agriculture: the use of animals in farming helped humans shift from nomadic lifestyles to settled agricultural societies, facilitating scientific and technological growth.",ar:"الزراعة: ساعد استخدام الحيوانات في الزراعة الإنسان على الانتقال من حياة الترحال إلى مجتمعات زراعية مستقرّة، مما سهّل النموّ العلمي والتقني."}
     ]},
-    {t:{en:"Biomedical Research",ar:"البحث الطبي الحيوي"},p:[
-      {en:"Disease research: animal models study cancer, Alzheimer's, diabetes, infections.",ar:"بحوث الأمراض: نماذج حيوانية لدراسة السرطان والزهايمر والسكري والعدوى."},
-      {en:"Vaccine development: animals were essential to life-saving vaccines.",ar:"تطوير اللقاحات: كانت الحيوانات أساسية في لقاحات منقذة للحياة."},
-      {en:"Surgical procedures: refined transplants and cardiac surgery before human use.",ar:"الإجراءات الجراحية: صقلت زراعة الأعضاء وجراحة القلب قبل تطبيقها على البشر."},
-      {en:"Genetic research: GM animals reveal the genetic basis of disease and therapies.",ar:"البحوث الجينية: تكشف الحيوانات المعدّلة وراثيًا الأساس الجيني للأمراض والعلاجات."}
+    {t:{en:"Modern Contributions — Biomedical Research",ar:"المساهمات الحديثة — البحث الطبي الحيوي"},p:[
+      {en:"Disease Research: animal models are used to study diseases such as cancer, Alzheimer's, diabetes, and infectious diseases.",ar:"بحوث الأمراض: تُستخدم النماذج الحيوانية لدراسة أمراض كالسرطان والزهايمر والسكري والأمراض المعدية."},
+      {en:"Vaccine Development: animals have been essential in the creation of life-saving vaccines.",ar:"تطوير اللقاحات: كانت الحيوانات أساسية في إنتاج لقاحات منقذة للحياة."},
+      {en:"Surgical Procedures: testing on animals has helped refine surgical techniques, such as organ transplants and cardiac surgery, before application to humans.",ar:"الإجراءات الجراحية: ساعد الاختبار على الحيوانات في صقل التقنيات الجراحية، كزراعة الأعضاء وجراحة القلب، قبل تطبيقها على البشر."},
+      {en:"Genetic Research: genetically modified animals provide insights into the genetic basis of diseases and potential therapies.",ar:"البحوث الجينية: توفّر الحيوانات المعدّلة وراثيًا رؤى حول الأساس الجيني للأمراض والعلاجات المحتملة."}
     ]},
-    {t:{en:"Drug Safety & Ecology",ar:"سلامة الأدوية والبيئة"},p:[
-      {en:"Animals evaluate safety and efficacy of new drugs before human trials.",ar:"تُقيّم الحيوانات سلامة وفعالية الأدوية الجديدة قبل التجارب البشرية."},
-      {en:"Toxicology ensures medications, cosmetics, and chemicals are safe.",ar:"يضمن علم السموم سلامة الأدوية ومستحضرات التجميل والكيماويات."},
-      {en:"Wildlife studies inform conservation and climate-change research.",ar:"تُفيد دراسات الحياة البرية في الحفظ وأبحاث تغيّر المناخ."},
-      {en:"Indicator species (e.g. amphibians) reveal pollution; keystone species aid ecosystem restoration.",ar:"الأنواع الدالّة (كالبرمائيات) تكشف التلوّث؛ والأنواع الأساسية تساعد في استعادة النظام البيئي."}
+    {t:{en:"Drug Development & Safety Testing",ar:"تطوير الأدوية واختبار السلامة"},p:[
+      {en:"Animals are used to evaluate the safety and efficacy of new drugs before clinical trials on humans.",ar:"تُستخدم الحيوانات لتقييم سلامة وفعالية الأدوية الجديدة قبل التجارب السريرية على البشر."},
+      {en:"Toxicology studies on animals ensure that products like medications, cosmetics, and chemicals are safe for human use.",ar:"تضمن دراسات السموم على الحيوانات أن منتجات كالأدوية ومستحضرات التجميل والكيماويات آمنة للاستخدام البشري."}
+    ]},
+    {t:{en:"Environmental & Ecological Research",ar:"البحوث البيئية والإيكولوجية"},p:[
+      {en:"Wildlife Studies: monitoring animal populations and behaviors informs conservation efforts and climate change studies.",ar:"دراسات الحياة البرية: تُفيد مراقبة أعداد الحيوانات وسلوكياتها جهود الحفظ ودراسات تغيّر المناخ."},
+      {en:"Indicator Species: certain animals, such as amphibians, serve as indicators of environmental health, revealing pollution or habitat degradation.",ar:"الأنواع الدالّة: تعمل بعض الحيوانات، كالبرمائيات، كمؤشّرات على صحة البيئة، فتكشف التلوّث أو تدهور الموائل."},
+      {en:"Ecosystem Restoration: research on keystone species aids in restoring ecological balance.",ar:"استعادة النظام البيئي: تساعد بحوث الأنواع الأساسية في استعادة التوازن البيئي."}
     ]}
   ]},
 
-{ id:"welfare", emoji:"💚", title:{en:"Animal Welfare & the Five Freedoms",ar:"رفاهية الحيوان والحريات الخمس"},
-  intro:{en:"Animal welfare refers to an animal's quality of life: they should be healthy, well fed, suitably housed, relatively free of negative states, and able to perform behaviors they are strongly motivated to do.",
-         ar:"تشير رفاهية الحيوان إلى جودة حياته: أن يكون سليمًا، حسن التغذية، مُؤوى بشكل مناسب، وخاليًا نسبيًا من الحالات السلبية، وقادرًا على ممارسة السلوكيات التي يندفع بقوة لأدائها."},
+{ id:"welfare", emoji:"💚", title:{en:"Welfare of Animals Used in Science",ar:"رفاهية الحيوانات المستخدمة في العلم"},
+  intro:{en:"\"Animal welfare\" is widely used to refer to an animal's quality of life.",
+         ar:"يُستخدم مصطلح \"رفاهية الحيوان\" على نطاق واسع للإشارة إلى جودة حياة الحيوان."},
   cards:[
     {t:{en:"What Welfare Means",ar:"معنى الرفاهية"},p:[
-      {en:"\"Animal welfare\" = an animal's quality of life.",ar:"\"رفاهية الحيوان\" = جودة حياة الحيوان."},
-      {en:"Healthy, well fed, and housed in an environment they might choose.",ar:"سليم، حسن التغذية، ومُؤوى في بيئة قد يختارها بنفسه."},
-      {en:"Relatively free from pain, fear, and distress, and able to enjoy life.",ar:"خالٍ نسبيًا من الألم والخوف والكرب، وقادر على الاستمتاع بالحياة."},
-      {en:"Able to carry out behaviors they are strongly motivated to do.",ar:"قادر على ممارسة السلوكيات التي يندفع بقوة لأدائها."}
+      {en:"\"Animal welfare\" is widely used to refer to an animal's quality of life.",ar:"يُستخدم \"رفاهية الحيوان\" على نطاق واسع للإشارة إلى جودة حياة الحيوان."},
+      {en:"Animals should be healthy, well fed, and housed in an environment that they might themselves choose.",ar:"ينبغي أن تكون الحيوانات سليمة، حسنة التغذية، ومُؤواة في بيئة قد تختارها بنفسها."},
+      {en:"Animals should be relatively free from negative states, such as pain, fear and distress, and capable of enjoying life.",ar:"ينبغي أن تكون الحيوانات خالية نسبيًا من الحالات السلبية، كالألم والخوف والكرب، وقادرة على الاستمتاع بالحياة."},
+      {en:"Animals should be able to carry out behaviors and activities that they are strongly motivated to do.",ar:"ينبغي أن تكون الحيوانات قادرة على ممارسة السلوكيات والأنشطة التي تندفع بقوة لأدائها."}
     ]},
-    {t:{en:"The Five Freedoms",ar:"الحريات الخمس"},p:[
-      {en:"1. Freedom from hunger & thirst.",ar:"١. التحرّر من الجوع والعطش."},
-      {en:"2. Freedom from discomfort.",ar:"٢. التحرّر من الانزعاج."},
-      {en:"3. Freedom from pain, injury & disease.",ar:"٣. التحرّر من الألم والإصابة والمرض."},
-      {en:"4. Freedom from fear & distress.",ar:"٤. التحرّر من الخوف والكرب."},
-      {en:"5. Freedom to express normal behavior.",ar:"٥. حرية التعبير عن السلوك الطبيعي."}
+    {t:{en:"The Five Freedoms of Animal Welfare",ar:"الحريات الخمس لرفاهية الحيوان"},p:[
+      {en:"1. Freedom from Hunger & Thirst.",ar:"١. التحرّر من الجوع والعطش."},
+      {en:"2. Freedom from Discomfort.",ar:"٢. التحرّر من الانزعاج."},
+      {en:"3. Freedom from Pain, Injury & Disease.",ar:"٣. التحرّر من الألم والإصابة والمرض."},
+      {en:"4. Freedom from Fear & Distress.",ar:"٤. التحرّر من الخوف والكرب."},
+      {en:"5. Freedom to Express Normal Behavior.",ar:"٥. حرية التعبير عن السلوك الطبيعي."}
     ]}
   ]},
 
-{ id:"rights", emoji:"⚖️", title:{en:"Welfare vs. Rights",ar:"الرفاهية مقابل الحقوق"},
-  intro:{en:"The terms are often used interchangeably but represent a major ethical divide between two philosophies.",
-         ar:"كثيرًا ما يُستخدم المصطلحان بالتبادل، لكنهما يمثّلان انقسامًا أخلاقيًا كبيرًا بين فلسفتين."},
+{ id:"rights", emoji:"⚖️", title:{en:"Philosophical Nuance: Welfare vs. Rights",ar:"الفارق الفلسفي: الرفاهية مقابل الحقوق"},
+  intro:{en:"In research, these two terms are often used interchangeably, but they represent a massive ethical divide.",
+         ar:"في البحث، كثيرًا ما يُستخدم هذان المصطلحان بالتبادل، لكنهما يمثّلان انقسامًا أخلاقيًا هائلًا."},
   cards:[
     {t:{en:"Animal Welfare (Utilitarianism)",ar:"رفاهية الحيوان (النفعية)"},p:[
-      {en:"The dominant view in veterinary science.",ar:"الرؤية السائدة في الطب البيطري."},
-      {en:"Using animals is morally acceptable if benefits to society outweigh the cost to the animal — provided it is treated humanely.",ar:"استخدام الحيوانات مقبول أخلاقيًا إذا فاقت المنافع للمجتمع التكلفة على الحيوان — شرط معاملته بإنسانية."},
-      {en:"Focuses on the Five Freedoms.",ar:"يركّز على الحريات الخمس."}
+      {en:"This is the dominant view in veterinary science.",ar:"هذه هي الرؤية السائدة في الطب البيطري."},
+      {en:"It holds that using animals is morally acceptable if the benefits to society outweigh the cost to the animal, provided the animal is treated humanely.",ar:"ترى أن استخدام الحيوانات مقبول أخلاقيًا إذا فاقت المنافع للمجتمع التكلفة على الحيوان، شرط معاملته بإنسانية."},
+      {en:"It focuses on the Five Freedoms (freedom from hunger, discomfort, pain, fear, and to express normal behavior).",ar:"تركّز على الحريات الخمس (التحرّر من الجوع والانزعاج والألم والخوف، وحرية التعبير عن السلوك الطبيعي)."}
     ]},
     {t:{en:"Animal Rights (Deontology)",ar:"حقوق الحيوان (الواجبية)"},p:[
-      {en:"Animals have inherent rights that should not be violated.",ar:"للحيوانات حقوق أصيلة لا يجوز انتهاكها."},
-      {en:"This holds regardless of the potential medical benefit to others.",ar:"وهذا بصرف النظر عن المنفعة الطبية المحتملة للآخرين."},
-      {en:"An animal cannot be used as a \"means to an end.\"",ar:"لا يمكن استخدام الحيوان كـ\"وسيلة لتحقيق غاية\"."}
+      {en:"This view suggests that animals have inherent rights that should not be violated, regardless of the potential medical benefit to others.",ar:"تشير هذه الرؤية إلى أن للحيوانات حقوقًا أصيلة لا يجوز انتهاكها، بصرف النظر عن المنفعة الطبية المحتملة للآخرين."},
+      {en:"From this perspective, an animal cannot be used as a \"means to an end.\"",ar:"من هذا المنظور، لا يمكن استخدام الحيوان كـ\"وسيلة لتحقيق غاية\"."}
     ]}
   ]},
 
-{ id:"threeRs", emoji:"🔄", title:{en:"The 3Rs Framework",ar:"إطار الـ 3Rs"},
-  intro:{en:"Introduced in 1959 by British scientists William Russell (zoologist) and Rex Burch (microbiologist) in The Principles of Humane Experimental Technique — the \"Golden Rule\" for IACUC and the foundation of modern veterinary research.",
-         ar:"قُدِّم عام ١٩٥٩ على يد العالمَين البريطانيَّين ويليام راسل (عالم حيوان) ورِكس بِرتش (عالم أحياء دقيقة) في كتاب \"مبادئ التقنية التجريبية الإنسانية\" — وهو \"القاعدة الذهبية\" للجان IACUC وأساس البحث البيطري الحديث."},
+{ id:"threeRs", emoji:"🔄", title:{en:"The 3Rs' Tenet — Replacement, Reduction, Refinement",ar:"مبدأ الـ 3Rs — الاستبدال والتقليل والتحسين"},
+  intro:{en:"The foundation of modern veterinary research is built on the 3Rs framework — the \"Golden Rule\" for Institutional Animal Care and Use Committees (IACUC).",
+         ar:"يقوم أساس البحث البيطري الحديث على إطار الـ 3Rs — وهو \"القاعدة الذهبية\" للجان رعاية واستخدام الحيوان المؤسسية (IACUC)."},
   cards:[
-    {t:{en:"Origins & Concept",ar:"النشأة والمفهوم"},p:[
-      {en:"Introduced in 1959 to improve the ethical treatment of research animals.",ar:"قُدِّم عام ١٩٥٩ لتحسين المعاملة الأخلاقية لحيوانات البحث."},
-      {en:"Developed by Russell and Burch after WWII's surge in animal experiments.",ar:"طوّره راسل وبِرتش بعد تزايد التجارب على الحيوانات إثر الحرب العالمية الثانية."},
-      {en:"Use animals only after best efforts to find a non-animal alternative fail; then use the most humane methods on the fewest animals for valid data.",ar:"لا تُستخدم الحيوانات إلا بعد فشل أفضل الجهود لإيجاد بديل غير حيواني؛ ثم تُستخدم أكثر الطرق إنسانية على أقل عدد للحصول على بيانات صحيحة."}
+    {t:{en:"Origins & History",ar:"النشأة والتاريخ"},p:[
+      {en:"The concept was introduced in 1959 as part of a revolutionary approach to improving the ethical treatment of animals in scientific research.",ar:"قُدِّم المفهوم عام ١٩٥٩ كجزء من نهج ثوري لتحسين المعاملة الأخلاقية للحيوانات في البحث العلمي."},
+      {en:"After World War II, the rapid expansion of biomedical research led to increased use of animals in experiments.",ar:"بعد الحرب العالمية الثانية، أدّى التوسّع السريع في البحث الطبي الحيوي إلى زيادة استخدام الحيوانات في التجارب."},
+      {en:"British scientists William Russell (a zoologist) and Rex Burch (a microbiologist) published their landmark book, The Principles of Humane Experimental Technique.",ar:"نشر العالمان البريطانيان ويليام راسل (عالم حيوان) ورِكس بِرتش (عالم أحياء دقيقة) كتابهما الرائد \"مبادئ التقنية التجريبية الإنسانية\"."},
+      {en:"The 3Rs framework, developed by Russell and Burch in 1959, serves as the \"Golden Rule\" for IACUC and introduced the 3Rs concept as a framework for ethical and humane use of animals in scientific research.",ar:"إطار الـ 3Rs، الذي طوّره راسل وبِرتش عام ١٩٥٩، يُعدّ \"القاعدة الذهبية\" للجان IACUC، وقدّم مفهوم الـ 3Rs إطارًا للاستخدام الأخلاقي والإنساني للحيوانات في البحث العلمي."}
+    ]},
+    {t:{en:"The Concept",ar:"المفهوم"},p:[
+      {en:"Animals should be used only if a scientist's best efforts to find a no-animal alternative have failed.",ar:"لا ينبغي استخدام الحيوانات إلا إذا فشلت أفضل جهود العالِم في إيجاد بديل لا يعتمد على الحيوان."},
+      {en:"When animals are needed, only the most humane methods should be used, on the smallest number of animals required to obtain valid information.",ar:"وعند الحاجة إلى الحيوانات، تُستخدم فقط أكثر الطرق إنسانية، على أقل عدد من الحيوانات اللازم للحصول على معلومات صحيحة."},
+      {en:"Reduce the number of animals used; Refine tests to cause animals less stress; Replace animal studies with other methods.",ar:"التقليل من عدد الحيوانات المستخدمة؛ والتحسين بجعل الاختبارات أقلّ إجهادًا للحيوان؛ والاستبدال باستبدال دراسات الحيوان بطرق أخرى."}
     ]},
     {t:{en:"Replacement",ar:"الاستبدال"},p:[
-      {en:"Relative replacement: methods using cells, tissues, or organs of animals.",ar:"الاستبدال النسبي: طرق تستخدم خلايا أو أنسجة أو أعضاء الحيوانات."},
-      {en:"Absolute replacement: methods needing no animals at all to achieve the aim.",ar:"الاستبدال المطلق: طرق لا تتطلّب أي حيوانات لتحقيق الهدف."}
+      {en:"Use of methods utilizing cells, tissues or organs of animals (relative replacement).",ar:"استخدام طرق تعتمد على خلايا أو أنسجة أو أعضاء الحيوانات (الاستبدال النسبي)."},
+      {en:"As well as those that do not require the use of animals to achieve the scientific aims (absolute replacement).",ar:"وكذلك الطرق التي لا تتطلّب استخدام الحيوانات لتحقيق الأهداف العلمية (الاستبدال المطلق)."}
     ]},
     {t:{en:"Reduction",ar:"التقليل"},p:[
-      {en:"Obtain comparable information from fewer animals, or more from the same number.",ar:"الحصول على معلومات مماثلة من حيوانات أقل، أو أكثر من العدد نفسه."},
-      {en:"Tied to good experimental design and proper statistics for sample size.",ar:"مرتبط بتصميم تجريبي جيد واستخدام صحيح للإحصاء لتحديد حجم العينة."}
+      {en:"Use of methods that enable researchers to obtain comparable levels of information from fewer animals, or to obtain more information from the same number of animals.",ar:"استخدام طرق تمكّن الباحثين من الحصول على مستويات مماثلة من المعلومات من حيوانات أقل، أو على معلومات أكثر من العدد نفسه من الحيوانات."},
+      {en:"The principle of reduction has long been closely tied to good experimental design and proper use of statistical methods to determine sample sizes that provide the most scientifically meaningful results.",ar:"طالما ارتبط مبدأ التقليل ارتباطًا وثيقًا بالتصميم التجريبي الجيد والاستخدام السليم للطرق الإحصائية لتحديد أحجام العينات التي تعطي أكثر النتائج دلالةً علميًا."}
     ]},
     {t:{en:"Refinement",ar:"التحسين"},p:[
-      {en:"Methods that prevent, alleviate, or minimize pain, suffering, distress, or lasting harm.",ar:"طرق تمنع أو تخفّف أو تقلّل الألم والمعاناة والكرب أو الأذى الدائم."},
-      {en:"Select species with less nervous-system complexity where appropriate.",ar:"اختيار أنواع أقل تعقيدًا في الجهاز العصبي عند الاقتضاء."},
-      {en:"Apply across the animal's life: housing, transport, procedures, euthanasia.",ar:"يُطبَّق طوال حياة الحيوان: الإيواء والنقل والإجراءات والقتل الرحيم."}
+      {en:"Use of methods that prevent, alleviate or minimize pain, suffering, distress or lasting harm, and/or enhance welfare for the animals used.",ar:"استخدام طرق تمنع أو تخفّف أو تقلّل الألم والمعاناة والكرب أو الأذى الدائم، و/أو تعزّز رفاهية الحيوانات المستخدمة."},
+      {en:"Refinement includes the appropriate selection of relevant species with a lesser degree of structural and functional complexity in their nervous systems and a lesser apparent capacity for experiences that derive from this complexity.",ar:"يشمل التحسين الاختيار المناسب للأنواع ذات الدرجة الأقل من التعقيد البنيوي والوظيفي في جهازها العصبي، والقدرة الظاهرة الأقل على الخبرات الناتجة عن هذا التعقيد."},
+      {en:"Opportunities for refinement should be considered and implemented throughout the lifetime of the animal and include, for example, housing and transportation as well as procedures and euthanasia.",ar:"ينبغي مراعاة فرص التحسين وتطبيقها طوال حياة الحيوان، وتشمل مثلًا الإيواء والنقل وكذلك الإجراءات والقتل الرحيم."}
     ]}
   ]},
 
-{ id:"practice", emoji:"🤝", title:{en:"Ethics in Research Practice",ar:"الأخلاق في ممارسة البحث"},
-  intro:{en:"Researchers must balance competing interests and manage the special challenges of consent and humane endpoints.",
-         ar:"على الباحثين الموازنة بين مصالح متنافسة وإدارة تحدّيات خاصة تتعلّق بالموافقة ونقاط النهاية الرحيمة."},
+{ id:"practice", emoji:"🤝", title:{en:"The Ethical Triad & Key Challenges",ar:"الثالوث الأخلاقي والتحدّيات الرئيسية"},
+  intro:{en:"In veterinary research, the researcher must balance three often competing interests, and manage challenges of consent and humane endpoints.",
+         ar:"في البحث البيطري، على الباحث الموازنة بين ثلاث مصالح كثيرًا ما تتنافس، وإدارة تحدّيات الموافقة ونقاط النهاية الرحيمة."},
   cards:[
-    {t:{en:"The Ethical Triad",ar:"الثالوث الأخلاقي"},p:[
-      {en:"1. The Animal: right to be free from unnecessary suffering, welfare prioritized.",ar:"١. الحيوان: حقّه في التحرّر من المعاناة غير الضرورية وإعطاء الأولوية لرفاهيته."},
-      {en:"2. The Client/Owner: gives consent but may have biased hopes for a \"miracle cure.\"",ar:"٢. العميل/المالك: يمنح الموافقة لكنه قد يحمل آمالًا متحيّزة بـ\"علاج معجزة\"."},
-      {en:"3. Society/Science: the broader need for medical breakthroughs (incl. zoonotic).",ar:"٣. المجتمع/العلم: الحاجة الأوسع للإنجازات الطبية (بما في ذلك الأمراض المشتركة)."}
-    ]},
-    {t:{en:"The Consent Dilemma",ar:"معضلة الموافقة"},p:[
-      {en:"Animals cannot consent, so the vet acts as a fiduciary — a legal and moral guardian.",ar:"لا يستطيع الحيوان منح الموافقة، لذا يعمل الطبيب البيطري كوصيّ ائتماني — حارس قانوني وأخلاقي."},
-      {en:"Owners must not be coerced by \"free treatment\" if they can't afford standard care.",ar:"يجب ألّا يُكرَه الملّاك بإغراء \"العلاج المجاني\" إذا عجزوا عن تحمّل الرعاية المعتادة."}
-    ]},
-    {t:{en:"Humane Endpoints",ar:"نقاط النهاية الرحيمة"},p:[
-      {en:"A humane endpoint = when an animal's pain/distress is no longer justified by the goal, so it is euthanized or removed.",ar:"نقطة النهاية الرحيمة = حين لا يعود ألم الحيوان/كربه مبرّرًا بالهدف، فيُقتل رحيمًا أو يُخرَج من الدراسة."},
-      {en:"\"Death as an endpoint\" is now largely unacceptable; use physiological markers (weight loss, behavior) to intervene early.",ar:"\"الموت كنقطة نهاية\" بات غير مقبول إلى حدّ كبير؛ تُستخدم مؤشّرات فسيولوجية (فقدان الوزن، السلوك) للتدخّل مبكرًا."}
+    {t:{en:"The Ethical Triad: The Conflict of Interest",ar:"الثالوث الأخلاقي: تضارب المصالح"},p:[
+      {en:"1. The Animal: the right to be free from unnecessary suffering and to have their welfare prioritized.",ar:"١. الحيوان: الحق في التحرّر من المعاناة غير الضرورية وفي إعطاء الأولوية لرفاهيته."},
+      {en:"2. The Client/Owner: in clinical trials (e.g., testing a new canine cancer drug), the owner provides consent but may have biased hopes for a \"miracle cure.\"",ar:"٢. العميل/المالك: في التجارب السريرية (مثل اختبار دواء جديد لسرطان الكلاب)، يمنح المالك الموافقة لكنه قد يحمل آمالًا متحيّزة بـ\"علاج معجزة\"."},
+      {en:"3. Society/Science: the broader need for medical breakthroughs that benefit millions of other animals (or humans, in the case of zoonotic research).",ar:"٣. المجتمع/العلم: الحاجة الأوسع للإنجازات الطبية التي تنفع ملايين الحيوانات الأخرى (أو البشر في حالة بحوث الأمراض المشتركة)."}
     ]},
     {t:{en:"Clinical vs. Laboratory Research",ar:"البحث السريري مقابل المخبري"},p:[
-      {en:"Purpose: lab = basic science / drug safety; clinical = improving treatment for patients.",ar:"الغرض: المخبري = علم أساسي/سلامة دواء؛ السريري = تحسين علاج المرضى."},
-      {en:"Consent: lab = internal institutional review; clinical = informed consent from the owner.",ar:"الموافقة: المخبري = مراجعة مؤسسية داخلية؛ السريري = موافقة مستنيرة من المالك."},
-      {en:"End goal: lab = knowledge/regulatory approval; clinical = patient recovery/health.",ar:"الهدف النهائي: المخبري = معرفة/موافقة تنظيمية؛ السريري = شفاء المريض/صحته."}
+      {en:"Ethics vary significantly depending on the type of research being conducted.",ar:"تختلف الأخلاقيات اختلافًا كبيرًا تبعًا لنوع البحث الذي يُجرى."},
+      {en:"Purpose — Laboratory: basic science / drug safety. Clinical (field): improving treatment for existing patients.",ar:"الغرض — المخبري: علم أساسي / سلامة الأدوية. السريري (الميداني): تحسين علاج المرضى الحاليين."},
+      {en:"Consent — Laboratory: internal institutional review. Clinical: informed consent from the owner.",ar:"الموافقة — المخبري: مراجعة مؤسسية داخلية. السريري: موافقة مستنيرة من المالك."},
+      {en:"Environment — Laboratory: controlled lab setting. Clinical: home or veterinary clinic.",ar:"البيئة — المخبري: مختبر مضبوط. السريري: المنزل أو العيادة البيطرية."},
+      {en:"End Goal — Laboratory: knowledge / regulatory approval. Clinical: patient recovery / health outcomes.",ar:"الهدف النهائي — المخبري: معرفة / موافقة تنظيمية. السريري: شفاء المريض / نتائج صحية."}
+    ]},
+    {t:{en:"Key Challenge: The \"Consent\" Dilemma",ar:"تحدٍّ رئيسي: معضلة \"الموافقة\""},p:[
+      {en:"Animals cannot consent. Therefore, the veterinarian acts as a fiduciary — a legal and moral guardian.",ar:"لا تستطيع الحيوانات منح الموافقة. لذا يعمل الطبيب البيطري كوصيّ ائتماني — حارس قانوني وأخلاقي."},
+      {en:"When conducting trials on pets, we must ensure owners aren't coerced by the promise of \"free treatment\" if they cannot afford standard care.",ar:"عند إجراء التجارب على الحيوانات الأليفة، يجب ضمان عدم إكراه المُلّاك بوعد \"العلاج المجاني\" إذا عجزوا عن تحمّل الرعاية المعتادة."}
+    ]},
+    {t:{en:"Key Challenge: Pain Management & Humane Endpoints",ar:"تحدٍّ رئيسي: إدارة الألم ونقاط النهاية الرحيمة"},p:[
+      {en:"A \"humane endpoint\" is the point at which an animal's pain or distress is no longer justified by the scientific goal, and they must be euthanized or removed from the study.",ar:"\"نقطة النهاية الرحيمة\" هي النقطة التي لا يعود عندها ألم الحيوان أو كربه مبرّرًا بالهدف العلمي، فيجب قتله رحيمًا أو إخراجه من الدراسة."},
+      {en:"Ethical Note: \"Death as an endpoint\" is now considered largely unacceptable in modern veterinary ethics; researchers must identify physiological markers (like weight loss or behavioral changes) to intervene before natural death occurs.",ar:"ملاحظة أخلاقية: \"الموت كنقطة نهاية\" بات يُعدّ غير مقبول إلى حدّ كبير في الأخلاقيات البيطرية الحديثة؛ وعلى الباحثين تحديد مؤشّرات فسيولوجية (كفقدان الوزن أو تغيّرات السلوك) للتدخّل قبل حدوث الموت الطبيعي."}
     ]}
   ]},
 
-{ id:"laws", emoji:"📜", title:{en:"Laws, CPCSEA & IAEC",ar:"القوانين ولجنتا CPCSEA و IAEC"},
-  intro:{en:"Animal experimentation is governed by rules and committees that register facilities, approve protocols, and protect animals before, during, and after experiments.",
-         ar:"تخضع التجارب على الحيوانات لقواعد ولجان تسجّل المرافق وتُقرّ البروتوكولات وتحمي الحيوانات قبل التجارب وأثناءها وبعدها."},
+{ id:"rules", emoji:"📜", title:{en:"Experiments on Animals Rules (1968)",ar:"قواعد التجارب على الحيوانات (١٩٦٨)"},
+  intro:{en:"The Experiments on Animals (Control and Supervision) Rules, 1968 (and Breeding & Experiments Rules, 1998). Under section 17 of chapter IV of the PCA Act, 1960, the committee controls and supervises experiments on animals.",
+         ar:"قواعد التجارب على الحيوانات (التحكّم والإشراف) لعام ١٩٦٨ (وقواعد التربية والتجارب لعام ١٩٩٨). بموجب المادة ١٧ من الفصل الرابع من قانون PCA لعام ١٩٦٠، تتحكّم اللجنة في التجارب على الحيوانات وتشرف عليها."},
   cards:[
-    {t:{en:"Experiments Rules (1968) — Stocking",ar:"قواعد التجارب (١٩٦٨) — الإيواء"},p:[
-      {en:"Under PCA Act 1960, a committee controls and supervises experiments on animals.",ar:"بموجب قانون PCA لعام ١٩٦٠، تتحكّم لجنة في التجارب على الحيوانات وتشرف عليها."},
-      {en:"Animal houses located in a quiet atmosphere; cages comfortable, no overcrowding.",ar:"تقع بيوت الحيوانات في جوّ هادئ؛ والأقفاص مريحة دون اكتظاظ."},
-      {en:"Attendants must be trained and experienced.",ar:"يجب أن يكون القائمون على الرعاية مدرَّبين وذوي خبرة."}
+    {t:{en:"Section 3: Stocking of Animals",ar:"القسم ٣: إيواء الحيوانات"},p:[
+      {en:"Animal houses — located in a quiet atmosphere.",ar:"بيوت الحيوانات — تقع في جوّ هادئ."},
+      {en:"Animal cages — animals can live in comfort and overcrowding is avoided.",ar:"أقفاص الحيوانات — يمكن أن تعيش الحيوانات بارتياح ويُتجنّب الاكتظاظ."},
+      {en:"Animal attendants — trained and experienced.",ar:"القائمون على رعاية الحيوانات — مدرَّبون وذوو خبرة."}
     ]},
-    {t:{en:"Conduct of Experiments",ar:"إجراء التجارب"},p:[
-      {en:"Performed with due care and humanity, by qualified persons in equipped labs.",ar:"تُجرى بعناية وإنسانية، بواسطة أشخاص مؤهّلين في مختبرات مجهّزة."},
-      {en:"Use the minimum number of animals; severe procedures require sufficient anaesthesia throughout.",ar:"استخدام أقل عدد من الحيوانات؛ والإجراءات الشديدة تتطلّب تخديرًا كافيًا طوال الوقت."},
-      {en:"Not for mere manual skill, lecture illustration, or public demonstration (except to advance knowledge).",ar:"ليست لمجرد المهارة اليدوية أو توضيح محاضرة أو عرض عام (إلا لتقدّم المعرفة)."},
-      {en:"Curare/paralysants only with anaesthesia deep enough to cause loss of consciousness.",ar:"الكورارِ/المواد المشلّة تُستخدم فقط مع تخدير عميق يكفي لفقدان الوعي."},
-      {en:"No repeating experiments with conclusively known results without justification; dogs shall not be debarked; records must be kept.",ar:"لا تُكرّر التجارب المعروفة نتائجها يقينًا دون تبرير؛ ولا تُنزع أصوات الكلاب؛ ويجب حفظ السجلّات."}
+    {t:{en:"Section 4: Conduct of Experiments (1–4)",ar:"القسم ٤: إجراء التجارب (١–٤)"},p:[
+      {en:"1. Experiments should be performed with due care and humanity.",ar:"١. ينبغي إجراء التجارب بعناية واجبة وبإنسانية."},
+      {en:"2. Experiments shall be performed in every case by or under the supervision of persons duly qualified, in a laboratory adequately equipped and staffed for the purpose, and under the responsibility of the person performing the experiment.",ar:"٢. تُجرى التجارب في كل حالة بواسطة أشخاص مؤهّلين على النحو الواجب أو تحت إشرافهم، في مختبر مجهّز ومزوّد بالكوادر بشكل كافٍ للغرض، وعلى مسؤولية الشخص الذي يجري التجربة."},
+      {en:"3. The minimum number of animals shall be used in an experiment.",ar:"٣. يُستخدم الحدّ الأدنى من الحيوانات في التجربة."},
+      {en:"4. Experiments involving an operative procedure more severe than simple inoculation or superficial venesection shall be performed under the influence of an anaesthetic of sufficient power to prevent the animal feeling pain, and it shall remain so throughout the experiment.",ar:"٤. التجارب التي تتضمّن إجراءً جراحيًا أشدّ من مجرّد التلقيح أو بضع الوريد السطحي تُجرى تحت تأثير مخدّر بقوّة كافية لمنع شعور الحيوان بالألم، ويبقى كذلك طوال التجربة."}
     ]},
-    {t:{en:"CPCSEA",ar:"لجنة CPCSEA"},p:[
-      {en:"A statutory committee under PCA Act 1960 (Ch.4, s.15(1)).",ar:"لجنة قانونية بموجب قانون PCA ١٩٦٠ (الفصل ٤، المادة ١٥(١))."},
-      {en:"Registers establishments and approves animal-house facilities after inspection.",ar:"تسجّل المنشآت وتعتمد مرافق بيوت الحيوانات بعد التفتيش."},
-      {en:"Appoints IAEC nominees, permits experiments, recommends animal imports, acts on violations.",ar:"تعيّن مرشّحي IAEC، وتسمح بالتجارب، وتوصي باستيراد الحيوانات، وتتّخذ إجراءات عند المخالفات."}
+    {t:{en:"Section 4: Conduct of Experiments (5–8)",ar:"القسم ٤: إجراء التجارب (٥–٨)"},p:[
+      {en:"5. The experiment shall not be performed for the purpose of attaining or retaining manual skill.",ar:"٥. لا تُجرى التجربة بغرض اكتساب مهارة يدوية أو الحفاظ عليها."},
+      {en:"6. An experiment shall not be performed by way of an illustration of a lecture in colleges.",ar:"٦. لا تُجرى التجربة بوصفها توضيحًا لمحاضرة في الكليات."},
+      {en:"7. Experiments shall not be performed as a public demonstration, except for the advancement of knowledge.",ar:"٧. لا تُجرى التجارب كعرض عام، إلا لتقدّم المعرفة."},
+      {en:"8. The substance known as Urari or Curari, or any such paralysant, shall not be used or administered for any experiment except in conjunction with an anaesthetic of sufficient depth to produce loss of consciousness.",ar:"٨. المادة المعروفة بالأوراري أو الكوراري، أو أي مادة مشلّة مماثلة، لا تُستخدم أو تُعطى لأي تجربة إلا مع مخدّر بعمق كافٍ لإحداث فقدان الوعي."}
     ]},
-    {t:{en:"IAEC — Goals & Composition",ar:"IAEC — الأهداف والتكوين"},p:[
-      {en:"A local body approved by CPCSEA (empowered for small animals, 2006 amendment).",ar:"هيئة محلية معتمدة من CPCSEA (مخوّلة للحيوانات الصغيرة، تعديل ٢٠٠٦)."},
-      {en:"Reviews/approves protocols; prevents unnecessary suffering; ensures care and humane disposal.",ar:"تراجع وتُقرّ البروتوكولات؛ وتمنع المعاناة غير الضرورية؛ وتضمن الرعاية والتخلّص الرحيم."},
-      {en:"Avoid large animals when small lab animals (guinea pigs, rabbits, mice, rats) give the same results.",ar:"تجنّب الحيوانات الكبيرة عندما تعطي الصغيرة (خنازير غينيا، أرانب، فئران، جرذان) النتائج نفسها."},
-      {en:"Composition: minimum 6 members; duration 5 years; includes a CPCSEA nominee and a non-scientific socially aware member.",ar:"التكوين: ٦ أعضاء كحدّ أدنى؛ والمدة ٥ سنوات؛ ويشمل مرشّح CPCSEA وعضوًا غير علمي واعيًا اجتماعيًا."}
+    {t:{en:"Section 4: Conduct of Experiments (9–12)",ar:"القسم ٤: إجراء التجارب (٩–١٢)"},p:[
+      {en:"9. No experiment, the result of which is already conclusively known, shall be repeated without previous justification.",ar:"٩. لا تُكرَّر أي تجربة تكون نتيجتها معروفة يقينًا دون تبرير مسبق."},
+      {en:"10. There shall not be applied to the eye of an animal, by way of experiment, any chemical substance for absorption through the conjunctival membrane or cornea calculated to only give pain.",ar:"١٠. لا تُوضع على عين الحيوان، على سبيل التجربة، أي مادة كيميائية للامتصاص عبر الغشاء الملتحمي أو القرنية يُقصد منها مجرّد إحداث الألم."},
+      {en:"11. Dogs held for experimental purposes shall not be debarked.",ar:"١١. لا تُنزع أصوات الكلاب المحتجزة لأغراض التجارب."},
+      {en:"12. Where experiments are performed in an institution, the responsibility is placed on the person in charge of the institution; where performed outside an institution by a qualified individual, they are performed on his responsibility.",ar:"١٢. حيث تُجرى التجارب في مؤسسة، تقع المسؤولية على المسؤول عن المؤسسة؛ وحيث تُجرى خارج مؤسسة بواسطة فرد مؤهّل، تُجرى على مسؤوليته."}
     ]},
-    {t:{en:"Animal-House Welfare & 2026 Frontier",ar:"رفاهية بيوت الحيوانات وحدود ٢٠٢٦"},p:[
-      {en:"Provide proper housing, feed, clean water, exercise, health checks, trained handling.",ar:"توفير إيواء مناسب وعلف وماء نظيف وتمرين وفحوص صحية ومناولة مدرَّبة."},
-      {en:"Companionship of compatible same-species members; solitary confinement is not recommended.",ar:"رفقة أفراد متوافقين من النوع نفسه؛ ولا يُنصح بالحبس الانفرادي."},
-      {en:"Emerging frontier (2026): CRISPR/genetic editing shifts the question from \"Can we?\" to \"Should we alter a species' nature?\"",ar:"حدود ناشئة (٢٠٢٦): يحوّل تعديل الجينات/كريسبر السؤال من \"هل نستطيع؟\" إلى \"هل ينبغي أن نغيّر طبيعة النوع؟\""}
+    {t:{en:"Records & Contract Experiments",ar:"السجلّات والتجارب التعاقدية"},p:[
+      {en:"Records: every establishment / Institutional Animals Ethics Committee shall maintain a record of the animals under its control and custody in the specified format.",ar:"السجلّات: تحتفظ كل منشأة / لجنة أخلاقيات حيوانية مؤسسية بسجلّ للحيوانات الخاضعة لسيطرتها وعهدتها بالصيغة المحدّدة."},
+      {en:"Contract experiments: no establishment shall contract or undertake contract research or experiments on a contract basis on behalf of any other establishment or research or educational institution.",ar:"التجارب التعاقدية: لا يجوز لأي منشأة أن تتعاقد أو تتعهّد بإجراء بحوث أو تجارب تعاقدية نيابة عن أي منشأة أو مؤسسة بحثية أو تعليمية أخرى."},
+      {en:"This shall not apply to collaborative research between academic institutions.",ar:"ولا ينطبق ذلك على البحث التعاوني بين المؤسسات الأكاديمية."}
     ]}
   ]},
 
-{ id:"vetethics", emoji:"🩺", title:{en:"Veterinary Medical Ethics",ar:"أخلاقيات الطب البيطري"},
-  intro:{en:"Veterinarians swear to use their knowledge for society's benefit: to promote animal health and welfare, prevent and relieve suffering, and protect public and environmental health. Their duties span five groups.",
-         ar:"يقسم الأطباء البيطريون على استخدام معرفتهم لمنفعة المجتمع: تعزيز صحة الحيوان ورفاهيته، ومنع المعاناة وتخفيفها، وحماية صحة الجمهور والبيئة. وتمتدّ واجباتهم إلى خمس فئات."},
+{ id:"cpcsea", emoji:"🏛️", title:{en:"CPCSEA",ar:"لجنة CPCSEA"},
+  intro:{en:"The Committee for the Purpose of Control and Supervision of Experiments on Animals — a statutory committee established under chapter 4, section 15(1) of the PCA Act, 1960.",
+         ar:"لجنة الغرض من التحكّم في التجارب على الحيوانات والإشراف عليها — لجنة قانونية أُنشئت بموجب الفصل ٤، المادة ١٥(١) من قانون PCA لعام ١٩٦٠."},
   cards:[
-    {t:{en:"Responsibilities to Animals",ar:"المسؤوليات تجاه الحيوانات"},p:[
-      {en:"Consider the patient first: relieve disease, suffering, disability; minimize pain and fear.",ar:"إعطاء الأولوية للمريض: تخفيف المرض والمعاناة والعجز؛ وتقليل الألم والخوف."},
-      {en:"Provide appropriate, adequate care using current scientific knowledge.",ar:"تقديم رعاية مناسبة وكافية باستخدام المعرفة العلمية الحديثة."},
-      {en:"Stay within your competence and refer cases responsibly.",ar:"البقاء ضمن حدود الكفاءة وإحالة الحالات بمسؤولية."}
+    {t:{en:"Functions of CPCSEA",ar:"وظائف CPCSEA"},p:[
+      {en:"Registration of establishments conducting animal experimentation or breeding of animals for this purpose.",ar:"تسجيل المنشآت التي تُجري تجارب على الحيوانات أو تربّيها لهذا الغرض."},
+      {en:"Selection and appointment of nominees in the Institutional Animal Ethics Committees (IAEC) of registered establishments.",ar:"اختيار وتعيين المرشّحين في لجان أخلاقيات الحيوان المؤسسية (IAEC) للمنشآت المسجّلة."},
+      {en:"Approval of Animal House Facilities on the basis of reports of inspections conducted by CPCSEA.",ar:"اعتماد مرافق بيوت الحيوانات استنادًا إلى تقارير عمليات التفتيش التي تجريها CPCSEA."},
+      {en:"Permission for conducting experiments involving the use of animals.",ar:"منح الإذن بإجراء التجارب التي تتضمّن استخدام الحيوانات."},
+      {en:"Recommendation for import of animals for use in experiments.",ar:"التوصية باستيراد الحيوانات لاستخدامها في التجارب."},
+      {en:"Action against establishments in case of violation of any legal norm.",ar:"اتّخاذ إجراءات ضد المنشآت في حال انتهاك أي قاعدة قانونية."}
     ]},
-    {t:{en:"Responsibilities to Clients",ar:"المسؤوليات تجاه العملاء"},p:[
-      {en:"Be open, honest, fair, courteous, and compassionate; give impartial advice.",ar:"الصراحة والأمانة والإنصاف واللطف والرحمة؛ وتقديم نصيحة محايدة."},
-      {en:"Obtain informed owner consent before treatments or procedures.",ar:"الحصول على موافقة المالك المستنيرة قبل العلاجات أو الإجراءات."},
-      {en:"Keep clear, accurate records; protect privacy; disclose any harm promptly.",ar:"حفظ سجلّات واضحة ودقيقة؛ وحماية الخصوصية؛ والإفصاح فورًا عن أي ضرر."}
-    ]},
-    {t:{en:"To Public, Team & Self",ar:"تجاه الجمهور والفريق والنفس"},p:[
-      {en:"Public: protect public and animal health and the environment; obey the law; no misleading ads.",ar:"الجمهور: حماية الصحة العامة وصحة الحيوان والبيئة؛ واحترام القانون؛ ولا إعلانات مضلّلة."},
-      {en:"Team: coordinate care, delegate only to the competent, treat colleagues with dignity.",ar:"الفريق: تنسيق الرعاية، وتفويض المؤهّلين فقط، ومعاملة الزملاء بكرامة."},
-      {en:"Self: seek help for personal problems; manage stress and protect well-being.",ar:"النفس: طلب المساعدة للمشكلات الشخصية؛ وإدارة الضغوط وحماية الصحة النفسية."}
-    ]},
-    {t:{en:"Public Health Duty",ar:"واجب الصحة العامة"},p:[
-      {en:"Protect the public from biological/chemical hazards in animal products.",ar:"حماية الجمهور من المخاطر البيولوجية/الكيميائية في المنتجات الحيوانية."},
-      {en:"Ensure animals slaughtered for food are treated humanely.",ar:"ضمان معاملة الحيوانات المذبوحة للغذاء معاملة إنسانية."},
-      {en:"In emergencies, provide essential services to save life or relieve suffering.",ar:"في الطوارئ، تقديم الخدمات الأساسية لإنقاذ الحياة أو تخفيف المعاناة."}
+    {t:{en:"CPCSEA Guidelines for the Conduct of Animal Experiments",ar:"إرشادات CPCSEA لإجراء التجارب على الحيوانات"},p:[
+      {en:"Animals are maintained in a proper and healthy manner.",ar:"تُصان الحيوانات بطريقة سليمة وصحّية."},
+      {en:"Animals are not subjected to unnecessary pain or suffering before, during and after the performance of experiments on them.",ar:"لا تتعرّض الحيوانات لألم أو معاناة غير ضرورية قبل التجارب وأثناءها وبعدها."},
+      {en:"There is no unnecessary sacrifice of animals for the sake of science.",ar:"لا يوجد تضحية غير ضرورية بالحيوانات من أجل العلم."},
+      {en:"There should be no duplication of research.",ar:"ينبغي ألّا يكون هناك ازدواجية في البحث."},
+      {en:"Animals are kept in a disease-free condition to ensure proper data collection.",ar:"تُحفظ الحيوانات في حالة خالية من الأمراض لضمان جمع بيانات سليم."},
+      {en:"Animals are procured from registered breeders.",ar:"تُجلب الحيوانات من مربّين مسجّلين."},
+      {en:"Experiments on large animals are to be avoided whenever it is possible to achieve the same results by experiments on small laboratory animals.",ar:"يُتجنّب إجراء التجارب على الحيوانات الكبيرة كلّما أمكن تحقيق النتائج نفسها بتجارب على حيوانات مختبرية صغيرة."}
     ]}
   ]},
 
-{ id:"research", emoji:"🔬", title:{en:"Research Ethics",ar:"أخلاقيات البحث"},
-  intro:{en:"Ethics is a system of moral principles distinguishing acceptable from unacceptable conduct. Research ethics protects participants' rights and ensures sound, lawful research.",
-         ar:"الأخلاق منظومة من المبادئ الأخلاقية تميّز السلوك المقبول من غير المقبول. وتحمي أخلاقيات البحث حقوق المشاركين وتضمن بحثًا سليمًا وقانونيًا."},
+{ id:"iaec", emoji:"🧪", title:{en:"Institutional Animals Ethics Committee (IAEC)",ar:"لجنة أخلاقيات الحيوان المؤسسية (IAEC)"},
+  intro:{en:"A local body, approved by CPCSEA, empowered to permit experiments on small animals through an amendment in the breeding and experiments rules in the year 2006.",
+         ar:"هيئة محلية معتمدة من CPCSEA، مخوّلة بالسماح بإجراء تجارب على الحيوانات الصغيرة عبر تعديل في قواعد التربية والتجارب عام ٢٠٠٦."},
   cards:[
-    {t:{en:"Definitions & History",ar:"التعريفات والتاريخ"},p:[
-      {en:"\"Ethics\" derives from the Greek ethos = custom, habit, disposition.",ar:"\"الأخلاق (Ethics)\" مشتقّة من اليونانية ethos = العُرف والعادة والطبع."},
-      {en:"Nuremberg Code (1948): voluntary consent is essential before any human experiment.",ar:"مدوّنة نورمبرغ (١٩٤٨): الموافقة الطوعية ضرورية قبل أي تجربة على البشر."},
-      {en:"Declaration of Helsinki (1964, World Medical Association): basis of Good Clinical Practice.",ar:"إعلان هلسنكي (١٩٦٤، جمعية الطب العالمية): أساس الممارسة السريرية الجيدة."}
+    {t:{en:"Goal of IAEC",ar:"هدف IAEC"},p:[
+      {en:"Review and approve research protocols.",ar:"مراجعة بروتوكولات البحث والموافقة عليها."},
+      {en:"Prevent unnecessary suffering to animals during experimentation.",ar:"منع المعاناة غير الضرورية للحيوانات أثناء التجارب."},
+      {en:"Proper accommodation / veterinary care.",ar:"إيواء مناسب / رعاية بيطرية."},
+      {en:"Humane disposal after termination of the study.",ar:"تخلّص رحيم بعد انتهاء الدراسة."},
+      {en:"Mid-term termination if unnecessary, to prevent suffering.",ar:"إنهاء في منتصف المدة إذا كانت غير ضرورية، لمنع المعاناة."},
+      {en:"Adequately skilled personnel to do the experiments.",ar:"كوادر ذات مهارة كافية لإجراء التجارب."}
+    ]},
+    {t:{en:"Objectives of IAEC (1)",ar:"أهداف IAEC (١)"},p:[
+      {en:"Every experiment shall be performed by or under the supervision of a person duly qualified — that is, degree holders in veterinary science, medicine, or laboratory animal science of a university or government-recognised institution — and under the responsibility of the person performing the experiment.",ar:"تُجرى كل تجربة بواسطة شخص مؤهّل على النحو الواجب أو تحت إشرافه — أي حملة شهادات في العلوم البيطرية أو الطب أو علم حيوان المختبر من جامعة أو مؤسسة معترف بها حكوميًا — وعلى مسؤولية الشخص الذي يجري التجربة."},
+      {en:"That experiments are performed with due care and humanity, and as far as possible experiments involving operations are performed under an anaesthetic of sufficient power to prevent the animals from feeling pain.",ar:"أن تُجرى التجارب بعناية واجبة وبإنسانية، وقدر الإمكان تُجرى التجارب التي تتضمّن عمليات تحت مخدّر بقوّة كافية لمنع شعور الحيوانات بالألم."}
+    ]},
+    {t:{en:"Objectives of IAEC (2)",ar:"أهداف IAEC (٢)"},p:[
+      {en:"That animals who, during experiments under anaesthetics, are so injured that recovery would involve serious suffering, are medically allowed to death while still under the influence of the anaesthetic.",ar:"أن الحيوانات التي تُصاب أثناء التجارب تحت التخدير بحيث ينطوي تعافيها على معاناة شديدة، يُسمح طبيًا بموتها وهي ما زالت تحت تأثير المخدّر."},
+      {en:"That experiments on animals are avoided wherever it is possible to do so.",ar:"أن يُتجنّب إجراء التجارب على الحيوانات حيثما أمكن ذلك."},
+      {en:"That experiments on larger animals are avoided when it is possible to achieve the same results by experiments on small laboratory animals like guinea-pigs, rabbits, mice, rats, etc.",ar:"أن يُتجنّب إجراء التجارب على الحيوانات الأكبر عندما يمكن تحقيق النتائج نفسها بتجارب على حيوانات مختبرية صغيرة كخنازير غينيا والأرانب والفئران والجرذان وغيرها."}
+    ]},
+    {t:{en:"Objectives of IAEC (3)",ar:"أهداف IAEC (٣)"},p:[
+      {en:"That, as far as possible, experiments are not performed merely for the purpose of acquiring manual skill.",ar:"أن لا تُجرى التجارب، قدر الإمكان، لمجرّد اكتساب مهارة يدوية."},
+      {en:"That animals intended for the performance of experiments are properly looked after before, during and after experiments.",ar:"أن تُرعى الحيوانات المخصّصة للتجارب رعاية مناسبة قبل التجارب وأثناءها وبعدها."},
+      {en:"That suitable records are maintained with respect to experiments performed on animals.",ar:"أن تُحفظ سجلّات مناسبة بشأن التجارب التي تُجرى على الحيوانات."}
+    ]},
+    {t:{en:"Functions of IAEC",ar:"وظائف IAEC"},p:[
+      {en:"Work for achievement of the objectives mentioned above (primary duty).",ar:"العمل على تحقيق الأهداف المذكورة أعلاه (الواجب الأساسي)."},
+      {en:"Focus mainly on ensuring ethical and methodical handling of animals during and after experiments, so that they have less suffering.",ar:"التركيز أساسًا على ضمان المعاملة الأخلاقية والمنهجية للحيوانات أثناء التجارب وبعدها، لتقليل معاناتها."},
+      {en:"Review and approve all types of protocols for research involving small animal experimentation before the start of the study.",ar:"مراجعة جميع أنواع بروتوكولات البحث التي تتضمّن تجارب على الحيوانات الصغيرة والموافقة عليها قبل بدء الدراسة."},
+      {en:"For approval of experimentation on large animals, the case must be forwarded to CPCSEA in the prescribed manner with the recommendation of IAEC.",ar:"للموافقة على التجارب على الحيوانات الكبيرة، تُحال الحالة إلى CPCSEA بالطريقة المقرّرة مع توصية IAEC."}
+    ]},
+    {t:{en:"Monitoring Role of IAEC",ar:"دور الرصد لدى IAEC"},p:[
+      {en:"Monitor the research throughout the study and after completion of the study.",ar:"رصد البحث طوال الدراسة وبعد اكتمالها."},
+      {en:"IAEC shall obtain periodic reports on research development and shall ensure visits to the animal house facility and laboratory where the experiments are conducted.",ar:"تحصل IAEC على تقارير دورية عن تطوّر البحث وتضمن زيارة مرفق بيت الحيوانات والمختبر حيث تُجرى التجارب."},
+      {en:"The committee has to ensure compliance with all regulatory requirements, applicable rules, guidelines and laws.",ar:"على اللجنة ضمان الامتثال لجميع المتطلّبات التنظيمية والقواعد والإرشادات والقوانين المعمول بها."}
+    ]},
+    {t:{en:"Composition of IAEC",ar:"تكوين IAEC"},p:[
+      {en:"From within the institute/establishment: 1 biological scientist; 2 scientists from different biological disciplines; 1 veterinarian involved in the care of animals; 1 scientist-in-charge of the animal facility.",ar:"من داخل المعهد/المنشأة: عالم أحياء واحد؛ عالمان من تخصّصات بيولوجية مختلفة؛ طبيب بيطري واحد مشارك في رعاية الحيوانات؛ عالم واحد مسؤول عن مرفق الحيوانات."},
+      {en:"From CPCSEA: 1 scientist from outside the institute; 1 non-scientific socially aware member; 1 nominee of CPCSEA.",ar:"من CPCSEA: عالم واحد من خارج المعهد؛ عضو واحد غير علمي واعٍ اجتماعيًا؛ مرشّح واحد من CPCSEA."},
+      {en:"A specialist may be co-opted from the relevant field while reviewing a special project using hazardous agents such as radioactive substances and deadly microorganisms.",ar:"يجوز ضمّ أخصائي من المجال المعني عند مراجعة مشروع خاص يستخدم عوامل خطرة كالمواد المشعّة والكائنات الدقيقة الفتّاكة."},
+      {en:"Duration: 5 years. Minimum: 6 members.",ar:"المدة: ٥ سنوات. الحدّ الأدنى: ٦ أعضاء."}
+    ]},
+    {t:{en:"Welfare Measures in Animal Houses",ar:"تدابير الرفاهية في بيوت الحيوانات"},p:[
+      {en:"Housing: location and space requirement, type of cages, material, environment.",ar:"الإيواء: الموقع ومتطلّبات المساحة ونوع الأقفاص والمادة والبيئة."},
+      {en:"Feed: feeding schedule, type of diet.",ar:"العلف: جدول التغذية ونوع الحمية."},
+      {en:"Water: clean sterile water, type of bottle, nozzle.",ar:"الماء: ماء نظيف معقّم، ونوع الزجاجة، والفوّهة."},
+      {en:"Exercise: inside the cage if it is large enough — otherwise in open space, especially for large animals.",ar:"التمرين: داخل القفص إن كان كبيرًا بما يكفي — وإلا ففي مساحة مفتوحة، خاصة للحيوانات الكبيرة."},
+      {en:"Health: diseases, health check-up records.",ar:"الصحة: الأمراض وسجلّات الفحوص الصحية."},
+      {en:"Handling: whether personnel are trained.",ar:"المناولة: ما إذا كان العاملون مدرَّبين."},
+      {en:"Companionship: provide companionship of compatible members of the same species; solitary confinement is not recommended except in specific cases.",ar:"الرفقة: توفير رفقة أفراد متوافقين من النوع نفسه؛ ولا يُنصح بالحبس الانفرادي إلا في حالات محدّدة."}
+    ]},
+    {t:{en:"Emerging Frontiers: Genomic Editing",ar:"حدود ناشئة: التعديل الجينومي"},p:[
+      {en:"As we move into 2026, the ethics of CRISPR and genetic modification in veterinary science have taken center stage.",ar:"مع دخولنا عام ٢٠٢٦، تصدّرت أخلاقيات كريسبر والتعديل الجيني في الطب البيطري المشهد."},
+      {en:"We aren't just treating diseases anymore; we are potentially \"designing\" animals for higher productivity or disease resistance.",ar:"لم نعد نعالج الأمراض فحسب؛ بل قد نصبح \"نصمّم\" الحيوانات لإنتاجية أعلى أو لمقاومة الأمراض."},
+      {en:"The ethical question shifted from \"Can we do this?\" to \"Should we alter the fundamental nature of a species?\"",ar:"تحوّل السؤال الأخلاقي من \"هل نستطيع فعل هذا؟\" إلى \"هل ينبغي أن نغيّر الطبيعة الجوهرية لنوع ما؟\""}
+    ]}
+  ]},
+
+/* ===== LECTURE 2: Dr. Akil — The Ethics in Veterinary Medicine ===== */
+{ id:"vetethics", emoji:"🩺", title:{en:"Principles of Veterinary Medical Ethics",ar:"مبادئ أخلاقيات الطب البيطري"},
+  intro:{en:"Veterinarians are members of a scholarly profession. The Veterinary Oath: as a member of the profession, I swear that I will use my scientific knowledge and skills for the benefit of society — to promote animal health and welfare, prevent and relieve animal suffering, and protect the health of the public and the environment.",
+         ar:"الأطباء البيطريون أعضاء في مهنة علمية. القَسَم البيطري: بوصفي عضوًا في المهنة، أُقسم أن أستخدم معرفتي ومهاراتي العلمية لمنفعة المجتمع — لتعزيز صحة الحيوان ورفاهيته، ومنع المعاناة الحيوانية وتخفيفها، وحماية صحة الجمهور والبيئة."},
+  cards:[
+    {t:{en:"The Five Areas of Responsibility",ar:"مجالات المسؤولية الخمسة"},p:[
+      {en:"A — Veterinarians' responsibilities to animals.",ar:"أ — مسؤوليات الأطباء البيطريين تجاه الحيوانات."},
+      {en:"B — Veterinarians' responsibilities to clients.",ar:"ب — مسؤوليات الأطباء البيطريين تجاه العملاء."},
+      {en:"C — Veterinarians' responsibilities to the public.",ar:"ج — مسؤوليات الأطباء البيطريين تجاه الجمهور."},
+      {en:"D — Veterinarians' responsibilities to the veterinary team.",ar:"د — مسؤوليات الأطباء البيطريين تجاه الفريق البيطري."},
+      {en:"E — Veterinarians' responsibilities to themselves.",ar:"هـ — مسؤوليات الأطباء البيطريين تجاه أنفسهم."}
+    ]},
+    {t:{en:"A — Responsibilities to Animals",ar:"أ — المسؤوليات تجاه الحيوانات"},p:[
+      {en:"1. Consider the needs of the patient first: relieve disease, suffering or disability while minimizing pain or fear.",ar:"١. مراعاة احتياجات المريض أولًا: تخفيف المرض أو المعاناة أو العجز مع تقليل الألم أو الخوف."},
+      {en:"2. Provide veterinary care that is appropriate and adequate; the choice of treatment should consider the patient's needs, the client's welfare, and public safety.",ar:"٢. تقديم رعاية بيطرية مناسبة وكافية؛ ويراعي اختيار العلاج احتياجات المريض ومصلحة العميل وسلامة الجمهور."},
+      {en:"3. Follow acceptable professional procedures using current professional and scientific knowledge; all aspects of veterinary medicine — including complementary, alternative, integrative, and novel approaches — are held to the same standards.",ar:"٣. اتّباع الإجراءات المهنية المقبولة باستخدام المعرفة المهنية والعلمية الحديثة؛ وتخضع جميع جوانب الطب البيطري — بما فيها الطب التكميلي والبديل والتكاملي والأساليب الجديدة — للمعايير نفسها."},
+      {en:"4. Keep within their own area of competence and refer cases responsibly.",ar:"٤. البقاء ضمن مجال الكفاءة الخاص بهم وإحالة الحالات بمسؤولية."},
+      {en:"5. Regardless of practice ownership, all decisions affecting diagnosis, prognosis, and treatment recommendations are made by veterinarians.",ar:"٥. بصرف النظر عن ملكية العيادة، تُتّخذ جميع القرارات المؤثّرة في التشخيص والمآل والتوصيات العلاجية من قِبل الأطباء البيطريين."},
+      {en:"6. Veterinarians should not let medical judgment be influenced by profit from referrals, nor by contracts or agreements made by their practice, associations or societies.",ar:"٦. ينبغي ألّا يتأثّر حكم الطبيب الطبي بالربح من الإحالات، ولا بالعقود أو الاتفاقات التي تبرمها عيادته أو جمعياته أو نقاباته."},
+      {en:"7. In emergencies, veterinarians have an ethical responsibility to provide essential services for animals when necessary to save life or relieve suffering.",ar:"٧. في الطوارئ، على الأطباء البيطريين مسؤولية أخلاقية بتقديم الخدمات الأساسية للحيوانات عند الضرورة لإنقاذ الحياة أو تخفيف المعاناة."}
+    ]},
+    {t:{en:"B — Responsibilities to Clients",ar:"ب — المسؤوليات تجاه العملاء"},p:[
+      {en:"1. Be open and honest with clients and respect their needs; be honest, fair, courteous, considerate and compassionate.",ar:"١. الصراحة والأمانة مع العملاء واحترام احتياجاتهم؛ والتحلّي بالأمانة والإنصاف واللطف والاعتبار والرحمة."},
+      {en:"2. Provide independent and impartial advice and inform a client of any conflict of interest; communications must contain no false, deceptive, or misleading statements or claims.",ar:"٢. تقديم نصيحة مستقلة ومحايدة وإبلاغ العميل بأي تضارب مصالح؛ وألّا تتضمّن المراسلات أي عبارات أو ادّعاءات كاذبة أو خادعة أو مضلّلة."},
+      {en:"3. Veterinarians may choose whom they will serve; both vet and client have the right to establish or decline a Veterinarian-Client-Patient Relationship (VCPR).",ar:"٣. يجوز للطبيب اختيار من يخدمه؛ ولكلٍّ من الطبيب والعميل الحق في إقامة علاقة طبيب–عميل–مريض (VCPR) أو رفضها."},
+      {en:"4. Communicate effectively and ensure informed owner consent before treatments or procedures; the decision to accept or decline treatment and costs should be based on adequate discussion of findings, diagnostics, treatment, likely outcome and estimated costs.",ar:"٤. التواصل الفعّال وضمان موافقة المالك المستنيرة قبل العلاجات أو الإجراءات؛ ويُبنى قرار قبول العلاج وتكاليفه أو رفضه على مناقشة كافية للنتائج والفحوص والعلاج والمآل المرجّح والتكاليف المقدّرة."},
+      {en:"5. Keep clear, accurate and detailed clinical and client records.",ar:"٥. حفظ سجلّات سريرية وسجلّات عملاء واضحة ودقيقة ومفصّلة."},
+      {en:"6. Protect the personal privacy of patients and clients; do not reveal confidences unless required by law or necessary to protect the health and welfare of other individuals or animals.",ar:"٦. حماية الخصوصية الشخصية للمرضى والعملاء؛ وعدم إفشاء الأسرار إلا إذا اقتضى القانون ذلك أو لزم لحماية صحة ورفاهية أفراد أو حيوانات آخرين."},
+      {en:"7. Address client complaints in an appropriate and timely manner.",ar:"٧. معالجة شكاوى العملاء بطريقة مناسبة وفي الوقت المناسب."},
+      {en:"8. Take all reasonable steps to prevent harm to patients; should harm occur, disclose it to the client immediately.",ar:"٨. اتّخاذ كل الخطوات المعقولة لمنع الأذى للمرضى؛ وإن وقع ضرر، يُفصح عنه للعميل فورًا."}
+    ]},
+    {t:{en:"C — Responsibilities to the Public",ar:"ج — المسؤوليات تجاه الجمهور"},p:[
+      {en:"1. Seek to ensure protection of public health and general animal health and welfare while caring for a specific patient; also consider the impact of their actions on the environment.",ar:"١. السعي لضمان حماية الصحة العامة وصحة الحيوان ورفاهيته العامة أثناء رعاية مريض بعينه؛ ومراعاة أثر أفعالهم على البيئة."},
+      {en:"2. The responsibilities of the profession extend beyond individual patients and clients to society in general.",ar:"٢. تمتدّ مسؤوليات المهنة إلى ما يتجاوز المرضى والعملاء الأفراد لتشمل المجتمع عمومًا."},
+      {en:"3. Obey all laws of the jurisdictions in which they reside and practice veterinary medicine.",ar:"٣. الامتثال لجميع قوانين الولايات القضائية التي يقيمون ويمارسون فيها الطب البيطري."},
+      {en:"4. May promote or advertise products and services, but it is unethical to employ false, deceptive, or misleading statements or claims.",ar:"٤. يجوز الترويج للمنتجات والخدمات أو الإعلان عنها، لكن من غير الأخلاقي استخدام عبارات أو ادّعاءات كاذبة أو خادعة أو مضلّلة."}
+    ]},
+    {t:{en:"D — Responsibilities to the Veterinary Team",ar:"د — المسؤوليات تجاه الفريق البيطري"},p:[
+      {en:"1. Work together with others in the veterinary team and business to coordinate the care of animals and the delivery of services.",ar:"١. العمل مع الآخرين في الفريق البيطري والعمل لتنسيق رعاية الحيوانات وتقديم الخدمات."},
+      {en:"2. Ensure that tasks are delegated only to those who have the appropriate competence and registration.",ar:"٢. ضمان عدم تفويض المهام إلا لمن يملكون الكفاءة والتسجيل المناسبين."},
+      {en:"3. Maintain minimum practice standards.",ar:"٣. الحفاظ على الحدّ الأدنى من معايير الممارسة."},
+      {en:"4. Treat their colleagues with dignity and as persons worthy of respect.",ar:"٤. معاملة الزملاء بكرامة وبوصفهم أشخاصًا جديرين بالاحترام."}
+    ]},
+    {t:{en:"E — Responsibilities to Themselves",ar:"هـ — المسؤوليات تجاه أنفسهم"},p:[
+      {en:"1. Seek help from appropriately qualified professionals for personal problems that might adversely affect service to patients, society or the profession.",ar:"١. طلب المساعدة من مختصّين مؤهّلين للمشكلات الشخصية التي قد تؤثّر سلبًا في الخدمة المقدّمة للمرضى أو المجتمع أو المهنة."},
+      {en:"2. Protect and enhance their own health and well-being by identifying stress factors in professional and personal life that can be managed through appropriate coping strategies.",ar:"٢. حماية وتعزيز صحتهم ورفاهيتهم بتحديد عوامل الضغط في الحياة المهنية والشخصية التي يمكن إدارتها عبر استراتيجيات تأقلم مناسبة."}
+    ]},
+    {t:{en:"Public Health Issues",ar:"قضايا الصحة العامة"},p:[
+      {en:"Veterinarians are tasked with protecting the public from intrinsic hazards associated with products of animal origin — typically biological or chemical in nature, originating from the production process.",ar:"يُكلَّف الأطباء البيطريون بحماية الجمهور من المخاطر الكامنة المرتبطة بالمنتجات ذات المنشأ الحيواني — وهي عادةً ذات طبيعة بيولوجية أو كيميائية ناشئة عن عملية الإنتاج."},
+      {en:"Increasingly, more experienced farmers treat their own animals with medications that should only be administered by veterinarians, partly to reduce cost.",ar:"وبصورة متزايدة، يعالج المزارعون الأكثر خبرة حيواناتهم بأدوية لا ينبغي أن يصرفها إلا الأطباء البيطريون، جزئيًا لتقليل التكلفة."},
+      {en:"Veterinarians are also required to ensure that animals slaughtered for human consumption are humanely treated during the process.",ar:"كما يُطلب من الأطباء البيطريين ضمان معاملة الحيوانات المذبوحة للاستهلاك البشري معاملة إنسانية أثناء العملية."}
+    ]}
+  ]},
+
+/* ===== LECTURE 3: Dr. Aseel — Medical Research Ethics ===== */
+{ id:"research", emoji:"🔬", title:{en:"Medical Research Ethics",ar:"أخلاقيات البحث الطبي"},
+  intro:{en:"Ethics is a system of moral principles — norms for conduct that distinguish acceptable from unacceptable behavior. It affects how people make decisions and lead their lives, and is concerned with what is good for individuals and society (also described as moral philosophy).",
+         ar:"الأخلاق منظومة من المبادئ الأخلاقية — معايير للسلوك تميّز المقبول من غير المقبول. وتؤثّر في كيفية اتّخاذ الناس قراراتهم وإدارة حياتهم، وتُعنى بما هو خيرٌ للأفراد والمجتمع (وتُوصف أيضًا بالفلسفة الأخلاقية)."},
+  cards:[
+    {t:{en:"Definitions",ar:"التعريفات"},p:[
+      {en:"Ethics: a system of moral principles; norms for conduct that distinguish acceptable from unacceptable behavior; described as moral philosophy.",ar:"الأخلاق: منظومة من المبادئ الأخلاقية؛ ومعايير للسلوك تميّز المقبول من غير المقبول؛ وتُوصف بالفلسفة الأخلاقية."},
+      {en:"Human research ethics: acting in the right spirit, out of an abiding respect and concern for one's fellow creatures.",ar:"أخلاقيات البحث البشري: التصرّف بالروح الصحيحة، نابعًا من احترام دائم واهتمام بالكائنات الأخرى."},
+      {en:"Veterinary research ethics: the application of ethical theories, principles, and rules by professionals and paraprofessionals in resolving ethical dilemmas in the practice of veterinary care.",ar:"أخلاقيات البحث البيطري: تطبيق النظريات والمبادئ والقواعد الأخلاقية من قِبل المختصّين ومساعديهم في حلّ المعضلات الأخلاقية في ممارسة الرعاية البيطرية."}
+    ]},
+    {t:{en:"History of Ethics",ar:"تاريخ الأخلاق"},p:[
+      {en:"The word is derived from \"ethos\" — a Greek word meaning custom, habit or disposition.",ar:"الكلمة مشتقّة من \"ethos\" — وهي كلمة يونانية تعني العُرف أو العادة أو الطبع."},
+      {en:"In December 1946, the American military opened criminal proceedings against 23 leading German physicians for using thousands of prisoners in experimental research without their permission — leading to some deaths and leaving others permanently paralyzed.",ar:"في كانون الأول ١٩٤٦، فتح الجيش الأمريكي إجراءات جنائية ضد ٢٣ طبيبًا ألمانيًا بارزًا لاستخدامهم آلاف السجناء في أبحاث تجريبية دون إذنهم — مما أدّى إلى وفاة بعضهم وإصابة آخرين بشلل دائم."},
+      {en:"Based on this, the Nuremberg Code was established in 1948, affirming that voluntary agreement must be taken before starting any experiment on human subjects.",ar:"وبناءً على ذلك، وُضعت مدوّنة نورمبرغ عام ١٩٤٨، مؤكِّدةً وجوب أخذ الموافقة الطوعية قبل بدء أي تجربة على البشر."},
+      {en:"In 1964, the World Medical Association established recommendations guiding doctors in biomedical research involving human subjects (the Declaration of Helsinki). Revised in 1975, 1983, 1989, and 1996, it is the basis for Good Clinical Practices used today.",ar:"وفي عام ١٩٦٤، وضعت جمعية الطب العالمية توصيات توجّه الأطباء في البحث الطبي الحيوي على البشر (إعلان هلسنكي). ونُقِّح في ١٩٧٥ و١٩٨٣ و١٩٨٩ و١٩٩٦، وهو أساس الممارسات السريرية الجيدة المتّبعة اليوم."}
     ]},
     {t:{en:"Declaration of Helsinki",ar:"إعلان هلسنكي"},p:[
-      {en:"Human research should build on lab and animal experimentation first.",ar:"يجب أن يُبنى البحث على البشر على التجارب المخبرية والحيوانية أولًا."},
-      {en:"Protocols reviewed by an independent committee before starting.",ar:"تُراجع البروتوكولات بواسطة لجنة مستقلة قبل البدء."},
-      {en:"Informed consent required; conducted by qualified individuals; risks must not exceed benefits.",ar:"الموافقة المستنيرة مطلوبة؛ ويجريه مؤهّلون؛ ويجب ألّا تتجاوز المخاطر المنافع."}
+      {en:"1. Research with humans should be based on the results from laboratory and animal experimentation.",ar:"١. ينبغي أن يستند البحث على البشر إلى نتائج التجارب المخبرية والحيوانية."},
+      {en:"2. Research protocols should be reviewed by an independent committee prior to initiation.",ar:"٢. ينبغي مراجعة بروتوكولات البحث من قِبل لجنة مستقلة قبل البدء."},
+      {en:"3. Informed consent from research participants is necessary.",ar:"٣. الموافقة المستنيرة من المشاركين في البحث ضرورية."},
+      {en:"4. Research should be conducted by medically / scientifically qualified individuals.",ar:"٤. ينبغي أن يجري البحثَ أفرادٌ مؤهّلون طبيًا/علميًا."},
+      {en:"5. Risks should not exceed benefits.",ar:"٥. ينبغي ألّا تتجاوز المخاطر المنافع."}
     ]},
     {t:{en:"The 5 Principles of Research Ethics",ar:"مبادئ أخلاقيات البحث الخمسة"},p:[
-      {en:"1. Minimize the risk of harm (physical, psychological, social, financial, privacy).",ar:"١. تقليل خطر الأذى (الجسدي والنفسي والاجتماعي والمالي والخصوصية)."},
-      {en:"2. Obtain informed consent (purpose, methods, outcomes, risks).",ar:"٢. الحصول على موافقة مستنيرة (الغرض والطرق والنتائج والمخاطر)."},
-      {en:"3. Protect anonymity and confidentiality.",ar:"٣. حماية إخفاء الهوية والسرّية."},
-      {en:"4. Avoid deceptive practices (covert research justified only in special cases).",ar:"٤. تجنّب الممارسات الخادعة (البحث السرّي يُبرَّر فقط في حالات خاصة)."},
-      {en:"5. Provide the right to withdraw at any stage, without pressure.",ar:"٥. منح حقّ الانسحاب في أي مرحلة دون ضغط."}
+      {en:"1. Minimizing the risk of harm.",ar:"١. تقليل خطر الأذى."},
+      {en:"2. Obtaining informed consent.",ar:"٢. الحصول على موافقة مستنيرة."},
+      {en:"3. Protecting anonymity and confidentiality.",ar:"٣. حماية إخفاء الهوية والسرّية."},
+      {en:"4. Avoiding deceptive practices.",ar:"٤. تجنّب الممارسات الخادعة."},
+      {en:"5. Providing the right to withdraw.",ar:"٥. منح حقّ الانسحاب."}
     ]},
-    {t:{en:"Ethical Approval & Code Basis",ar:"الموافقة الأخلاقية وأساس المدوّنة"},p:[
-      {en:"Approval protects participants' rights and welfare and the researcher's lawful standing.",ar:"تحمي الموافقة حقوق المشاركين ورفاهيتهم والمكانة القانونية للباحث."},
-      {en:"It reduces negligence claims and is increasingly required by funders and journals.",ar:"وتقلّل دعاوى الإهمال، وتطلبها جهات التمويل والمجلات بشكل متزايد."},
-      {en:"A code of ethics is based on human rights & norms, social justice, international code, and anti-discrimination.",ar:"تستند مدوّنة الأخلاق إلى حقوق الإنسان والمعايير، والعدالة الاجتماعية، والمدوّنة الدولية، ومناهضة التمييز."}
+    {t:{en:"1) Minimizing the Risk of Harm",ar:"١) تقليل خطر الأذى"},p:[
+      {en:"Types of harm participants can be subjected to include:",ar:"تشمل أنواع الأذى التي قد يتعرّض لها المشاركون:"},
+      {en:"1. Physical harm to participants.",ar:"١. أذى جسدي للمشاركين."},
+      {en:"2. Psychological distress and discomfort.",ar:"٢. ضائقة وانزعاج نفسيان."},
+      {en:"3. Social disadvantage.",ar:"٣. ضرر اجتماعي."},
+      {en:"4. Harm to participants' financial status.",ar:"٤. ضرر بالوضع المالي للمشاركين."},
+      {en:"5. An invasion of participants' privacy and anonymity.",ar:"٥. انتهاك خصوصية المشاركين وإخفاء هويتهم."}
+    ]},
+    {t:{en:"2) Obtaining Informed Consent",ar:"٢) الحصول على موافقة مستنيرة"},p:[
+      {en:"Participants must know: (1) they are taking part in research, and (2) what the research requires of them.",ar:"يجب أن يعرف المشاركون: (١) أنهم يشاركون في بحث، و(٢) ما الذي يتطلّبه البحث منهم."},
+      {en:"This may include the purpose of the research, the methods being used, and the possible outcomes.",ar:"وقد يشمل ذلك غرض البحث والطرق المستخدمة والنتائج المحتملة."},
+      {en:"As well as associated demands, discomforts, inconveniences and risks that the participants may face.",ar:"وكذلك المتطلّبات والمضايقات والإزعاجات والمخاطر المصاحبة التي قد يواجهها المشاركون."}
+    ]},
+    {t:{en:"3) Protecting Anonymity & Confidentiality",ar:"٣) حماية إخفاء الهوية والسرّية"},p:[
+      {en:"Participants will typically only volunteer information, especially private/sensitive information, if the researcher agrees to hold it in confidence.",ar:"عادةً لن يتطوّع المشاركون بالمعلومات، خاصة الخاصة/الحسّاسة، إلا إذا وافق الباحث على حفظها بسرّية."},
+      {en:"Participants may be hurt if data-collection methods are somehow insensitive.",ar:"قد يتأذّى المشاركون إذا كانت طرق جمع البيانات غير مراعية بشكل ما."},
+      {en:"A greater danger is harm caused once data has been collected — when data is not treated confidentially in storage, analysis, or during publication.",ar:"والخطر الأكبر هو الأذى الناتج بعد جمع البيانات — عندما لا تُعامَل البيانات بسرّية في التخزين أو التحليل أو أثناء النشر."},
+      {en:"However, not all data must be kept confidential or anonymous; identities and views may be disclosed at various stages — but permissions should be sought before disclosing confidential information.",ar:"لكن ليست كل البيانات يجب أن تبقى سرّية أو مجهولة؛ فقد تُكشف الهويات والآراء في مراحل مختلفة — على أن تُطلب الأذونات قبل الإفصاح عن المعلومات السرّية."}
+    ]},
+    {t:{en:"4) Avoiding Deceptive Practices",ar:"٤) تجنّب الممارسات الخادعة"},p:[
+      {en:"Participants cannot truly know they are in research, or what it requires, if they are being deceived — so most research should avoid deceptive practices.",ar:"لا يمكن للمشاركين أن يعرفوا حقًا أنهم في بحث أو ما يتطلّبه إن كانوا يُخدَعون — لذا ينبغي أن يتجنّب معظم البحث الممارسات الخادعة."},
+      {en:"However, deception is sometimes a necessary component of covert (secret) research, which can be justified in some cases — where the observer's identity and/or the purpose of the research is not known to participants.",ar:"غير أن الخداع أحيانًا مكوّن ضروري للبحث السرّي، ويمكن تبريره في بعض الحالات — حيث لا يعرف المشاركون هوية المراقِب و/أو غرض البحث."},
+      {en:"Overt (direct) observation or knowledge of the purpose may alter the phenomenon being studied.",ar:"قد تُغيّر الملاحظة العلنية (المباشرة) أو معرفة الغرض الظاهرةَ محلّ الدراسة."}
+    ]},
+    {t:{en:"5) Providing the Right to Withdraw",ar:"٥) منح حقّ الانسحاب"},p:[
+      {en:"Participants should always have the right to withdraw, except in covert observation where it is not feasible to inform everyone being observed.",ar:"ينبغي أن يملك المشاركون دائمًا حقّ الانسحاب، إلا في الملاحظة السرّية حيث يتعذّر إبلاغ كل من يُلاحَظ."},
+      {en:"They should be able to withdraw at any stage, and should not be pressured in any way to stop them from withdrawing.",ar:"وينبغي أن يتمكّنوا من الانسحاب في أي مرحلة، وألّا يُضغط عليهم بأي شكل لمنعهم من الانسحاب."},
+      {en:"If a supervisor and/or Ethics Committee expects an Ethics Consent Form, participants must be told they have the right to withdraw at any time.",ar:"وإذا توقّع المشرف و/أو لجنة الأخلاقيات استمارة موافقة أخلاقية، فيجب إبلاغ المشاركين بحقّهم في الانسحاب في أي وقت."}
+    ]},
+    {t:{en:"Ethical Approval for Research",ar:"الموافقة الأخلاقية للبحث"},p:[
+      {en:"1. Protects research participants' rights and welfare and reduces the risk of physical and psychological discomfort, damage, and/or threats from research procedures.",ar:"١. تحمي حقوق المشاركين ورفاهيتهم وتقلّل خطر الانزعاج والضرر و/أو التهديدات الجسدية والنفسية الناتجة عن إجراءات البحث."},
+      {en:"2. Protects the researchers' right to carry out lawful research and the reputation of the university implementing or supporting it.",ar:"٢. تحمي حقّ الباحثين في إجراء بحث قانوني وسمعة الجامعة المنفّذة أو الداعمة له."},
+      {en:"3. Reduces the probability of negligence claims against researchers, universities, and cooperating persons or organizations.",ar:"٣. تقلّل احتمال دعاوى الإهمال ضد الباحثين والجامعات والأشخاص أو المنظّمات المتعاونة."},
+      {en:"4. Funding agencies and scientific journals increasingly demand ethical-principles wording for funding applications or as a condition for publication.",ar:"٤. تطلب جهات التمويل والمجلات العلمية بصورة متزايدة صياغةً للمبادئ الأخلاقية في طلبات التمويل أو كشرط للنشر."}
+    ]},
+    {t:{en:"Code of Ethics Is Based On",ar:"تستند مدوّنة الأخلاق إلى"},p:[
+      {en:"Human Rights and Norms.",ar:"حقوق الإنسان والمعايير."},
+      {en:"Social Justice.",ar:"العدالة الاجتماعية."},
+      {en:"International Code.",ar:"المدوّنة الدولية."},
+      {en:"Anti-discrimination.",ar:"مناهضة التمييز."}
+    ]},
+    {t:{en:"Ethics in Veterinary Practice (AVMA) 1–4",ar:"الأخلاق في الممارسة البيطرية (AVMA) ١–٤"},p:[
+      {en:"1. A veterinarian shall be influenced only by the welfare of the patient, the needs of the client, the safety of the public, and the need to uphold public trust in the profession, and shall avoid conflicts of interest or their appearance.",ar:"١. يتأثّر الطبيب البيطري فقط برفاهية المريض واحتياجات العميل وسلامة الجمهور وضرورة صون الثقة العامة بالمهنة، ويتجنّب تضارب المصالح أو مظهره."},
+      {en:"2. A veterinarian shall provide competent clinical care under a VCPR, with compassion and respect for animal welfare and human health.",ar:"٢. يقدّم الطبيب البيطري رعاية سريرية كفؤة ضمن علاقة طبيب–عميل–مريض، برحمة واحترام لرفاهية الحيوان وصحة الإنسان."},
+      {en:"3. A veterinarian shall uphold the standards of professionalism, be honest in all professional interactions, and report veterinarians deficient in character or competence to the appropriate entities.",ar:"٣. يحافظ الطبيب على معايير المهنية، ويكون صادقًا في كل التعاملات المهنية، ويُبلِغ الجهات المختصّة عن الأطباء الناقصين في الخُلُق أو الكفاءة."},
+      {en:"4. A veterinarian shall respect the law and recognize a responsibility to seek changes to laws/regulations contrary to the best interests of the patient and public health.",ar:"٤. يحترم الطبيب القانون ويدرك مسؤولية السعي لتغيير القوانين/اللوائح المخالفة لمصلحة المريض والصحة العامة."}
+    ]},
+    {t:{en:"Ethics in Veterinary Practice (AVMA) 5–9",ar:"الأخلاق في الممارسة البيطرية (AVMA) ٥–٩"},p:[
+      {en:"5. A veterinarian shall respect the rights of clients, colleagues, and other health professionals, and safeguard medical information within the confines of the law.",ar:"٥. يحترم الطبيب حقوق العملاء والزملاء وسائر المختصّين الصحّيين، ويصون المعلومات الطبية في حدود القانون."},
+      {en:"6. A veterinarian shall continue to study, apply and advance scientific knowledge, stay committed to veterinary education, share relevant information, and obtain consultation or referral when indicated.",ar:"٦. يواصل الطبيب الدراسة وتطبيق المعرفة العلمية وتطويرها، ويلتزم بالتعليم البيطري، ويتيح المعلومات ذات الصلة، ويطلب الاستشارة أو الإحالة عند الحاجة."},
+      {en:"7. A veterinarian shall, except in emergencies, be free to choose whom to serve, with whom to associate, and the environment in which to provide care.",ar:"٧. للطبيب، إلا في الطوارئ، حرية اختيار من يخدمه ومن يشاركه العمل والبيئة التي يقدّم فيها الرعاية."},
+      {en:"8. A veterinarian shall recognize a responsibility to participate in activities contributing to the improvement of the community and the betterment of public health.",ar:"٨. يدرك الطبيب مسؤولية المشاركة في الأنشطة التي تسهم في تحسين المجتمع والارتقاء بالصحة العامة."},
+      {en:"9. A veterinarian should view, evaluate, and treat all persons solely as individuals on the basis of their own abilities, qualifications, and other relevant characteristics.",ar:"٩. ينبغي للطبيب أن ينظر إلى جميع الأشخاص ويقيّمهم ويعاملهم كأفراد فقط، بناءً على قدراتهم ومؤهّلاتهم وسائر خصائصهم ذات الصلة."}
     ]}
   ]}
 ];
 
 /* ===================== EXAM: 50 questions (mcq + tf) ===================== */
 const QUIZ = [
- // History & Use
  {type:"mcq",q:{en:"Observing predators like wolves and big cats helped early humans develop:",ar:"ساعدت مراقبة المفترسات كالذئاب والقطط الكبيرة الإنسان المبكر على تطوير:"},o:[{en:"Hunting strategies",ar:"استراتيجيات الصيد"},{en:"Written language",ar:"اللغة المكتوبة"},{en:"Vaccines",ar:"اللقاحات"}],a:0},
  {type:"tf",q:{en:"Cave paintings showed animals only as food sources.",ar:"صوّرت رسوم الكهوف الحيوانات كمصادر غذاء فقط."},a:false},
  {type:"mcq",q:{en:"Which animals are noted for transport and exploration?",ar:"أي حيوانات ذُكرت للنقل والاستكشاف؟"},o:[{en:"Horses, camels, and elephants",ar:"الخيول والجمال والفِيَلة"},{en:"Mice and rats",ar:"الفئران والجرذان"},{en:"Amphibians",ar:"البرمائيات"}],a:0},
@@ -405,19 +580,15 @@ const QUIZ = [
  {type:"mcq",q:{en:"Animal models are used to study diseases such as:",ar:"تُستخدم النماذج الحيوانية لدراسة أمراض مثل:"},o:[{en:"Cancer, Alzheimer's, diabetes, infections",ar:"السرطان والزهايمر والسكري والعدوى"},{en:"Only the common cold",ar:"الزكام فقط"},{en:"No diseases",ar:"لا أمراض"}],a:0},
  {type:"tf",q:{en:"Animals have been essential in the development of life-saving vaccines.",ar:"كانت الحيوانات أساسية في تطوير لقاحات منقذة للحياة."},a:true},
  {type:"mcq",q:{en:"Amphibians are often used as:",ar:"تُستخدم البرمائيات غالبًا كـ:"},o:[{en:"Indicator species of environmental health",ar:"أنواع دالّة على صحة البيئة"},{en:"Transport animals",ar:"حيوانات نقل"},{en:"Surgical models",ar:"نماذج جراحية"}],a:0},
- // Welfare & Five Freedoms
  {type:"mcq",q:{en:"\"Animal welfare\" is widely used to refer to:",ar:"يُستخدم مصطلح \"رفاهية الحيوان\" للإشارة إلى:"},o:[{en:"An animal's quality of life",ar:"جودة حياة الحيوان"},{en:"An animal's market price",ar:"السعر السوقي للحيوان"},{en:"An animal's species name",ar:"اسم نوع الحيوان"}],a:0},
  {type:"mcq",q:{en:"How many Freedoms make up animal welfare?",ar:"كم عدد الحريات التي تتكوّن منها رفاهية الحيوان؟"},o:[{en:"Five",ar:"خمس"},{en:"Three",ar:"ثلاث"},{en:"Seven",ar:"سبع"}],a:0},
  {type:"tf",q:{en:"Freedom to express normal behavior is one of the Five Freedoms.",ar:"حرية التعبير عن السلوك الطبيعي هي إحدى الحريات الخمس."},a:true},
  {type:"mcq",q:{en:"Which is NOT one of the Five Freedoms?",ar:"أيٌّ مما يلي ليس من الحريات الخمس؟"},o:[{en:"Freedom from financial loss",ar:"التحرّر من الخسارة المالية"},{en:"Freedom from hunger and thirst",ar:"التحرّر من الجوع والعطش"},{en:"Freedom from pain, injury and disease",ar:"التحرّر من الألم والإصابة والمرض"}],a:0},
  {type:"tf",q:{en:"Animals should be relatively free from pain, fear, and distress.",ar:"ينبغي أن يكون الحيوان خاليًا نسبيًا من الألم والخوف والكرب."},a:true},
- // Welfare vs Rights
  {type:"mcq",q:{en:"The Animal Welfare view is based on which philosophy?",ar:"تستند رؤية رفاهية الحيوان إلى أي فلسفة؟"},o:[{en:"Utilitarianism",ar:"النفعية"},{en:"Deontology",ar:"الواجبية"},{en:"Nihilism",ar:"العدمية"}],a:0},
  {type:"mcq",q:{en:"The Animal Rights view is based on:",ar:"تستند رؤية حقوق الحيوان إلى:"},o:[{en:"Deontology",ar:"الواجبية"},{en:"Utilitarianism",ar:"النفعية"},{en:"Empiricism",ar:"التجريبية"}],a:0},
  {type:"tf",q:{en:"Animal Welfare (utilitarianism) is the dominant view in veterinary science.",ar:"رفاهية الحيوان (النفعية) هي الرؤية السائدة في الطب البيطري."},a:true},
  {type:"mcq",q:{en:"\"An animal cannot be used as a means to an end\" expresses:",ar:"عبارة \"لا يمكن استخدام الحيوان كوسيلة لغاية\" تعبّر عن:"},o:[{en:"Animal Rights (deontology)",ar:"حقوق الحيوان (الواجبية)"},{en:"Animal Welfare (utilitarianism)",ar:"رفاهية الحيوان (النفعية)"},{en:"The 3Rs",ar:"الـ 3Rs"}],a:0},
- {type:"tf",q:{en:"Under welfare/utilitarianism, using animals is acceptable only if they are treated humanely and benefits outweigh costs.",ar:"وفق النفعية/الرفاهية، يُقبل استخدام الحيوانات فقط إذا عوملت بإنسانية وفاقت المنافع التكاليف."},a:true},
- // 3Rs
  {type:"mcq",q:{en:"The 3Rs stand for:",ar:"تشير الـ 3Rs إلى:"},o:[{en:"Replacement, Reduction, Refinement",ar:"الاستبدال، التقليل، التحسين"},{en:"Research, Records, Rules",ar:"البحث، السجلّات، القواعد"},{en:"Rights, Respect, Recovery",ar:"الحقوق، الاحترام، التعافي"}],a:0},
  {type:"mcq",q:{en:"The 3Rs concept was introduced in:",ar:"قُدِّم مفهوم الـ 3Rs عام:"},o:[{en:"1959",ar:"١٩٥٩"},{en:"1948",ar:"١٩٤٨"},{en:"2006",ar:"٢٠٠٦"}],a:0},
  {type:"mcq",q:{en:"The 3Rs framework was developed by:",ar:"طوّر إطار الـ 3Rs:"},o:[{en:"Russell and Burch",ar:"راسل وبِرتش"},{en:"Nuremberg and Helsinki",ar:"نورمبرغ وهلسنكي"},{en:"Russell and Helsinki",ar:"راسل وهلسنكي"}],a:0},
@@ -427,14 +598,12 @@ const QUIZ = [
  {type:"tf",q:{en:"Reduction is closely tied to good experimental design and proper statistics.",ar:"يرتبط التقليل ارتباطًا وثيقًا بالتصميم التجريبي الجيد والإحصاء السليم."},a:true},
  {type:"mcq",q:{en:"The 3Rs serve as the \"Golden Rule\" for:",ar:"تُعدّ الـ 3Rs \"القاعدة الذهبية\" لـ:"},o:[{en:"IACUC (Animal Care and Use Committees)",ar:"لجان رعاية واستخدام الحيوان (IACUC)"},{en:"The World Medical Association",ar:"جمعية الطب العالمية"},{en:"Police investigations",ar:"تحقيقات الشرطة"}],a:0},
  {type:"tf",q:{en:"Absolute replacement means achieving the scientific aim without using animals at all.",ar:"الاستبدال المطلق يعني تحقيق الهدف العلمي دون استخدام أي حيوانات."},a:true},
- // Practice
  {type:"mcq",q:{en:"The Ethical Triad balances the interests of:",ar:"يوازن الثالوث الأخلاقي مصالح:"},o:[{en:"The animal, the client/owner, and society/science",ar:"الحيوان، والعميل/المالك، والمجتمع/العلم"},{en:"Only the researcher",ar:"الباحث فقط"},{en:"Only the government",ar:"الحكومة فقط"}],a:0},
  {type:"tf",q:{en:"Animals can give informed consent to participate in experiments.",ar:"يستطيع الحيوان منح موافقة مستنيرة للمشاركة في التجارب."},a:false},
  {type:"mcq",q:{en:"Because animals cannot consent, the veterinarian acts as a:",ar:"لأن الحيوان لا يستطيع الموافقة، يعمل الطبيب البيطري كـ:"},o:[{en:"Fiduciary (legal and moral guardian)",ar:"وصيّ ائتماني (حارس قانوني وأخلاقي)"},{en:"Salesperson",ar:"بائع"},{en:"Bystander",ar:"متفرّج"}],a:0},
  {type:"mcq",q:{en:"A \"humane endpoint\" is the point at which:",ar:"\"نقطة النهاية الرحيمة\" هي النقطة التي:"},o:[{en:"Pain/distress is no longer justified by the scientific goal",ar:"لا يعود الألم/الكرب مبرّرًا بالهدف العلمي"},{en:"The budget runs out",ar:"تنفد فيها الميزانية"},{en:"The paper is published",ar:"يُنشر فيها البحث"}],a:0},
  {type:"tf",q:{en:"\"Death as an endpoint\" is now considered largely unacceptable in modern veterinary ethics.",ar:"\"الموت كنقطة نهاية\" بات يُعدّ غير مقبول إلى حدّ كبير في الأخلاقيات البيطرية الحديثة."},a:true},
  {type:"mcq",q:{en:"In clinical (field) research, consent comes from:",ar:"في البحث السريري (الميداني)، تأتي الموافقة من:"},o:[{en:"Informed consent from the owner",ar:"موافقة مستنيرة من المالك"},{en:"Internal institutional review only",ar:"مراجعة مؤسسية داخلية فقط"},{en:"The animal itself",ar:"الحيوان نفسه"}],a:0},
- // Laws & Committees
  {type:"mcq",q:{en:"CPCSEA is best described as:",ar:"تُوصف CPCSEA بأنها:"},o:[{en:"A statutory committee controlling/supervising experiments on animals",ar:"لجنة قانونية تتحكّم في التجارب على الحيوانات وتشرف عليها"},{en:"A pharmaceutical company",ar:"شركة أدوية"},{en:"A research journal",ar:"مجلة بحثية"}],a:0},
  {type:"tf",q:{en:"Dogs held for experimental purposes may be debarked.",ar:"يجوز نزع أصوات الكلاب المحتجزة لأغراض التجارب."},a:false},
  {type:"mcq",q:{en:"Curare (a paralysant) may be used only:",ar:"يُستخدم الكورارِ (مادة مشلّة) فقط:"},o:[{en:"With anaesthesia deep enough to cause loss of consciousness",ar:"مع تخدير عميق يكفي لفقدان الوعي"},{en:"Without any anaesthesia",ar:"دون أي تخدير"},{en:"In public demonstrations",ar:"في العروض العامة"}],a:0},
@@ -444,15 +613,14 @@ const QUIZ = [
  {type:"tf",q:{en:"Experiments on large animals should be avoided when small lab animals can give the same results.",ar:"ينبغي تجنّب التجارب على الحيوانات الكبيرة عندما تعطي الصغيرة النتائج نفسها."},a:true},
  {type:"mcq",q:{en:"Regarding companionship, solitary confinement of animals is:",ar:"بخصوص الرفقة، فإن الحبس الانفرادي للحيوانات:"},o:[{en:"Not recommended except in specific cases",ar:"غير مُوصى به إلا في حالات محدّدة"},{en:"Always required",ar:"مطلوب دائمًا"},{en:"Preferred for all species",ar:"مفضّل لكل الأنواع"}],a:0},
  {type:"tf",q:{en:"As of 2026, CRISPR/genetic-editing ethics shifted the question from \"Can we?\" to \"Should we alter a species' nature?\"",ar:"اعتبارًا من ٢٠٢٦، حوّلت أخلاقيات كريسبر/تعديل الجينات السؤال من \"هل نستطيع؟\" إلى \"هل ينبغي أن نغيّر طبيعة النوع؟\""},a:true},
- // Veterinary Medical Ethics
  {type:"mcq",q:{en:"Per the Veterinary Oath, the vet's role is to:",ar:"وفق القَسَم البيطري، دور الطبيب هو:"},o:[{en:"Promote animal health/welfare, relieve suffering, protect public & environment",ar:"تعزيز صحة/رفاهية الحيوان، وتخفيف المعاناة، وحماية الجمهور والبيئة"},{en:"Maximize clinic profit",ar:"تعظيم أرباح العيادة"},{en:"Avoid all emergencies",ar:"تجنّب كل الطوارئ"}],a:0},
  {type:"tf",q:{en:"It is acceptable for veterinarians to use false or misleading claims when advertising.",ar:"يُقبل أن يستخدم الأطباء البيطريون ادّعاءات كاذبة أو مضلّلة في الإعلان."},a:false},
  {type:"mcq",q:{en:"Before treatments or procedures, veterinarians must obtain:",ar:"قبل العلاجات أو الإجراءات، يجب أن يحصل الطبيب البيطري على:"},o:[{en:"Informed owner consent",ar:"موافقة المالك المستنيرة"},{en:"A government permit each time",ar:"تصريح حكومي في كل مرة"},{en:"Nothing at all",ar:"لا شيء على الإطلاق"}],a:0},
  {type:"mcq",q:{en:"In emergencies, veterinarians have an ethical responsibility to:",ar:"في الطوارئ، على الطبيب البيطري مسؤولية أخلاقية بأن:"},o:[{en:"Provide essential services to save life or relieve suffering",ar:"يقدّم الخدمات الأساسية لإنقاذ الحياة أو تخفيف المعاناة"},{en:"Refer every case elsewhere",ar:"يحيل كل حالة إلى مكان آخر"},{en:"Wait for office hours",ar:"ينتظر ساعات الدوام"}],a:0},
- // Research Ethics
  {type:"mcq",q:{en:"The word \"ethics\" derives from the Greek \"ethos,\" meaning:",ar:"كلمة \"ethics\" مشتقّة من اليونانية \"ethos\" التي تعني:"},o:[{en:"Custom, habit, or disposition",ar:"العُرف أو العادة أو الطبع"},{en:"Money",ar:"المال"},{en:"Disease",ar:"المرض"}],a:0},
  {type:"mcq",q:{en:"The Nuremberg Code (1948) established that:",ar:"أرست مدوّنة نورمبرغ (١٩٤٨) أن:"},o:[{en:"Voluntary consent is essential before human experiments",ar:"الموافقة الطوعية ضرورية قبل التجارب على البشر"},{en:"Animals need no anaesthesia",ar:"الحيوانات لا تحتاج تخديرًا"},{en:"Research needs no review",ar:"البحث لا يحتاج مراجعة"}],a:0},
  {type:"mcq",q:{en:"The Declaration of Helsinki (1964) was established by:",ar:"وُضع إعلان هلسنكي (١٩٦٤) من قِبل:"},o:[{en:"The World Medical Association",ar:"جمعية الطب العالمية"},{en:"CPCSEA",ar:"لجنة CPCSEA"},{en:"Russell and Burch",ar:"راسل وبِرتش"}],a:0},
+ {type:"tf",q:{en:"According to Helsinki, research risks should not exceed benefits.",ar:"وفق هلسنكي، ينبغي ألّا تتجاوز مخاطر البحث منافعه."},a:true},
  {type:"mcq",q:{en:"Which is one of the five principles of research ethics?",ar:"أيٌّ مما يلي من مبادئ أخلاقيات البحث الخمسة؟"},o:[{en:"Providing the right to withdraw",ar:"منح حقّ الانسحاب"},{en:"Maximizing participant risk",ar:"تعظيم خطر المشارك"},{en:"Hiding the purpose always",ar:"إخفاء الغرض دائمًا"}],a:0},
  {type:"tf",q:{en:"Research participants should always have the right to withdraw at any stage, without being pressured.",ar:"ينبغي أن يملك المشاركون دائمًا حقّ الانسحاب في أي مرحلة دون ضغط."},a:true}
 ];
